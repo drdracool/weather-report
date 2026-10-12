@@ -12,34 +12,41 @@ public class WeatherResponse {
         this.data = data;
     }
 
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+
     private Data data;
+    private Location location;
 }
 
 class Data {
-    public double getTemp() {
-        return temp;
+
+    public String getTime() {
+        return time;
     }
 
-    public void setTemp(double temp) {
-        this.temp = temp;
+    public void setTime(String time) {
+        this.time = time;
     }
 
-    public int getSunrise() {
-        return sunrise;
+    public Values getValues() {
+        return values;
     }
 
-    public void setSunrise(int sunrise) {
-        this.sunrise = sunrise;
+    public void setValues(Values values) {
+        this.values = values;
     }
 
-    public int getSunset() {
-        return sunset;
-    }
+    private String time;
+    private Values values;
+}
 
-    public void setSunset(int sunset) {
-        this.sunset = sunset;
-    }
-
+class Values {
     public int getHumidity() {
         return humidity;
     }
@@ -48,74 +55,89 @@ class Data {
         this.humidity = humidity;
     }
 
-    public int getClouds() {
-        return clouds;
+    public int getPrecipitationProbability() {
+        return precipitationProbability;
     }
 
-    public void setClouds(int clouds) {
-        this.clouds = clouds;
+    public void setPrecipitationProbability(int precipitationProbability) {
+        this.precipitationProbability = precipitationProbability;
     }
 
-    public double getUvi() {
-        return uvi;
+    public float getTemperature() {
+        return temperature;
     }
 
-    public void setUvi(double uvi) {
-        this.uvi = uvi;
+    public void setTemperature(float temperature) {
+        this.temperature = temperature;
     }
 
-    public Weather[] getWeather() {
-        return weather;
+    public int getUvIndex() {
+        return uvIndex;
     }
 
-    public void setWeather(Weather[] weather) {
-        this.weather = weather;
+    public void setUvIndex(int uvIndex) {
+        this.uvIndex = uvIndex;
     }
 
-    public double getWind_speed() {
-        return wind_speed;
+    public int getWeatherCode() {
+        return weatherCode;
     }
 
-    public void setWind_speed(double wind_speed) {
-        this.wind_speed = wind_speed;
+    public void setWeatherCode(int weatherCode) {
+        this.weatherCode = weatherCode;
     }
 
-    private double temp;
-    private int sunrise;
-    private int sunset;
+    public int getWindDirection() {
+        return windDirection;
+    }
+
+    public void setWindDirection(int windDirection) {
+        this.windDirection = windDirection;
+    }
+
+    public int getWindSpeed() {
+        return windSpeed;
+    }
+
+    public void setWindSpeed(int windSpeed) {
+        this.windSpeed = windSpeed;
+    }
+
     private int humidity;
-    private int clouds;
-    private double uvi;
-    private double wind_speed;
-    private Weather[] weather;
+    private int precipitationProbability;
+    private float temperature;
+    private int uvIndex;
+    private int weatherCode;
+    private int windDirection;
+    private int windSpeed;
 }
 
-class Weather {
-    public int getId() {
-        return id;
+class Location {
+    public float getLat() {
+        return lat;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setLat(float lat) {
+        this.lat = lat;
     }
 
-    public String getMain() {
-        return main;
+    public float getLon() {
+        return lon;
     }
 
-    public void setMain(String main) {
-        this.main = main;
+    public void setLon(float lon) {
+        this.lon = lon;
     }
 
-    public String getDescription() {
-        return description;
+    public String getName() {
+        return name;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    private int id;
-    private String main;
-    private String description;
+    private float lat;
+    private float lon;
+    private String name;
 }

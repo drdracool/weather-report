@@ -12,7 +12,7 @@ public class WeatherController {
     private WeatherService weatherService;
 
     @GetMapping("/getWeather")
-    public WeatherResponse getWeather(@RequestHeader("lat") double lat, @RequestHeader("lon") double lon) {
-        return weatherService.getWeather(lat, lon);
+    public WeatherResponse getWeather(@RequestHeader("city") String city) {
+        return weatherService.getWeather(city);
     }
 }
