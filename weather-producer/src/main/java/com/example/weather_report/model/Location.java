@@ -1,0 +1,33 @@
+package com.example.weather_report.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+public class Location {
+    public float getLat() {
+        return lat;
+    }
+
+    public void setLat(float lat) {
+        this.lat = lat;
+    }
+
+    public float getLon() {
+        return lon;
+    }
+
+    public void setLon(float lon) {
+        this.lon = lon;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    private float lat;
+    private float lon;
+    private String name;
+}
