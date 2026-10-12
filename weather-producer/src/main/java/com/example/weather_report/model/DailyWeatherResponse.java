@@ -60,22 +60,60 @@ class Daily {
 }
 
 class DailyValues {
-    private int humidityAvg;
-    private String sunriseTime;
-    private String sunsetTime;
-    private float temperatureMax;
-    private float temperatureMin;
-    private int uvIndexMin;
-    private int uvIndexMax;
-    private int windDirectionAvg;
-    private float windSpeedAvg;
-
-    public int getHumidityAvg() {
-        return humidityAvg;
+    public double getTemperatureApparentAvg() {
+        return temperatureApparentAvg;
     }
 
-    public void setHumidityAvg(int humidityAvg) {
-        this.humidityAvg = humidityAvg;
+    public void setTemperatureApparentAvg(double temperatureApparentAvg) {
+        this.temperatureApparentAvg = temperatureApparentAvg;
+    }
+
+    public double getWindSpeedAvg() {
+        return windSpeedAvg;
+    }
+
+    public void setWindSpeedAvg(double windSpeedAvg) {
+        this.windSpeedAvg = windSpeedAvg;
+    }
+
+    public double getWindGustAvg() {
+        return windGustAvg;
+    }
+
+    public void setWindGustAvg(double windGustAvg) {
+        this.windGustAvg = windGustAvg;
+    }
+
+    public double getPrecipitationProbabilityAvg() {
+        return precipitationProbabilityAvg;
+    }
+
+    public void setPrecipitationProbabilityAvg(double precipitationProbabilityAvg) {
+        this.precipitationProbabilityAvg = precipitationProbabilityAvg;
+    }
+
+    public double getRainIntensityAvg() {
+        return rainIntensityAvg;
+    }
+
+    public void setRainIntensityAvg(double rainIntensityAvg) {
+        this.rainIntensityAvg = rainIntensityAvg;
+    }
+
+    public int getUvIndexAvg() {
+        return uvIndexAvg;
+    }
+
+    public void setUvIndexAvg(int uvIndexAvg) {
+        this.uvIndexAvg = uvIndexAvg;
+    }
+
+    public int getWeatherCodeMax() {
+        return weatherCodeMax;
+    }
+
+    public void setWeatherCodeMax(int weatherCodeMax) {
+        this.weatherCodeMax = weatherCodeMax;
     }
 
     public String getSunriseTime() {
@@ -94,51 +132,15 @@ class DailyValues {
         this.sunsetTime = sunsetTime;
     }
 
-    public float getTemperatureMax() {
-        return temperatureMax;
-    }
+    private double temperatureApparentAvg;
+    private double windSpeedAvg;
+    private double windGustAvg;
+    private double precipitationProbabilityAvg;
+    private double rainIntensityAvg;
+    private int uvIndexAvg;
+    private int weatherCodeMax;
+    private String sunriseTime;
+    private String sunsetTime;
 
-    public void setTemperatureMax(float temperatureMax) {
-        this.temperatureMax = temperatureMax;
-    }
 
-    public float getTemperatureMin() {
-        return temperatureMin;
-    }
-
-    public void setTemperatureMin(float temperatureMin) {
-        this.temperatureMin = temperatureMin;
-    }
-
-    public int getUvIndexMin() {
-        return uvIndexMin;
-    }
-
-    public void setUvIndexMin(int uvIndexMin) {
-        this.uvIndexMin = uvIndexMin;
-    }
-
-    public int getUvIndexMax() {
-        return uvIndexMax;
-    }
-
-    public void setUvIndexMax(int uvIndexMax) {
-        this.uvIndexMax = uvIndexMax;
-    }
-
-    public int getWindDirectionAvg() {
-        return windDirectionAvg;
-    }
-
-    public void setWindDirectionAvg(int windDirectionAvg) {
-        this.windDirectionAvg = windDirectionAvg;
-    }
-
-    public float getWindSpeedAvg() {
-        return windSpeedAvg;
-    }
-
-    public void setWindSpeedAvg(float windSpeedAvg) {
-        this.windSpeedAvg = windSpeedAvg;
-    }
 }
