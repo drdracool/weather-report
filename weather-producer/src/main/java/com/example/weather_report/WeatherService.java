@@ -7,9 +7,6 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
@@ -19,9 +16,6 @@ import java.util.List;
 public class WeatherService {
     @Value("${tomorrow.api.key}")
     private String apiKey;
-
-    @Value("${tomorrow.realtime.api.url}")
-    private String realTimeApiUrl;
 
     @Value("${tomorrow.daily.api.url}")
     private String dailyApiUrl;
@@ -53,8 +47,6 @@ public class WeatherService {
         headers.set("accept", "application/json");
         return headers;
     }
-
-
 
     record RequestData(String location, List<String> fields, String endTime) {}
 

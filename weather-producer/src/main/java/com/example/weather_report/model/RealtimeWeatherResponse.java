@@ -47,19 +47,19 @@ class Data {
 }
 
 class Values {
-    public int getHumidity() {
+    public double getHumidity() {
         return humidity;
     }
 
-    public void setHumidity(int humidity) {
+    public void setHumidity(double humidity) {
         this.humidity = humidity;
     }
 
-    public int getPrecipitationProbability() {
+    public double getPrecipitationProbability() {
         return precipitationProbability;
     }
 
-    public void setPrecipitationProbability(int precipitationProbability) {
+    public void setPrecipitationProbability(double precipitationProbability) {
         this.precipitationProbability = precipitationProbability;
     }
 
@@ -95,19 +95,19 @@ class Values {
         this.windDirection = windDirection;
     }
 
-    public int getWindSpeed() {
+    public double getWindSpeed() {
         return windSpeed;
     }
 
-    public void setWindSpeed(int windSpeed) {
+    public void setWindSpeed(double windSpeed) {
         this.windSpeed = windSpeed;
     }
 
-    private int humidity;
-    private int precipitationProbability;
+    private double humidity;
+    private double precipitationProbability;
     private float temperature;
     private int uvIndex;
     private int weatherCode;
     private int windDirection;
-    private int windSpeed;
+    private double windSpeed;
 }
