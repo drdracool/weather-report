@@ -52,7 +52,7 @@ public class WeatherService {
 
     private RequestData createRealtimeWeatherRequestBody(String city) {
         List<String> fields = new ArrayList<>();
-        fields.add("temperature");
+        fields.add("temperatureApparent");
         fields.add("windSpeed");
         fields.add("windGust");
         fields.add("precipitationProbability");

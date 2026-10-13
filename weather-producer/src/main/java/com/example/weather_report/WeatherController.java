@@ -1,7 +1,6 @@
 package com.example.weather_report;
 
 import com.example.weather_report.model.DailyWeatherResponse;
-import com.example.weather_report.model.RealtimeWeatherResponse;
 import com.example.weather_report.model.TimelineWeatherResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
