@@ -1,5 +1,6 @@
-package com.example.weather_report;
+package com.example.weather_report.controller;
 
+import com.example.weather_report.WeatherService;
 import com.example.weather_report.model.DailyWeatherResponse;
 import com.example.weather_report.model.TimelineWeatherResponse;
 import org.springframework.beans.factory.annotation.Autowired;
