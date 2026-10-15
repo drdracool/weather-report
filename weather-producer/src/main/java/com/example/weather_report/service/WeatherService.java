@@ -1,4 +1,4 @@
-package com.example.weather_report;
+package com.example.weather_report.service;
 
 import com.example.weather_report.model.DailyWeatherResponse;
 import com.example.weather_report.model.TimelineWeatherResponse;
