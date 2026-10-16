@@ -1,6 +1,5 @@
-package com.example.weather_report.model;
+package com.example.core.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 public class Location {
     public float getLat() {

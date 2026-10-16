@@ -19,9 +19,6 @@ spring:
 tomorrow:
   api:
     key: ${TOMORROW_API_KEY}
-  realtime:
-    api:
-      url: "https://api.tomorrow.io/v4/weather/realtime?location={location}&apikey={apikey}"
   daily:
     api:
       url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&apikey={apikey}"

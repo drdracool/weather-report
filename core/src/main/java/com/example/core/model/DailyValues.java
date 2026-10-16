@@ -1,4 +1,4 @@
-package com.example.weather_report.model;
+package com.example.core.model;
 
 public class DailyValues {
     public double getTemperatureApparentAvg() {

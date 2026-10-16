@@ -1,6 +1,6 @@
 package com.example.weather_report.config;
 
-import com.example.weather_report.model.DailyList;
+import com.example.core.model.DailyList;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,9 +30,4 @@ public class KafkaProducerConfig {
     public KafkaTemplate<String, DailyList> dailyResponseKafkaTemplate() {
         return new KafkaTemplate<>(dailyProducerFactory());
     }
-
-
-
-
-
 }

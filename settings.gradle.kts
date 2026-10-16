@@ -1,2 +1,2 @@
 rootProject.name = "weather-report"
-include("weather-producer", "weather-storer")
+include("core", "weather-producer", "weather-storer")

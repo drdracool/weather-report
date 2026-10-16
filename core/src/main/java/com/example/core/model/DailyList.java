@@ -1,4 +1,4 @@
-package com.example.weather_report.model;
+package com.example.core.model;
 
 import java.util.List;
 

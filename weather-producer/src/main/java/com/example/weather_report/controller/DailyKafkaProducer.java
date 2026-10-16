@@ -1,8 +1,7 @@
 package com.example.weather_report.controller;
 
-import com.example.weather_report.model.DailyList;
+import com.example.core.model.DailyList;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
