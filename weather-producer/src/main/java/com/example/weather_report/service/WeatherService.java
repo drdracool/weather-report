@@ -1,5 +1,6 @@
 package com.example.weather_report.service;
 
+import com.example.core.model.DailyList;
 import com.example.core.model.DailyWeatherResponse;
 import com.example.weather_report.model.TimelineWeatherResponse;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,11 +24,12 @@ public class WeatherService {
     @Value("${tomorrow.timeline.api.url}")
     private String timelineApiUrl;
 
-    public DailyWeatherResponse getDailyWeather(String city) {
+    public DailyList getDailyWeather(String city) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         ResponseEntity<DailyWeatherResponse> response = restTemplate.exchange(dailyApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
         }, city, apiKey);
-        return response.getBody();
+        assert response.getBody() != null;
+        return response.getBody().getTimelines();
     }
 
     public TimelineWeatherResponse getTimelineWeather(String city) {

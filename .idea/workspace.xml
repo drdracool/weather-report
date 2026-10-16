@@ -5,34 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/.lock" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/00000000000000000000.index" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/00000000000000000000.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/00000000000000000000.timeindex" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/leader-epoch-checkpoint" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/partition.metadata" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/__cluster_metadata-0/quorum-state" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/bootstrap.checkpoint" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/log-start-offset-checkpoint" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/meta.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/recovery-point-offset-checkpoint" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/kafka1/data/replication-offset-checkpoint" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaProducerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/DailyKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/DailyKafkaProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/WeatherController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/WeatherController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/Daily.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/Daily.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/DailyList.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/DailyList.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/DailyValues.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/DailyValues.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/DailyWeatherResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/DailyWeatherResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/Location.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/DailyKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/DailyKafkaProducer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/WeatherController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/MessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/MessageConsumer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,9 +74,11 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Unnamed.executor": "Run",
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
     "Gradle.Build weather-report.executor": "Run",
     "Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
+    "Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -114,7 +93,8 @@
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -124,13 +104,64 @@
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager" selected="Docker.docker-compose.yml: Compose Deployment">
-    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
+  <component name="RunManager" selected="Spring Boot.WeatherProducerApplication">
+    <configuration name="WeatherProducerApplication" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="21" />
       <option name="MAIN_CLASS_NAME" value="com.example.weather_report.WeatherProducerApplication" />
-      <module name="weather-report.main" />
+      <module name="weather-report.weather-producer.main" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration name="weather-report [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="build" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="weather-report [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="clean" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
     </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="weather-producer" />
@@ -142,6 +173,20 @@
       <module name="weather-producer" />
       <option name="filePath" />
       <method v="2" />
+    </configuration>
+    <configuration name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="weather-report.weather-producer.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.weather_report.WeatherProducerApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.weather_report.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
     </configuration>
     <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
       <deployment type="docker-compose.yml" />
@@ -155,8 +200,18 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <list>
+      <item itemvalue="Application.WeatherProducerApplication" />
+      <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
+      <item itemvalue="Gradle.weather-report [build]" />
+      <item itemvalue="Gradle.weather-report [clean]" />
+      <item itemvalue="Spring Boot.WeatherProducerApplication" />
+    </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.WeatherProducerApplication" />
+        <item itemvalue="Gradle.weather-report [build]" />
+        <item itemvalue="Gradle.weather-report [clean]" />
         <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
       </list>
     </recent_temporary>
@@ -181,5 +236,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

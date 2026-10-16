@@ -1,4 +1,4 @@
-package com.example.weather_report.controller;
+package com.example.weather_report.service;
 
 import com.example.core.model.DailyList;
 import org.springframework.beans.factory.annotation.Autowired;
