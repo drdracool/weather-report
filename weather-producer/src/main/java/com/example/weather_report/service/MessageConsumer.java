@@ -1,23 +1,20 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.DailyList;
-import com.example.core.model.DailyWeatherResponse;
+import com.example.weather_report.model.SubscriptionKafkaMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.KafkaHeaders;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 @Service
 public class MessageConsumer {
     @Autowired
-    private DailyKafkaProducer dailyKafkaProducer;
-
-    @Autowired
     private WeatherService weatherService;
 
-    @KafkaListener(topics = "daily-weather-request", groupId = "${spring.kafka.consumer.group-id}")
-    public void listen(String message) {
-        System.out.println("received message: " + message);
-        DailyList dailyApiResponse = weatherService.getDailyWeather(message);
-        dailyKafkaProducer.sendMessage(dailyApiResponse);
+    @KafkaListener(topics = "weather-subscription-event", groupId = "${spring.kafka.consumer.group-id}")
+    public void listen(@Payload SubscriptionKafkaMessage message) {
+        System.out.println("message: " + message.subscriptionRequest() + " " + message.city());
+        weatherService.handleSubscriptionRequest(message);
     }
 }

@@ -5,11 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/SubscriptionKafkaMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/SubscriptionRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/DailyKafkaProducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/KafkaProducerConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/DailyKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/DailyKafkaProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/controller/WeatherController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/DailyWeatherResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/DailyWeather.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherProducerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherProducerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaConsumerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaProducerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/DailyKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherMessageProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/MessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/MessageConsumer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +42,17 @@
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="weather-report" type="f1a62948:ProjectNode" />
               </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="weather-report" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="weather-report" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="build" type="c8890929:TasksNode$1" />
+              </path>
             </expand>
             <select />
           </tree_state>
@@ -44,7 +63,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
         <option value="Class" />
+        <option value="Record" />
       </list>
     </option>
   </component>
@@ -79,6 +100,8 @@
     "Gradle.Build weather-report.executor": "Run",
     "Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
     "Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
+    "Gradle.weather-report [build].executor": "Run",
+    "Gradle.weather-report [clean].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -210,9 +233,9 @@
     <recent_temporary>
       <list>
         <item itemvalue="Spring Boot.WeatherProducerApplication" />
-        <item itemvalue="Gradle.weather-report [build]" />
         <item itemvalue="Gradle.weather-report [clean]" />
         <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
+        <item itemvalue="Gradle.weather-report [build]" />
       </list>
     </recent_temporary>
   </component>

@@ -1,7 +1,8 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.DailyList;
-import com.example.core.model.DailyWeatherResponse;
+import com.example.core.model.DailyWeather;
+import com.example.weather_report.model.SubscriptionKafkaMessage;
+import com.example.weather_report.model.SubscriptionRequest;
 import com.example.weather_report.model.TimelineWeatherResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -24,12 +25,26 @@ public class WeatherService {
     @Value("${tomorrow.timeline.api.url}")
     private String timelineApiUrl;
 
-    public DailyList getDailyWeather(String city) {
+    private final List<String> targetCityList = new ArrayList<>();
+
+    public void handleSubscriptionRequest(SubscriptionKafkaMessage subscriptionKafkaMessage) {
+        SubscriptionRequest subscriptionRequest = SubscriptionRequest.valueOf(subscriptionKafkaMessage.subscriptionRequest());
+        switch (subscriptionRequest) {
+            case ADD:
+                targetCityList.add(subscriptionKafkaMessage.city());
+                break;
+            case REMOVE:
+                targetCityList.removeIf(city -> city.equals(subscriptionKafkaMessage.city()));
+                break;
+        }
+    }
+
+    public DailyWeather getDailyWeather(String city) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<DailyWeatherResponse> response = restTemplate.exchange(dailyApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
+        ResponseEntity<DailyWeather> response = restTemplate.exchange(dailyApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
         }, city, apiKey);
         assert response.getBody() != null;
-        return response.getBody().getTimelines();
+        return response.getBody();
     }
 
     public TimelineWeatherResponse getTimelineWeather(String city) {
@@ -65,4 +80,10 @@ public class WeatherService {
 
         return new RequestData(city, fields, endTime);
     }
+
+    public List<String> getTargetCityList() {
+        System.out.println("get target city list is called. Current list size: " + targetCityList.size());
+        return targetCityList;
+    }
+
 }
