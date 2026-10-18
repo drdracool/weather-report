@@ -82,6 +82,4 @@ public class DailyValues {
     private int weatherCodeMax;
     private String sunriseTime;
     private String sunsetTime;
-
-
 }

@@ -5,6 +5,15 @@ spring:
     bootstrap-servers: localhost:9092
     consumer:
       group-id: weather-storer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: draco
+    password: 111
+  jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
+    properties.hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+
 server:
   port: 8081
 

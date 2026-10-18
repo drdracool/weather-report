@@ -32,3 +32,17 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
     ports:
       - "9092:9092"
+
+  postgres:
+    image: postgres:18
+    container_name: postgreSQL-dev
+    environment:
+      POSTGRES_USER: 'draco'
+      POSTGRES_PASSWORD: '111'
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
