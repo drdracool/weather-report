@@ -1,8 +1,8 @@
 package com.example.weather_report.service;
 
 import com.example.core.model.DailyWeather;
-import com.example.weather_report.model.SubscriptionKafkaMessage;
-import com.example.weather_report.model.SubscriptionRequest;
+import com.example.core.model.SubscriptionKafkaMessage;
+import com.example.core.model.SubscriptionRequest;
 import com.example.weather_report.model.TimelineWeatherResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;

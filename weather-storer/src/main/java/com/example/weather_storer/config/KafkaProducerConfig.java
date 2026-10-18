@@ -1,4 +1,4 @@
-package com.example.weather_storer;
+package com.example.weather_storer.config;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;

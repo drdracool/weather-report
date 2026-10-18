@@ -3,3 +3,8 @@ spring:
     name: weather-storer
   kafka:
     bootstrap-servers: localhost:9092
+    consumer:
+      group-id: weather-storer
+server:
+  port: 8081
+
