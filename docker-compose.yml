@@ -37,7 +37,6 @@ services:
     image: postgres:18
     container_name: postgreSQL-dev
     environment:
-      POSTGRES_USER: 'draco'
       POSTGRES_PASSWORD: '111'
     ports:
       - "5432:5432"

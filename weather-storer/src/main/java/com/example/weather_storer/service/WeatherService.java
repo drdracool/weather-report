@@ -4,8 +4,12 @@ import com.example.core.model.DailyValues;
 import com.example.core.model.DailyWeather;
 import com.example.weather_storer.entity.DailyWeatherEntity;
 import com.example.weather_storer.repository.DailyWeatherRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
+@Transactional
 public class WeatherService {
     @Autowired
     private DailyWeatherRepository dailyWeatherRepository;

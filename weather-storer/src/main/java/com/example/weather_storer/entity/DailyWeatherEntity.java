@@ -3,7 +3,7 @@ package com.example.weather_storer.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "dailyWeather")
+@Table(name = "dailyweather")
 public class DailyWeatherEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
