@@ -1,0 +1,12 @@
+{
+  "name": "frontend",
+  "private": true,
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./style.css -o ../resources/static/main.css --minify",
+    "watch": "npx @tailwindcss/cli --watch -i ./style.css -o ../resources/static/main.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.3.3",
+    "@tailwindcss/cli": "^4.3.3"
+  }
+}

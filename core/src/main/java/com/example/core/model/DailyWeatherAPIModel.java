@@ -3,7 +3,8 @@ package com.example.core.model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class DailyWeather {
+public class DailyWeatherAPIModel {
+
     public Location getLocation() {
         return location;
     }

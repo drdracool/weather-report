@@ -1,6 +1,6 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.DailyWeather;
+import com.example.core.model.DailyWeatherAPIModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -11,7 +11,7 @@ import java.util.UUID;
 @Service
 public class WeatherMessageProducer {
     @Autowired
-    private KafkaTemplate<String, DailyWeather> kafkaTemplate;
+    private KafkaTemplate<String, DailyWeatherAPIModel> kafkaTemplate;
 
     @Autowired
     private WeatherService weatherService;
@@ -20,7 +20,7 @@ public class WeatherMessageProducer {
     @Scheduled(fixedDelay = 30000)
     public void sendDailyMessage() {
         for (var city : weatherService.getTargetCityList()) {
-            DailyWeather daily = weatherService.getDailyWeather(city);
+            DailyWeatherAPIModel daily = weatherService.getDailyWeather(city);
             kafkaTemplate.send("daily-weather", UUID.randomUUID().toString(), daily);
         }
     }

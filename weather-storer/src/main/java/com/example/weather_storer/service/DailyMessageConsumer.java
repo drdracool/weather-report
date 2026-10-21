@@ -1,6 +1,6 @@
 package com.example.weather_storer.service;
 
-import com.example.core.model.DailyWeather;
+import com.example.core.model.DailyWeatherAPIModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -12,7 +12,7 @@ public class DailyMessageConsumer {
     private WeatherService weatherService;
 
     @KafkaListener(topics = "daily-weather", groupId = "${spring.kafka.consumer.group-id}")
-    public void listen(@Payload DailyWeather message) {
+    public void listen(@Payload DailyWeatherAPIModel message) {
         System.out.println("message received by weather storer: " + message.getLocation().getName());
         weatherService.upsertDailyWeather(message);
     }

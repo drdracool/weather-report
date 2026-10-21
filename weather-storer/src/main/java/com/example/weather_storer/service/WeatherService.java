@@ -1,12 +1,15 @@
 package com.example.weather_storer.service;
 
 import com.example.core.model.DailyValues;
-import com.example.core.model.DailyWeather;
+import com.example.core.model.DailyWeatherAPIModel;
+import com.example.core.model.DailyWeatherDTO;
 import com.example.weather_storer.entity.DailyWeatherEntity;
 import com.example.weather_storer.repository.DailyWeatherRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -14,7 +17,7 @@ public class WeatherService {
     @Autowired
     private DailyWeatherRepository dailyWeatherRepository;
 
-    public void upsertDailyWeather(DailyWeather message) {
+    public void upsertDailyWeather(DailyWeatherAPIModel message) {
         String city = message.getLocation().getName();
 
         for (var dailyWeather : message.getTimelines().getDaily()) {
@@ -36,8 +39,26 @@ public class WeatherService {
                     actualWeatherData.getSunsetTime()
             );
             dailyWeatherRepository.save(weather);
-            System.out.println("saved one weather to database");
         }
+    }
 
+    public List<DailyWeatherDTO> getDailyWeather(String city) {
+        List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByName(city);
+        return dailyWeatherEntityList.stream().map(this::convertDailyWeatherEntityToDailyWeather).toList();
+    }
+
+    private DailyWeatherDTO convertDailyWeatherEntityToDailyWeather(DailyWeatherEntity entity) {
+        return new DailyWeatherDTO(
+                entity.getName(),
+                entity.getTime(),
+                entity.getTemperatureApparentAvg(),
+                entity.getWindSpeedAvg(),
+                entity.getWindGustAvg(),
+                entity.getPrecipitationProbabilityAvg(),
+                entity.getRainIntensityAvg(),
+                entity.getUvIndexAvg(),
+                entity.getWeatherCodeMax(),
+                entity.getSunriseTime(),
+                entity.getSunsetTime());
     }
 }

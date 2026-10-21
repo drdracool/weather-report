@@ -1,7 +1,6 @@
 package com.example.weather_report.config;
 
-import com.example.core.model.DailyList;
-import com.example.core.model.DailyWeather;
+import com.example.core.model.DailyWeatherAPIModel;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,7 +18,7 @@ public class KafkaProducerConfig {
     private String brokerServer;
 
     @Bean
-    public ProducerFactory<String, DailyWeather> dailyProducerFactory() {
+    public ProducerFactory<String, DailyWeatherAPIModel> dailyProducerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
@@ -28,7 +27,7 @@ public class KafkaProducerConfig {
     }
 
     @Bean
-    public KafkaTemplate<String, DailyWeather> dailyResponseKafkaTemplate() {
+    public KafkaTemplate<String, DailyWeatherAPIModel> dailyResponseKafkaTemplate() {
         return new KafkaTemplate<>(dailyProducerFactory());
     }
 }

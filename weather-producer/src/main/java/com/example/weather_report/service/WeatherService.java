@@ -1,6 +1,6 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.DailyWeather;
+import com.example.core.model.DailyWeatherAPIModel;
 import com.example.core.model.SubscriptionKafkaMessage;
 import com.example.core.model.SubscriptionRequest;
 import com.example.weather_report.model.TimelineWeatherResponse;
@@ -39,9 +39,9 @@ public class WeatherService {
         }
     }
 
-    public DailyWeather getDailyWeather(String city) {
+    public DailyWeatherAPIModel getDailyWeather(String city) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<DailyWeather> response = restTemplate.exchange(dailyApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
+        ResponseEntity<DailyWeatherAPIModel> response = restTemplate.exchange(dailyApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
         }, city, apiKey);
         assert response.getBody() != null;
         return response.getBody();

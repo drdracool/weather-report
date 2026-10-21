@@ -1,0 +1,4 @@
+package com.example.core.model;
+
+public record DailyWeatherDTO(String name, String time, double temperatureApparentAvg, double windSpeedAvg, double windGustAvg, double precipitationProbabilityAvg, double rainIntensityAvg, int uvIndexAvg, int weatherCodeMax, String sunriseTime, String sunsetTime) {
+}
