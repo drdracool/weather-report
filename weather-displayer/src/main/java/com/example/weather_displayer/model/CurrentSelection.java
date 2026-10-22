@@ -8,6 +8,12 @@ public class CurrentSelection {
     public CurrentSelection() {
     }
 
+    public CurrentSelection(String city, Activity activity, Integer currentHour) {
+        this.city = city;
+        this.activity = activity;
+        this.currentHour = currentHour;
+    }
+
     public String getCity() {
         return city;
     }

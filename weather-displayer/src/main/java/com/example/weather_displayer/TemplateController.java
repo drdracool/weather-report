@@ -21,8 +21,6 @@ public class TemplateController {
     @Autowired
     private WeatherDisplayService weatherDisplayService;
 
-    static List<String> searchResults =
-            List.of("one", "two", "three", "four", "five");
     static HashMap<Activity, Integer> activityScores = new HashMap<>();
     List<String> cities = new ArrayList<>();
     CurrentSelection currentSelection = new CurrentSelection();
@@ -32,6 +30,7 @@ public class TemplateController {
         initializeActivityScores();
         cities = weatherDisplayService.getCityList();
         System.out.println("cities: " + cities);
+        currentSelection = new CurrentSelection(cities.getFirst(), Activity.WALKING, getCurrentHour());
     }
 
     private void initializeActivityScores() {
@@ -40,21 +39,11 @@ public class TemplateController {
         }
     }
 
-
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("results", searchResults);
-        return "index";
-    }
-
-    @GetMapping("/search")
-    public String search(String q, Model model) {
-        var filtered = searchResults
-                .stream()
-                .filter(s -> s.startsWith(q.toLowerCase()))
-                .toList();
-        model.addAttribute("results", filtered);
-        return "search :: results";
+    public String sidebar(Model model) {
+        model.addAttribute("cities", cities);
+        model.addAttribute("currentSelection", currentSelection);
+        return "sidebar";
     }
 
     private Integer getCurrentHour() {

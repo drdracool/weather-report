@@ -6,11 +6,8 @@
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
-<main class="my-5">
-    <div class="container">
-        <!-- ... -->
-        <div th:replace="sidebar::sidebar" /></div>
-    </div>
+<main class="d-flex flex-column flex-lg-row min-vh-100">
+    <div th:replace="sidebar::sidebar" />
 </main>
 </body>
 </html>

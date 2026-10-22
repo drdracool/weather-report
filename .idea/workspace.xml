@@ -7,17 +7,11 @@
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/frontend/main.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/frontend/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/frontend/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/frontend/style.css" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/main.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/CurrentSelection.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/CurrentSelection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/navigation.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/search.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,10 +20,7 @@
   </component>
   <component name="DatabaseLocalColorSettings">
     <colors>
-      <entry key="3eb15f19-dbde-453f-92c5-efd09fe9d141" value="" />
-      <entry key="883ac6a6-4468-483b-95d5-de6a5783ee55" value="" />
       <entry key="9ae1c4b3-ef2c-486a-b09d-1c4fccde5ec5" value="" />
-      <entry key="c734c659-23f2-431e-ab40-c4d1a804f7b8" value="" />
     </colors>
   </component>
   <component name="ExternalProjectsData">
@@ -107,6 +98,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Unnamed.executor": "Run",
+    "Compound.All.executor": "Run",
     "Docker.docker-compose.yml.db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yml.postgres: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
@@ -126,7 +118,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/yim/Downloads/index.html",
+    "last_opened_file_path": "/home/yim/Downloads/Is it a day for…_ (Bootstrap 5.3.8 preview).html",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.stylelint": "true",
     "node.js.detected.package.tslint": "true",
@@ -139,7 +131,7 @@
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "configurable.stylesheets.stylelint"
+    "settings.editor.selected.configurable": "project.propCompiler"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -151,7 +143,6 @@
   </component>
   <component name="RunManager" selected="Spring Boot.WeatherDisplayerApplication">
     <configuration name="All" type="CompoundRunConfigurationType">
-      <toRun name="WeatherDisplayerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
       <method v="2" />
@@ -216,6 +207,16 @@
       <module name="weather-producer" />
       <option name="filePath" />
       <method v="2" />
+    </configuration>
+    <configuration name="WeatherDisplayerAndAll" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <option name="ALTERNATIVE_JRE_PATH" value="jbr-25" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <module name="weather-report.weather-displayer.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.weather_displayer.WeatherDisplayerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="RunConfigurationTask" enabled="true" run_configuration_name="All" run_configuration_type="CompoundRunConfigurationType" />
+      </method>
     </configuration>
     <configuration name="WeatherDisplayerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
@@ -306,6 +307,7 @@
       <item itemvalue="Spring Boot.WeatherStorerApplication" />
       <item itemvalue="Spring Boot.WeatherProducerApplication" />
       <item itemvalue="Spring Boot.WeatherDisplayerApplication" />
+      <item itemvalue="Spring Boot.WeatherDisplayerAndAll" />
     </list>
     <recent_temporary>
       <list>
