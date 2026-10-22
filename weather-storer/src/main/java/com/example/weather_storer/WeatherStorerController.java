@@ -1,15 +1,22 @@
 package com.example.weather_storer;
 
+import com.example.weather_storer.service.WeatherService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @Controller
-@RequestMapping("/")
+@RestController
 public class WeatherStorerController {
 
-//    @GetMapping("/cities")
-//    public List<String> getCities() {
-//
-//    }
+    @Autowired
+    private WeatherService weatherService;
+
+    @GetMapping("/cities")
+    public List<String> getCities() {
+        return weatherService.getTargetCityList();
+    }
 }

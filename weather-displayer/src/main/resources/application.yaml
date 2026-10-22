@@ -1,3 +1,6 @@
 spring:
   application:
     name: weather-displayer
+
+server:
+  port: 8000
