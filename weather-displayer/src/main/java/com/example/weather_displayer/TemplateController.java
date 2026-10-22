@@ -40,10 +40,10 @@ public class TemplateController {
     }
 
     @GetMapping("/")
-    public String sidebar(Model model) {
+    public String index(Model model) {
         model.addAttribute("cities", cities);
         model.addAttribute("currentSelection", currentSelection);
-        return "sidebar";
+        return "index";
     }
 
     private Integer getCurrentHour() {

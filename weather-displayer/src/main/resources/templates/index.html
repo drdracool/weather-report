@@ -6,8 +6,60 @@
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
-<main class="d-flex flex-column flex-lg-row min-vh-100">
-    <div th:replace="sidebar::sidebar" />
-</main>
+<div class="d-flex flex-column flex-lg-row min-vh-100">
+    <div th:replace="sidebar::sidebar(cities=${cities},currentSelection=${currentSelection})" />
+
+    <main class="flex-grow-1 min-w-0 p-3 px-lg-5 pt-lg-4 pb-lg-5 d-flex flex-column gap-4">
+
+        <!-- Date + prev/next -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button class="tap nav-btn" aria-label="Previous day">‹</button>
+            <button class="tap nav-btn" aria-label="Next day">›</button>
+            <div class="ms-2">
+                <div class="small text-body-secondary">Berlin · today</div>
+                <div class="font-display display-5 lh-1">Monday, 19 October</div>
+            </div>
+        </div>
+
+        <div id="days" class="d-flex gap-2"></div>
+        <div id="acts" class="d-flex flex-wrap gap-1 bg-white rounded-3 p-1"></div>
+
+        <!-- Hero score + hourly chart -->
+        <div class="row g-4">
+            <section class="col-lg-4">
+                <div class="bg-primary text-white rounded-3 p-4 h-100 d-flex flex-column gap-1">
+                    <div class="label-caps">Walking · Mon 19</div>
+                    <div class="font-display hero-score">71</div>
+                    <div class="fs-4 fw-bold lh-sm">Good day for a walk</div>
+                    <div class="opacity-90">Best window 09:00–16:00. Evening cools down and the wind picks up.</div>
+                </div>
+            </section>
+            <section class="col-lg-8">
+                <div class="bg-white rounded-3 p-4 pb-3 h-100 d-flex flex-column gap-3">
+                    <div class="d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
+                        <span>Score by hour</span>
+                        <span>
+              <b class="zone-dot-good">■</b> Good 70+ &nbsp;
+              <b class="zone-dot-fair">■</b> Fair 45–69 &nbsp;
+              <b class="zone-dot-poor">■</b> Poor under 45
+            </span>
+                    </div>
+                    <div id="bars" class="chart d-flex align-items-end gap-1"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- How it is calculated -->
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-2">
+            <h2 class="font-display fs-2 mb-0">How the walking score is calculated</h2>
+            <span class="small text-body-secondary">12:00 · tap any hour to change</span>
+        </div>
+        <p class="text-body-secondary mb-0 measure">Each value is placed on a poor-to-ideal scale, turned into a sub-score, then weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
+        <div id="tiles" class="row g-3"></div>
+        <div class="text-end fs-5 text-body-secondary">
+            0.40 × 90 + 0.35 × 95 + 0.25 × 75 = <b class="font-display fs-1 align-middle zone-text-good">88</b>
+        </div>
+    </main>
+    </div>
 </body>
 </html>
