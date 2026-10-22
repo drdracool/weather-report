@@ -25,18 +25,11 @@ public class WeatherService {
     @Value("${tomorrow.timeline.api.url}")
     private String timelineApiUrl;
 
-    private final List<String> targetCityList = new ArrayList<>();
+    private List<String> targetCityList = new ArrayList<>();
 
-    public void handleSubscriptionRequest(SubscriptionKafkaMessage subscriptionKafkaMessage) {
-        SubscriptionRequest subscriptionRequest = SubscriptionRequest.valueOf(subscriptionKafkaMessage.subscriptionRequest());
-        switch (subscriptionRequest) {
-            case ADD:
-                targetCityList.add(subscriptionKafkaMessage.city());
-                break;
-            case REMOVE:
-                targetCityList.removeIf(city -> city.equals(subscriptionKafkaMessage.city()));
-                break;
-        }
+    public void handleNewCityList(List<String> newCityList) {
+        targetCityList = newCityList;
+        System.out.println("new target city list: " + String.valueOf(targetCityList));
     }
 
     public DailyWeatherAPIModel getDailyWeather(String city) {

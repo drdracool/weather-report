@@ -4,10 +4,13 @@ import com.example.core.model.DailyValues;
 import com.example.core.model.DailyWeatherAPIModel;
 import com.example.core.model.DailyWeatherDTO;
 import com.example.weather_storer.entity.DailyWeatherEntity;
+import com.example.core.model.CityList;
 import com.example.weather_storer.repository.DailyWeatherRepository;
+import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -16,6 +19,17 @@ import java.util.List;
 public class WeatherService {
     @Autowired
     private DailyWeatherRepository dailyWeatherRepository;
+
+    @Autowired
+    private SubscriptionKafkaProducer subscriptionKafkaProducer;
+
+    private final List<String> targetCityList = List.of("vienna", "shanghai", "tokyo");
+
+    @PostConstruct
+    private void initialize() {
+        CityList list = new CityList(targetCityList);
+        subscriptionKafkaProducer.sendMessage(list);
+    }
 
     public void upsertDailyWeather(DailyWeatherAPIModel message) {
         String city = message.getLocation().getName();
@@ -45,6 +59,10 @@ public class WeatherService {
     public List<DailyWeatherDTO> getDailyWeather(String city) {
         List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByName(city);
         return dailyWeatherEntityList.stream().map(this::convertDailyWeatherEntityToDailyWeather).toList();
+    }
+
+    public List<String> getTargetCityList() {
+        return targetCityList;
     }
 
     private DailyWeatherDTO convertDailyWeatherEntityToDailyWeather(DailyWeatherEntity entity) {

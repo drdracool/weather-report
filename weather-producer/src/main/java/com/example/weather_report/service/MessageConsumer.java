@@ -1,10 +1,12 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.SubscriptionKafkaMessage;
+import com.example.core.model.CityList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class MessageConsumer {
@@ -12,8 +14,7 @@ public class MessageConsumer {
     private WeatherService weatherService;
 
     @KafkaListener(topics = "weather-subscription-event", groupId = "${spring.kafka.consumer.group-id}")
-    public void listen(@Payload SubscriptionKafkaMessage message) {
-        System.out.println("message: " + message.subscriptionRequest() + " " + message.city());
-        weatherService.handleSubscriptionRequest(message);
+    public void listen(@Payload CityList cityList) {
+        weatherService.handleNewCityList(cityList.cities());
     }
 }

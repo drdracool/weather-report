@@ -1,5 +1,6 @@
 package com.example.weather_storer.config;
 
+import com.example.core.model.CityList;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,7 +20,7 @@ public class KafkaProducerConfig {
     private String brokerServer;
 
     @Bean
-    public ProducerFactory<String, String> dailyProducerFactory() {
+    public ProducerFactory<String, CityList> cityProducerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
@@ -28,7 +29,7 @@ public class KafkaProducerConfig {
     }
 
     @Bean
-    public KafkaTemplate<String, String> dailyRequestKafkaTemplate() {
-        return new KafkaTemplate<>(dailyProducerFactory());
+    public KafkaTemplate<String, CityList> citySubscriptionKafkaTemplate() {
+        return new KafkaTemplate<>(cityProducerFactory());
     }
 }

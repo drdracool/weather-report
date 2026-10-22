@@ -1,4 +1,6 @@
 spring:
+  jackson:
+    deserialization.UNWRAP_SINGLE_VALUE_ARRAYS: true
   config:
     import: optional:file:.env.properties
   application:
