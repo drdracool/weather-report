@@ -3,7 +3,7 @@ package com.example.core.model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class DailyWeatherAPIModel {
+public class WeatherAPIModel {
 
     public Location getLocation() {
         return location;
@@ -13,15 +13,15 @@ public class DailyWeatherAPIModel {
         this.location = location;
     }
 
-    public DailyList getTimelines() {
+    public CityWeatherForcast getTimelines() {
         return timelines;
     }
 
-    public void setTimelines(DailyList timelines) {
+    public void setTimelines(CityWeatherForcast timelines) {
         this.timelines = timelines;
     }
 
-    private DailyList timelines;
+    private CityWeatherForcast timelines;
     private Location location;
 }
 

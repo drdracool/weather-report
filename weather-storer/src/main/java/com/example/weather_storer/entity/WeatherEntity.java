@@ -3,16 +3,17 @@ package com.example.weather_storer.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "dailyweather")
-public class DailyWeatherEntity {
+@Table(name = "weather")
+public class WeatherEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    public DailyWeatherEntity() {
+    public WeatherEntity() {
     }
 
-    public DailyWeatherEntity(String city, String name, String time, double temperatureApparentAvg, double windSpeedAvg, double windGustAvg, double precipitationProbabilityAvg, double rainIntensityAvg, int uvIndexAvg, int weatherCodeMax, String sunriseTime, String sunsetTime) {
+    public WeatherEntity(boolean isDailyWeather, String city, String name, String time, double temperatureApparentAvg, double windSpeedAvg, double windGustAvg, double precipitationProbabilityAvg, double rainIntensityAvg, int uvIndexAvg, int weatherCodeMax, String sunriseTime, String sunsetTime) {
+        this.isDailyWeather = isDailyWeather;
         this.city = city;
         this.name = name;
         this.time = time;
@@ -26,6 +27,8 @@ public class DailyWeatherEntity {
         this.sunriseTime = sunriseTime;
         this.sunsetTime = sunsetTime;
     }
+
+    boolean isDailyWeather;
 
     private String city;
 
@@ -49,6 +52,14 @@ public class DailyWeatherEntity {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public boolean isDailyWeather() {
+        return isDailyWeather;
+    }
+
+    public void setDailyWeather(boolean dailyWeather) {
+        isDailyWeather = dailyWeather;
     }
 
     public String getCity() {

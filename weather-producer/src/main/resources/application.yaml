@@ -13,9 +13,6 @@ spring:
 tomorrow:
   api:
     key: ${TOMORROW_API_KEY}
-  daily:
+  forecast:
     api:
       url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&apikey={apikey}"
-  timeline:
-    api:
-      url: "https://api.tomorrow.io/v4/timelines?apikey={apikey}"

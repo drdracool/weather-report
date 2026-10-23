@@ -1,6 +1,6 @@
 package com.example.core.model;
 
-public class DailyValues {
+public class WeatherValues {
     public double getTemperatureApparentAvg() {
         return temperatureApparentAvg;
     }

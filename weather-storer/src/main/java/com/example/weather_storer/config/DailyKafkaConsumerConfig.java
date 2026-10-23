@@ -1,6 +1,6 @@
 package com.example.weather_storer.config;
 
-import com.example.core.model.DailyWeatherAPIModel;
+import com.example.core.model.WeatherAPIModel;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,7 +24,7 @@ public class DailyKafkaConsumerConfig {
     private String groupId;
 
     @Bean
-    public ConsumerFactory<String, DailyWeatherAPIModel> subscriptionConsumerFactory() {
+    public ConsumerFactory<String, WeatherAPIModel> subscriptionConsumerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
@@ -40,19 +40,19 @@ public class DailyKafkaConsumerConfig {
 
         // Configure JsonDeserializer trusted packages so it can map to your record
         configs.put(JacksonJsonDeserializer.TRUSTED_PACKAGES, "*");
-        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, DailyWeatherAPIModel.class.getName());
+        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, WeatherAPIModel.class.getName());
         configs.put(JacksonJsonDeserializer.USE_TYPE_INFO_HEADERS, false);
 
         return new DefaultKafkaConsumerFactory<>(
                 configs,
                 new StringDeserializer(),
-                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(DailyWeatherAPIModel.class, false))
+                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(WeatherAPIModel.class, false))
         );
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, DailyWeatherAPIModel> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, DailyWeatherAPIModel> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, WeatherAPIModel> kafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, WeatherAPIModel> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(subscriptionConsumerFactory());
         return factory;
