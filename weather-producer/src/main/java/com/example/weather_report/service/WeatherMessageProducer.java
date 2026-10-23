@@ -22,7 +22,7 @@ public class WeatherMessageProducer {
     public void sendDailyMessage(List<String> cities) {
         for (var city : cities) {
             DailyWeatherAPIModel daily = weatherApiService.getDailyWeather(city);
-            kafkaTemplate.send("daily-weather", city + UUID.randomUUID(), daily);
+            kafkaTemplate.send("daily-weather", city + "|" + UUID.randomUUID(), daily);
         }
     }
 }

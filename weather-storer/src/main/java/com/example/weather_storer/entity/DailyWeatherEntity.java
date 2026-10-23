@@ -12,7 +12,8 @@ public class DailyWeatherEntity {
     public DailyWeatherEntity() {
     }
 
-    public DailyWeatherEntity(String name, String time, double temperatureApparentAvg, double windSpeedAvg, double windGustAvg, double precipitationProbabilityAvg, double rainIntensityAvg, int uvIndexAvg, int weatherCodeMax, String sunriseTime, String sunsetTime) {
+    public DailyWeatherEntity(String city, String name, String time, double temperatureApparentAvg, double windSpeedAvg, double windGustAvg, double precipitationProbabilityAvg, double rainIntensityAvg, int uvIndexAvg, int weatherCodeMax, String sunriseTime, String sunsetTime) {
+        this.city = city;
         this.name = name;
         this.time = time;
         this.temperatureApparentAvg = temperatureApparentAvg;
@@ -25,6 +26,8 @@ public class DailyWeatherEntity {
         this.sunriseTime = sunriseTime;
         this.sunsetTime = sunsetTime;
     }
+
+    private String city;
 
     private String name;
 
@@ -46,6 +49,14 @@ public class DailyWeatherEntity {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public String getName() {
