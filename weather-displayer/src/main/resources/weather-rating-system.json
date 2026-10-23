@@ -1,0 +1,111 @@
+{
+  "walking": {
+    "temperature": [
+      {
+        "min": 18,
+        "max": 22,
+        "score": 100
+      },
+      {
+        "min": 14,
+        "max": 18,
+        "score": 85
+      },
+      {
+        "min": 22,
+        "max": 26,
+        "score": 85
+      },
+      {
+        "min": 10,
+        "max": 14,
+        "score": 65
+      },
+      {
+        "min": 26,
+        "max": 29,
+        "score": 65
+      },
+      {
+        "min": 5,
+        "max": 10,
+        "score": 40
+      },
+      {
+        "min": 29,
+        "max": 32,
+        "score": 40
+      },
+      {
+        "min": 0,
+        "max": 5,
+        "score": 20
+      },
+      {
+        "min": 32,
+        "max": 35,
+        "score": 20
+      },
+      {
+        "min": -40,
+        "max": 0,
+        "score": 5
+      },
+      {
+        "min": 35,
+        "max": 50,
+        "score": 5
+      }
+    ],
+    "precipitation": [
+      {
+        "min": 0,
+        "max": 1,
+        "score": 100
+      },
+      {
+        "min": 1,
+        "max": 20,
+        "score": 90
+      },
+      {
+        "min": 20,
+        "max": 40,
+        "score": 60
+      },
+      {
+        "min": 40,
+        "max": 70,
+        "score": 30
+      },
+      {
+        "min": 70,
+        "max": 101,
+        "score": 10
+      }
+    ],
+    "windSpeed": [
+      {
+        "min": 0,
+        "max": 4.2,
+        "score": 100
+      },
+      {
+        "min": 4.2,
+        "max": 6.9,
+        "score": 80
+      },
+      {
+        "min": 6.9,
+        "max": 11.1,
+        "score": 50
+      },
+      {
+        "min": 11.1,
+        "max": 100,
+        "score": 20
+      }
+    ],
+    "weight": [0.35, 0.4, 0.25]
+  }
+}

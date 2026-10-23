@@ -28,9 +28,7 @@ public class TemplateController {
     @PostConstruct
     private void initialize() {
         initializeActivityScores();
-        cities = weatherDisplayService.getCityList();
-        System.out.println("cities: " + cities);
-        currentSelection = new CurrentSelection(cities.getFirst(), Activity.WALKING, getCurrentHour());
+//        currentSelection = new CurrentSelection(cities.getFirst(), Activity.WALKING, getCurrentHour());
     }
 
     private void initializeActivityScores() {

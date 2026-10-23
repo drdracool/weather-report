@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="d-flex flex-column flex-lg-row min-vh-100">
-    <div th:replace="sidebar::sidebar(cities=${cities},currentSelection=${currentSelection})" />
+    <div th:replace="~{sidebar::sidebar(cities=${cities},currentSelection=${currentSelection})}" />
 
     <main class="flex-grow-1 min-w-0 p-3 px-lg-5 pt-lg-4 pb-lg-5 d-flex flex-column gap-4">
 
@@ -16,8 +16,8 @@
             <button class="tap nav-btn" aria-label="Previous day">‹</button>
             <button class="tap nav-btn" aria-label="Next day">›</button>
             <div class="ms-2">
-                <div class="small text-body-secondary">Berlin · today</div>
-                <div class="font-display display-5 lh-1">Monday, 19 October</div>
+                <div class="small text-body-secondary">[[${currentSelection.city}]] · today</div>
+                <div class="font-display display-5 lh-1">Monday, 15 October</div>
             </div>
         </div>
 
