@@ -44,8 +44,8 @@ public class WeatherService {
     }
 
     private void saveWeatherData(WeatherObject weatherObject, boolean isDailyWeather, String city, String name) {
-        if (weatherRepository.existsByNameAndTime(name, weatherObject.getTime())) {
-            weatherRepository.deleteByNameAndTime(name, weatherObject.getTime());
+        if (weatherRepository.existsByNameAndTimeAndIsDailyWeather(name, weatherObject.getTime(), isDailyWeather)) {
+            weatherRepository.deleteByNameAndTimeAndIsDailyWeather(name, weatherObject.getTime(), isDailyWeather);
         }
         WeatherValues actualWeatherData = weatherObject.getValues();
         WeatherEntity weather = new WeatherEntity(
