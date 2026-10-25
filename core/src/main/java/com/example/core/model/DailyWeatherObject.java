@@ -1,6 +1,6 @@
 package com.example.core.model;
 
-public class WeatherObject {
+public class DailyWeatherObject {
     public String getTime() {
         return time;
     }
@@ -9,14 +9,14 @@ public class WeatherObject {
         this.time = time;
     }
 
-    public WeatherValues getValues() {
+    public DailyWeatherValues getValues() {
         return values;
     }
 
-    public void setValues(WeatherValues values) {
+    public void setValues(DailyWeatherValues values) {
         this.values = values;
     }
 
     private String time;
-    private WeatherValues values;
+    private DailyWeatherValues values;
 }

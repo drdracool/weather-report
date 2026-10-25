@@ -3,22 +3,22 @@ package com.example.core.model;
 import java.util.List;
 
 public class CityWeatherForcast {
-    List<WeatherObject> daily;
-    List<WeatherObject> hourly;
+    List<DailyWeatherObject> daily;
+    List<HourlyWeatherObject> hourly;
 
-    public List<WeatherObject> getDaily() {
+    public List<DailyWeatherObject> getDaily() {
         return daily;
     }
 
-    public void setDaily(List<WeatherObject> daily) {
+    public void setDaily(List<DailyWeatherObject> daily) {
         this.daily = daily;
     }
 
-    public List<WeatherObject> getHourly() {
+    public List<HourlyWeatherObject> getHourly() {
         return hourly;
     }
 
-    public void setHourly(List<WeatherObject> hourly) {
+    public void setHourly(List<HourlyWeatherObject> hourly) {
         this.hourly = hourly;
     }
 }
