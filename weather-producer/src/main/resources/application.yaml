@@ -15,4 +15,4 @@ tomorrow:
     key: ${TOMORROW_API_KEY}
   forecast:
     api:
-      url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&apikey={apikey}"
+      url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"

@@ -13,7 +13,7 @@ public class DailyMessageConsumer {
     @Autowired
     private WeatherService weatherService;
 
-    @KafkaListener(topics = "daily-weather", groupId = "${spring.kafka.consumer.group-id}")
+    @KafkaListener(topics = "city-weather", groupId = "${spring.kafka.consumer.group-id}")
     public void listen(@Payload WeatherAPIModel message,
                        @Header(KafkaHeaders.RECEIVED_KEY) String key) {
         System.out.println("message received by weather storer: " + message.getLocation().getName());
