@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -29,7 +30,8 @@ public class WeatherService {
     }
 
     public void upsertDailyWeather(String key, WeatherAPIModel message) {
-        String city = String.valueOf(Arrays.stream(key.split("|")).findFirst());
+        String[] keyList = key.split("\\|");
+        String city = keyList[0];
         String name = message.getLocation().getName();
 
         for (var dailyWeather : message.getTimelines().getDaily()) {
