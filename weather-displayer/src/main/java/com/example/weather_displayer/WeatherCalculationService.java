@@ -15,12 +15,14 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-
 @Service
 public class WeatherCalculationService {
     RatingSystem ratingSystem;
     List<String> cities;
-    List<cityFiveDayScore> citiesFiveDayScores = new ArrayList<>();
+    List<CityFiveDayScore> citiesFiveDayScores = new ArrayList<>();
+
+    String BAD_WEATHER_REASON = "Severe weather conditions such as heavy rain, snow, ice pellets, or thunderstorms are forecasted, creating hazardous environments and absolute loss of traction for all outdoor activities.";
+    String RAINY_WEATHER_REASON = "Reduced visibility from fog or active precipitation has developed, restricting high-speed vehicles and open-air setups while remaining manageable only for slow-paced walking.";
 
     public WeatherCalculationService(ResourceLoader resourceLoader) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
@@ -43,69 +45,79 @@ public class WeatherCalculationService {
         List<DailyWeatherDTO> allCityDailyWeather = response.getBody();
         assert allCityDailyWeather != null;
         for (var city : cities) {
-            HashMap<LocalDate, ActivityScores> dailyActivityScores = new HashMap<>();
+            System.out.println("start calculating city: " + city);
+            HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore = new HashMap<>();
             List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeather.stream().filter(c -> c.city().equals(city)).toList();
             for (var dailyWeather : cityFiveDayWeather) {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                 LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
                 System.out.println("date: " + date);
-                ActivityScores dailyScore = calculateAllActivityScores(dailyWeather);
-                dailyActivityScores.put(date, dailyScore);
+                Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
+                dailyActivitiesScore.put(date, dailyScore);
             }
-            cityFiveDayScore cityFiveDayScore = new cityFiveDayScore(city, cityFiveDayWeather.getFirst().name(), dailyActivityScores);
+            CityFiveDayScore cityFiveDayScore = new CityFiveDayScore(city, cityFiveDayWeather.getFirst().name(), dailyActivitiesScore);
             citiesFiveDayScores.add(cityFiveDayScore);
         }
     }
 
-    private ActivityScores calculateAllActivityScores(DailyWeatherDTO weather) {
-        ActivityScores activityScores = new ActivityScores(0, 0, 0, 0);
-        if (weather.weatherCodeMax() > 4200) {
-            // Anything more than light rain
-            return activityScores;
-        } else if (weather.weatherCodeMax() > 2100) {
-            // anything more than light fog
-            calculateWalkingScore(weather, activityScores);
-            return activityScores;
-        } else {
-            calculateWalkingScore(weather, activityScores);
+    private Map<Activity, ActivityScoreObject> calculateAllActivityScores(DailyWeatherDTO weather) {
+        Map<Activity, ActivityScoreObject> result = new HashMap<>();
+        for (var activity: Activity.values()) {
+            if (weather.weatherCodeMax() > 4200) {
+                // Anything more than light rain
+                ActivityScoreObject score = new ActivityScoreObject(0, List.of(BAD_WEATHER_REASON));
+                result.put(activity, score);
+            } else if (weather.weatherCodeMax() > 2100) {
+                // Anything more than light fog
+                ActivityScoreObject score = activity.equals(Activity.WALKING)
+                                            ? calculateActivityScore(activity, weather)
+                                            : new ActivityScoreObject(0, List.of(RAINY_WEATHER_REASON));
+                result.put(activity, score);
+            } else {
+                ActivityScoreObject score = calculateActivityScore(activity, weather);
+                result.put(activity, score);
+            }
         }
-        return activityScores;
+
+        return result;
     }
 
-    private void calculateWalkingScore(DailyWeatherDTO weather, ActivityScores activityScores) {
-        ScoreObject temperatureScore = findScoreObject(weather.temperatureApparentAvg(), ratingSystem.getWalking().getTemperature());
-        activityScores.getWalkingScoreReason().put("Average Temperature Apparent", temperatureScore.getNote());
+    private ActivityScoreObject calculateActivityScore(Activity activity, DailyWeatherDTO weather) {
+        int finalScore;
+        List<String> reasons = new ArrayList<>();
+        ActivityRatingCriteria ratingCriteria = ratingSystem.getActivities().get(activity);
+        ScoreObject temperatureScore = findScoreObject(weather.temperatureApparentAvg(), ratingCriteria.getTemperature());
+        reasons.add(temperatureScore.getNote());
 
-        ScoreObject preciScore = findScoreObject(weather.precipitationProbabilityMax(), ratingSystem.getWalking().getPrecipitation());
-        activityScores.getWalkingScoreReason().put("Average Precipitation Probability", preciScore.getNote());
+        double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
+                ? weather.precipitationProbabilityMax()
+                : weather.rainIntensityMax();
 
-        ScoreObject windSpeedScore = findScoreObject(weather.windSpeedMax(), ratingSystem.getWalking().getWind());
-        activityScores.getWalkingScoreReason().put("Average Temperature Apparent", windSpeedScore.getNote());
+        double windValue = activity.equals(Activity.MOTORCYCLING)
+                            ? weather.windGustMax()
+                            : weather.windSpeedMax();
 
-        Map<String, Float> weight = ratingSystem.getWalking().getWeightMap();
-        Integer walkingScore = (int) (temperatureScore.getScore() * weight.get("temperature") + preciScore.getScore() * weight.get("precipitation") + windSpeedScore.getScore() * weight.get("wind"));
-        activityScores.setWalkingScore(walkingScore);
-        System.out.println("new walking score: " + walkingScore);
+        ScoreObject preciScore = findScoreObject(preciValue, ratingCriteria.getPrecipitation());
+        reasons.add(preciScore.getNote());
+
+        ScoreObject windScore = findScoreObject(windValue, ratingCriteria.getWind());
+        reasons.add(windScore.getNote());
+
+        finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
+
+        if (activity.equals(Activity.PICNIC)) {
+            ScoreObject uvIndexScore = findScoreObject(weather.uvIndexMax(), ratingCriteria.getUvIndex());
+            reasons.add(uvIndexScore.getNote());
+            finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get("uvIndex"));
+        }
+        if (finalScore > 100) finalScore = 100;
+        System.out.println("activity: " + activity + " finalScore: " + finalScore);
+        return new ActivityScoreObject(finalScore, reasons);
     }
-//
-//    private void calculateCyclingScore(DailyWeatherDTO weather, ActivityScores activityScores) {
-//        System.out.println("weather.temperatureApparentAvg(): " + weather.temperatureApparentAvg());
-//        System.out.println("weather.precipitationProbabilityAvg(): " + weather.precipitationProbabilityMax());
-//        System.out.println("weather.windSpeedAvg(): " + weather.windSpeedMax());
-//        ScoreObject temperatureScore = findScoreObject(weather.temperatureApparentAvg(), ratingSystem.getCycling().getTemperature());
-//        activityScores.getCyclingScoreReason().put("Average Temperature Apparent", temperatureScore.getNote());
-//
-//        ScoreObject preciScore = findScoreObject(weather.precipitationProbabilityAvg(), ratingSystem.getCycling().getPrecipitation());
-//        activityScores.getCyclingScoreReason().put("Average Precipitation Probability", preciScore.getNote());
-//
-//        ScoreObject windSpeedScore = findScoreObject(weather.windSpeedAvg(), ratingSystem.getCycling().getWindSpeed());
-//        activityScores.getCyclingScoreReason().put("Average Temperature Apparent", windSpeedScore.getNote());
-//
-//        Map<String, Float> weight = ratingSystem.getCycling().getWeightMap();
-//        Integer walkingScore = (int) (temperatureScore.getScore() * weight.get("temperature") + preciScore.getScore() * weight.get("precipitation") + windSpeedScore.getScore() * weight.get("windSpeed"));
-//        activityScores.setCyclingScore(walkingScore);
-//        System.out.println("new walking score: " + walkingScore);
-//    }
+
+    private int calculateFinalScore(ScoreObject temp, ScoreObject preci, ScoreObject wind, Map<String, Float> weight) {
+        return (int) (temp.getScore() * weight.get("temperature") + preci.getScore() * weight.get("precipitation") + wind.getScore() * weight.get("wind"));
+    }
 
     private ScoreObject findScoreObject(double value, List<ScoreObject> scoreObjects) {
         Optional<ScoreObject> result = scoreObjects.stream().filter(scoreObject -> value >= scoreObject.getMin() && value < scoreObject.getMax()).findFirst();

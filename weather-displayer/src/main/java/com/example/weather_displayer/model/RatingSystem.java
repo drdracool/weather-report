@@ -1,15 +1,15 @@
 package com.example.weather_displayer.model;
 
-public class RatingSystem {
-    BasicActivityRatingCriteria walking;
-    BasicActivityRatingCriteria cycling;
+import java.util.Map;
 
-    public BasicActivityRatingCriteria getWalking() {
-        return walking;
+public class RatingSystem {
+    Map<Activity, ActivityRatingCriteria> activities;
+
+    public Map<Activity, ActivityRatingCriteria> getActivities() {
+        return activities;
     }
 
-    public void setWalking(BasicActivityRatingCriteria walking) {
-        this.walking = walking;
+    public void setActivities(Map<Activity, ActivityRatingCriteria> activities) {
+        this.activities = activities;
     }
 }
-

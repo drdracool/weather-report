@@ -1,13 +1,15 @@
 package com.example.weather_displayer.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BasicActivityRatingCriteria {
+public class ActivityRatingCriteria {
     List<ScoreObject> temperature;
     List<ScoreObject> precipitation;
     List<ScoreObject> wind;
+    List<ScoreObject> uvIndex = new ArrayList<>();
     Map<String, Float> weightMap = new HashMap<>();
 
     public Map<String, Float> getWeightMap() {
@@ -32,6 +34,14 @@ public class BasicActivityRatingCriteria {
 
     public List<ScoreObject> getWind() {
         return wind;
+    }
+
+    public List<ScoreObject> getUvIndex() {
+        return uvIndex;
+    }
+
+    public void setUvIndex(List<ScoreObject> uvIndex) {
+        this.uvIndex = uvIndex;
     }
 
     public void setWind(List<ScoreObject> wind) {

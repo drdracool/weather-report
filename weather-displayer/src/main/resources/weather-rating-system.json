@@ -1,74 +1,75 @@
 {
-  "walking": {
-    "temperature": [
-      {
-        "min": 18,
-        "max": 22,
-        "score": 100,
-        "note": "Optimal thermal neutral zone."
-      },
-      {
-        "min": 14,
-        "max": 18,
-        "score": 85,
-        "note": "Very comfortable, light layer needed."
-      },
-      {
-        "min": 22,
-        "max": 26,
-        "score": 85,
-        "note": "Very comfortable, light layer needed."
-      },
-      {
-        "min": 10,
-        "max": 14,
-        "score": 65,
-        "note": "Mild discomfort."
-      },
-      {
-        "min": 26,
-        "max": 29,
-        "score": 65,
-        "note": "Mild discomfort."
-      },
-      {
-        "min": 5,
-        "max": 10,
-        "score": 40,
-        "note": "Requires heavy jacket or heat management."
-      },
-      {
-        "min": 29,
-        "max": 32,
-        "score": 40,
-        "note": "Requires heavy jacket or heat management."
-      },
-      {
-        "min": 0,
-        "max": 5,
-        "score": 20,
-        "note": "High cold/heat stress risk."
-      },
-      {
-        "min": 32,
-        "max": 35,
-        "score": 20,
-        "note": "High cold/heat stress risk."
-      },
-      {
-        "min": -100,
-        "max": 0,
-        "score": 5,
-        "note": "Extreme weather hazard."
-      },
-      {
-        "min": 35,
-        "max": 100,
-        "score": 5,
-        "note": "Extreme weather hazard."
-      }
-    ],
-    "precipitation": [
+  "activities": {
+    "WALKING": {
+      "temperature": [
+        {
+          "min": 18,
+          "max": 22,
+          "score": 100,
+          "note": "Optimal thermal neutral zone."
+        },
+        {
+          "min": 14,
+          "max": 18,
+          "score": 85,
+          "note": "Very comfortable, light layer needed."
+        },
+        {
+          "min": 22,
+          "max": 26,
+          "score": 85,
+          "note": "Very comfortable, light layer needed."
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "score": 65,
+          "note": "Mild discomfort."
+        },
+        {
+          "min": 26,
+          "max": 29,
+          "score": 65,
+          "note": "Mild discomfort."
+        },
+        {
+          "min": 5,
+          "max": 10,
+          "score": 40,
+          "note": "Requires heavy jacket or heat management."
+        },
+        {
+          "min": 29,
+          "max": 32,
+          "score": 40,
+          "note": "Requires heavy jacket or heat management."
+        },
+        {
+          "min": 0,
+          "max": 5,
+          "score": 20,
+          "note": "High cold/heat stress risk."
+        },
+        {
+          "min": 32,
+          "max": 35,
+          "score": 20,
+          "note": "High cold/heat stress risk."
+        },
+        {
+          "min": -100,
+          "max": 0,
+          "score": 5,
+          "note": "Extreme weather hazard."
+        },
+        {
+          "min": 35,
+          "max": 100,
+          "score": 5,
+          "note": "Extreme weather hazard."
+        }
+      ],
+      "precipitation": [
         {
           "min": 0,
           "max": 1,
@@ -100,7 +101,7 @@
           "note": "Almost guaranteed rain, highly unpleasant walk."
         }
       ],
-    "wind": [
+      "wind": [
         {
           "min": 0,
           "max": 4.2,
@@ -126,14 +127,14 @@
           "note": "Strong wind, high resistance and physical discomfort."
         }
       ],
-    "weightMap": {
-      "temperature": 0.35,
-      "precipitation": 0.4,
-      "wind": 0.25
-    }
-  },
-  "cycling": {
-    "temperature": [
+      "weightMap": {
+        "temperature": 0.35,
+        "precipitation": 0.4,
+        "wind": 0.25
+      }
+    },
+    "CYCLING": {
+      "temperature": [
         {
           "min": 12,
           "max": 16,
@@ -189,7 +190,7 @@
           "note": "High risk of severe overheating and heat exhaustion."
         }
       ],
-    "precipitation": [
+      "precipitation": [
         {
           "min": 0,
           "max": 0.01,
@@ -209,7 +210,7 @@
           "note": "Wet braking surfaces and poor visibility."
         }
       ],
-    "wind": [
+      "wind": [
         {
           "min": 0,
           "max": 2.8,
@@ -241,14 +242,14 @@
           "note": "Control hazard, dangerous steering."
         }
       ],
-    "weightMap": {
-      "temperature": 0.2,
-      "precipitation": 0.35,
-      "wind": 0.4
-    }
-  },
-  "motorcycling": {
-    "temperature": [
+      "weightMap": {
+        "temperature": 0.2,
+        "precipitation": 0.35,
+        "wind": 0.4
+      }
+    },
+    "MOTORCYCLING": {
+      "temperature": [
         {
           "min": 20,
           "max": 25,
@@ -298,7 +299,7 @@
           "note": "Severe heat exhaustion risk inside heavy protective gear."
         }
       ],
-    "precipitation": [
+      "precipitation": [
         {
           "min": 0,
           "max": 0.01,
@@ -318,7 +319,7 @@
           "note": "Hydroplaning risk and compromised visor visibility."
         }
       ],
-    "wind": [
+      "wind": [
         {
           "min": 0,
           "max": 4.2,
@@ -350,14 +351,14 @@
           "note": "Dangerous bike displacement, high accident risk."
         }
       ],
-    "weightMap": {
-      "temperature": 0.2,
-      "precipitation": 0.4,
-      "wind": 0.4
-    }
-  },
-  "picnic": {
-    "temperature": [
+      "weightMap": {
+        "temperature": 0.2,
+        "precipitation": 0.4,
+        "wind": 0.4
+      }
+    },
+    "PICNIC": {
+      "temperature": [
         {
           "min": 22,
           "max": 26,
@@ -401,7 +402,7 @@
           "note": "Too hot to relax outdoors."
         }
       ],
-    "precipitation": [
+      "precipitation": [
         {
           "min": 0,
           "max": 1,
@@ -427,7 +428,7 @@
           "note": "High rain risk, ruins outdoor picnic setup."
         }
       ],
-    "wind": [
+      "wind": [
         {
           "min": 0,
           "max": 2.8,
@@ -453,7 +454,7 @@
           "note": "Picnic becomes impossible/unusable."
         }
       ],
-    "uvIndex": [
+      "uvIndex": [
         {
           "min": 0,
           "max": 6,
@@ -473,11 +474,12 @@
           "note": "High skin damage risk for stationary groups in open fields."
         }
       ],
-    "weightMap": {
-      "temperature": 0.3,
-      "precipitation": 0.4,
-      "wind": 0.2,
-      "uvIndex": 0.1
+      "weightMap": {
+        "temperature": 0.3,
+        "precipitation": 0.4,
+        "wind": 0.2,
+        "uvIndex": 0.1
+      }
     }
   }
 }
