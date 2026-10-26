@@ -5,11 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/DailyActivitiesScore.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherCalculationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherCalculationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherDisplayService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/CityFiveDayScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/CityFiveDayScore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

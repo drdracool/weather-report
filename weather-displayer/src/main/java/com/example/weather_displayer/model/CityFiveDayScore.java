@@ -1,18 +1,16 @@
 package com.example.weather_displayer.model;
 
-import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 public class CityFiveDayScore {
     String city;
     String name;
-    HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore;
+    List<DailyActivitiesScore> dailyActivitiesScores;
 
-    public CityFiveDayScore(String city, String name, HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore) {
+    public CityFiveDayScore(String city, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
         this.city = city;
         this.name = name;
-        this.dailyActivitiesScore = dailyActivitiesScore;
+        this.dailyActivitiesScores = dailyActivitiesScores;
     }
 
     public String getCity() {
@@ -31,12 +29,12 @@ public class CityFiveDayScore {
         this.name = name;
     }
 
-    public HashMap<LocalDate, Map<Activity, ActivityScoreObject>> getDailyActivitiesScore() {
-        return dailyActivitiesScore;
+    public List<DailyActivitiesScore> getDailyActivitiesScores() {
+        return dailyActivitiesScores;
     }
 
-    public void setDailyActivitiesScore(HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore) {
-        this.dailyActivitiesScore = dailyActivitiesScore;
+    public void setDailyActivitiesScores(List<DailyActivitiesScore> dailyActivitiesScores) {
+        this.dailyActivitiesScores = dailyActivitiesScores;
     }
 }
 

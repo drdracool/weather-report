@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="d-flex flex-column flex-lg-row min-vh-100">
-    <div th:replace="~{sidebar::sidebar(cities=${cities},currentSelection=${currentSelection})}" />
+    <div th:replace="~{sidebar::sidebar(citiesFiveDayScores=${citiesFiveDayScores},currentSelection=${currentSelection})}" />
 
     <main class="flex-grow-1 min-w-0 p-3 px-lg-5 pt-lg-4 pb-lg-5 d-flex flex-column gap-4">
 
@@ -28,8 +28,8 @@
         <div class="row g-4">
             <section class="col-lg-4">
                 <div class="bg-primary text-white rounded-3 p-4 h-100 d-flex flex-column gap-1">
-                    <div class="label-caps">Walking · Mon 19</div>
-                    <div class="font-display hero-score">71</div>
+                    <div class="label-caps">[[${currentSelection.activity}]] · Mon 19</div>
+                    <div class="font-display hero-score">[[${citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(0).getActivitiesScore().get(currentSelection.getActivity()).getScore()}]]</div>
                     <div class="fs-4 fw-bold lh-sm">Good day for a walk</div>
                     <div class="opacity-90">Best window 09:00–16:00. Evening cools down and the wind picks up.</div>
                 </div>

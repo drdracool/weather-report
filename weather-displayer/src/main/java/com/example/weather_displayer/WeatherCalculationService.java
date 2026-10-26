@@ -36,17 +36,17 @@ public class WeatherCalculationService {
         Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = response.getBody();
         assert allCityDailyWeatherMap != null;
         for (var city : allCityDailyWeatherMap.keySet()) {
+            List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
             System.out.println("start calculating city: " + city);
-            HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore = new HashMap<>();
             List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeatherMap.get(city);
             for (var dailyWeather : cityFiveDayWeather) {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                 LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
                 System.out.println("date: " + date);
                 Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
-                dailyActivitiesScore.put(date, dailyScore);
+                dailyActivitiesScoreList.add(new DailyActivitiesScore(date, dailyScore));
             }
-            CityFiveDayScore cityFiveDayScore = new CityFiveDayScore(city, cityFiveDayWeather.getFirst().name(), dailyActivitiesScore);
+            CityFiveDayScore cityFiveDayScore = new CityFiveDayScore(city, cityFiveDayWeather.getFirst().name(), dailyActivitiesScoreList);
             citiesFiveDayScores.put(city, cityFiveDayScore);
         }
     }

@@ -11,9 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 @Controller
 @RequestMapping("/")
@@ -22,7 +20,6 @@ public class TemplateController {
     @Autowired
     private WeatherCalculationService weatherCalculationService;
 
-    static HashMap<Activity, Integer> activityScores = new HashMap<>();
     CurrentSelection currentSelection = new CurrentSelection();
     HashMap<String, CityFiveDayScore> citiesFiveDayScores;
 
@@ -34,8 +31,8 @@ public class TemplateController {
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("cities", citiesFiveDayScores.keySet());
         model.addAttribute("currentSelection", currentSelection);
+        model.addAttribute("citiesFiveDayScores", citiesFiveDayScores);
         return "index";
     }
 

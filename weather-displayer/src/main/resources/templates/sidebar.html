@@ -6,11 +6,11 @@
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
-    <aside class="sidebar flex-shrink-0 bg-white p-3 p-lg-4 d-flex flex-column gap-2" th:fragment="sidebar (cities,currentSelection)">
+    <aside class="sidebar flex-shrink-0 bg-white p-3 p-lg-4 d-flex flex-column gap-2" th:fragment="sidebar (citiesFiveDayScores,currentSelection)">
         <div class="font-display fs-2 lh-1 mb-4 ms-3">Is it a day<br>for…?</div>
         <div class="label-caps text-body-secondary ms-3 mb-1">CITIES · [[${currentSelection.activity}]] SCORE</div>
-        <div th:if="${!cities.empty}" id="cities" class="d-flex flex-column gap-2">
-            <div th:each="city : ${cities}" class="d-flex align-items-center rounded-2 ${on ? 'is-selected' : ''}">
+        <div th:if="${!citiesFiveDayScores.keySet().empty}" id="cities" class="d-flex flex-column gap-2">
+            <div th:each="city : ${citiesFiveDayScores.keySet()}" class="d-flex align-items-center rounded-2 ${on ? 'is-selected' : ''}">
                 <button class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
                     <span th:text="${#strings.capitalize(city)}">Wien</span>
 <!--                    <span class="font-display score-sm zone-text-${zone(s)}">${s}</span>-->
