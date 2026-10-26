@@ -1,6 +1,6 @@
 package com.example.weather_report.config;
 
-import com.example.core.model.WeatherAPIModel;
+import com.example.core.model.apiModels.WeatherAPIModel;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;

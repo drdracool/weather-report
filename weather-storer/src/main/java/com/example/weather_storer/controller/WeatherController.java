@@ -1,6 +1,6 @@
 package com.example.weather_storer.controller;
 
-import com.example.core.model.WeatherDTO;
+import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.weather_storer.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,7 +14,7 @@ public class WeatherController {
     private WeatherService weatherService;
 
     @GetMapping
-    public List<WeatherDTO> getDailyWeather(String city) {
-        return weatherService.getCityWeather(city, true);
+    public List<DailyWeatherDTO> getDailyWeather(String city) {
+        return weatherService.getCityDailyWeather(city);
     }
 }

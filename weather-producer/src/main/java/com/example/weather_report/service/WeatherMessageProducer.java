@@ -1,6 +1,6 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.WeatherAPIModel;
+import com.example.core.model.apiModels.WeatherAPIModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;

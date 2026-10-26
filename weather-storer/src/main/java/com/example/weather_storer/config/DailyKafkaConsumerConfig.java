@@ -1,6 +1,6 @@
 package com.example.weather_storer.config;
 
-import com.example.core.model.WeatherAPIModel;
+import com.example.core.model.apiModels.WeatherAPIModel;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;

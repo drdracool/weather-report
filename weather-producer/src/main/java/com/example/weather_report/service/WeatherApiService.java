@@ -1,6 +1,6 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.WeatherAPIModel;
+import com.example.core.model.apiModels.WeatherAPIModel;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;

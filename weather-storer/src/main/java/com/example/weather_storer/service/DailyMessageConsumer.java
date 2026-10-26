@@ -1,6 +1,6 @@
 package com.example.weather_storer.service;
 
-import com.example.core.model.WeatherAPIModel;
+import com.example.core.model.apiModels.WeatherAPIModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
@@ -18,6 +18,6 @@ public class DailyMessageConsumer {
                        @Header(KafkaHeaders.RECEIVED_KEY) String key) {
         System.out.println("message received by weather storer: " + message.getLocation().getName());
         System.out.println("key: " + key);
-        weatherService.upsertDailyWeather(key, message);
+        weatherService.upsertWeather(key, message);
     }
 }
