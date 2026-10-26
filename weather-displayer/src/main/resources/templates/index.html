@@ -35,9 +35,10 @@
                         <p th:case="${score} >= 70">Good day for a walk</p>
                         <p th:case="${score} >= 45 and ${score} < 70">Fair day for a walk</p>
                         <p th:case="${score} < 45">Poor day for a walk</p>
-                        <p th:case="*">User is some other thing</p>
                     </div>
-                    <div class="opacity-90">Best window 09:00–16:00. Evening cools down and the wind picks up.</div>
+                    <div th:each="reason : ${citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(0).getActivitiesScore().get(currentSelection.getActivity()).getReasons()}">
+                        <div class="opacity-90">[[${reason}]]</div>
+                    </div>
                 </div>
             </section>
             <section class="col-lg-8">
