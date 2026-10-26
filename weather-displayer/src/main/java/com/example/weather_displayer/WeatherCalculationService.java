@@ -18,8 +18,7 @@ import java.util.*;
 @Service
 public class WeatherCalculationService {
     RatingSystem ratingSystem;
-    List<String> cities;
-    List<CityFiveDayScore> citiesFiveDayScores = new ArrayList<>();
+    HashMap<String, CityFiveDayScore> citiesFiveDayScores = new HashMap<>();
 
     String BAD_WEATHER_REASON = "Severe weather conditions such as heavy rain, snow, ice pellets, or thunderstorms are forecasted, creating hazardous environments and absolute loss of traction for all outdoor activities.";
     String RAINY_WEATHER_REASON = "Reduced visibility from fog or active precipitation has developed, restricting high-speed vehicles and open-air setups while remaining manageable only for slow-paced walking.";
@@ -27,27 +26,19 @@ public class WeatherCalculationService {
     public WeatherCalculationService(ResourceLoader resourceLoader) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
-        getCityListFromStorer();
         getAllCityDailyWeatherFromStorerAndCalculate();
-    }
-
-    private void getCityListFromStorer() {
-        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<List<String>> response = restTemplate.exchange("http://localhost:8081/cities", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
-        });
-        cities = response.getBody();
     }
 
     public void getAllCityDailyWeatherFromStorerAndCalculate(){
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<List<DailyWeatherDTO>> response = restTemplate.exchange("http://localhost:8081/getAllCityDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+        ResponseEntity<Map<String, List<DailyWeatherDTO>>> response = restTemplate.exchange("http://localhost:8081/getAllCityDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
         });
-        List<DailyWeatherDTO> allCityDailyWeather = response.getBody();
-        assert allCityDailyWeather != null;
-        for (var city : cities) {
+        Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = response.getBody();
+        assert allCityDailyWeatherMap != null;
+        for (var city : allCityDailyWeatherMap.keySet()) {
             System.out.println("start calculating city: " + city);
             HashMap<LocalDate, Map<Activity, ActivityScoreObject>> dailyActivitiesScore = new HashMap<>();
-            List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeather.stream().filter(c -> c.city().equals(city)).toList();
+            List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeatherMap.get(city);
             for (var dailyWeather : cityFiveDayWeather) {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                 LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
@@ -56,7 +47,7 @@ public class WeatherCalculationService {
                 dailyActivitiesScore.put(date, dailyScore);
             }
             CityFiveDayScore cityFiveDayScore = new CityFiveDayScore(city, cityFiveDayWeather.getFirst().name(), dailyActivitiesScore);
-            citiesFiveDayScores.add(cityFiveDayScore);
+            citiesFiveDayScores.put(city, cityFiveDayScore);
         }
     }
 
@@ -129,5 +120,7 @@ public class WeatherCalculationService {
         }
     }
 
-
+    public HashMap<String, CityFiveDayScore> getCitiesFiveDayScores() {
+        return citiesFiveDayScores;
+    }
 }

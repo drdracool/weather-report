@@ -1,6 +1,7 @@
 package com.example.weather_displayer;
 
 import com.example.weather_displayer.model.Activity;
+import com.example.weather_displayer.model.CityFiveDayScore;
 import com.example.weather_displayer.model.CurrentSelection;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,24 +23,18 @@ public class TemplateController {
     private WeatherCalculationService weatherCalculationService;
 
     static HashMap<Activity, Integer> activityScores = new HashMap<>();
-    List<String> cities = new ArrayList<>();
     CurrentSelection currentSelection = new CurrentSelection();
+    HashMap<String, CityFiveDayScore> citiesFiveDayScores;
 
     @PostConstruct
     private void initialize() {
-        initializeActivityScores();
-//        currentSelection = new CurrentSelection(cities.getFirst(), Activity.WALKING, getCurrentHour());
-    }
-
-    private void initializeActivityScores() {
-        for (Activity activity : Activity.values()) {
-            activityScores.put(activity, 0);
-        }
+        citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
+        currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, getCurrentHour());
     }
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("cities", cities);
+        model.addAttribute("cities", citiesFiveDayScores.keySet());
         model.addAttribute("currentSelection", currentSelection);
         return "index";
     }

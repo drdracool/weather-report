@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RestController
@@ -22,7 +23,7 @@ public class WeatherStorerController {
     }
 
     @GetMapping("/getAllCityDailyWeather")
-    public List<DailyWeatherDTO> getAllCityDailyWeather(){
-        return weatherService.getAllCityWeather(true);
+    public Map<String, List<DailyWeatherDTO>> getAllCityDailyWeather(){
+        return weatherService.getAllCityWeather();
     }
 }

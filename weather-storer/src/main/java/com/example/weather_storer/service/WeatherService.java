@@ -13,7 +13,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional
@@ -98,9 +100,13 @@ public class WeatherService {
         return targetCityList;
     }
 
-    public List<DailyWeatherDTO> getAllCityWeather(boolean isDailyWeather) {
-        List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findAll();
-        return dailyWeatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList();
+    public Map<String, List<DailyWeatherDTO>> getAllCityWeather() {
+        Map<String, List<DailyWeatherDTO>> result = new HashMap<>();
+        for (var city : targetCityList) {
+            List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByCity(city);
+            result.put(city, dailyWeatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList());
+        }
+        return result;
     }
 
     private DailyWeatherDTO convertWeatherEntityToWeather(DailyWeatherEntity entity) {
