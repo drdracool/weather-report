@@ -4,108 +4,480 @@
       {
         "min": 18,
         "max": 22,
-        "score": 100
+        "score": 100,
+        "note": "Optimal thermal neutral zone."
       },
       {
         "min": 14,
         "max": 18,
-        "score": 85
+        "score": 85,
+        "note": "Very comfortable, light layer needed."
       },
       {
         "min": 22,
         "max": 26,
-        "score": 85
+        "score": 85,
+        "note": "Very comfortable, light layer needed."
       },
       {
         "min": 10,
         "max": 14,
-        "score": 65
+        "score": 65,
+        "note": "Mild discomfort."
       },
       {
         "min": 26,
         "max": 29,
-        "score": 65
+        "score": 65,
+        "note": "Mild discomfort."
       },
       {
         "min": 5,
         "max": 10,
-        "score": 40
+        "score": 40,
+        "note": "Requires heavy jacket or heat management."
       },
       {
         "min": 29,
         "max": 32,
-        "score": 40
+        "score": 40,
+        "note": "Requires heavy jacket or heat management."
       },
       {
         "min": 0,
         "max": 5,
-        "score": 20
+        "score": 20,
+        "note": "High cold/heat stress risk."
       },
       {
         "min": 32,
         "max": 35,
-        "score": 20
+        "score": 20,
+        "note": "High cold/heat stress risk."
       },
       {
-        "min": -40,
+        "min": -100,
         "max": 0,
-        "score": 5
+        "score": 5,
+        "note": "Extreme weather hazard."
       },
       {
         "min": 35,
-        "max": 50,
-        "score": 5
+        "max": 100,
+        "score": 5,
+        "note": "Extreme weather hazard."
       }
     ],
     "precipitation": [
-      {
-        "min": 0,
-        "max": 1,
-        "score": 100
-      },
-      {
-        "min": 1,
-        "max": 20,
-        "score": 90
-      },
-      {
-        "min": 20,
-        "max": 40,
-        "score": 60
-      },
-      {
-        "min": 40,
-        "max": 70,
-        "score": 30
-      },
-      {
-        "min": 70,
-        "max": 101,
-        "score": 10
-      }
-    ],
-    "windSpeed": [
-      {
-        "min": 0,
-        "max": 4.2,
-        "score": 100
-      },
-      {
-        "min": 4.2,
-        "max": 6.9,
-        "score": 80
-      },
-      {
-        "min": 6.9,
-        "max": 11.1,
-        "score": 50
-      },
-      {
-        "min": 11.1,
-        "max": 100,
-        "score": 20
-      }
-    ],
-    "weight": [0.35, 0.4, 0.25]
+        {
+          "min": 0,
+          "max": 1,
+          "score": 100,
+          "note": "Dry conditions, completely safe from rain."
+        },
+        {
+          "min": 1,
+          "max": 20,
+          "score": 90,
+          "note": "Negligible risk, minimal chance of light drops."
+        },
+        {
+          "min": 20,
+          "max": 40,
+          "score": 60,
+          "note": "Moderate chance, minor inconvenience, carry a small umbrella."
+        },
+        {
+          "min": 40,
+          "max": 70,
+          "score": 30,
+          "note": "High chance of rain, requires proper rain gear."
+        },
+        {
+          "min": 70,
+          "max": 101,
+          "score": 10,
+          "note": "Almost guaranteed rain, highly unpleasant walk."
+        }
+      ],
+    "wind": [
+        {
+          "min": 0,
+          "max": 4.2,
+          "score": 100,
+          "note": "Calm breeze, completely negligible."
+        },
+        {
+          "min": 4.2,
+          "max": 6.9,
+          "score": 80,
+          "note": "Gentle breeze, slight resistance."
+        },
+        {
+          "min": 6.9,
+          "max": 11.1,
+          "score": 50,
+          "note": "Moderate wind, starts affecting walking posture."
+        },
+        {
+          "min": 11.1,
+          "max": 100,
+          "score": 20,
+          "note": "Strong wind, high resistance and physical discomfort."
+        }
+      ],
+    "weightMap": {
+      "temperature": 0.35,
+      "precipitation": 0.4,
+      "wind": 0.25
+    }
+  },
+  "cycling": {
+    "temperature": [
+        {
+          "min": 12,
+          "max": 16,
+          "score": 100,
+          "note": "Sweet spot for high aerobic output."
+        },
+        {
+          "min": 8,
+          "max": 12,
+          "score": 85,
+          "note": "Slightly cool, easy to manage with effort/layers."
+        },
+        {
+          "min": 16,
+          "max": 20,
+          "score": 85,
+          "note": "Slightly warm, easy to manage with airflow."
+        },
+        {
+          "min": 4,
+          "max": 8,
+          "score": 60,
+          "note": "Noticeably chilly, requires thermal layer."
+        },
+        {
+          "min": 20,
+          "max": 24,
+          "score": 60,
+          "note": "Noticeably warm, requires extra cooling/hydration."
+        },
+        {
+          "min": 0,
+          "max": 4,
+          "score": 30,
+          "note": "Near freezing risk, heavy cold stress."
+        },
+        {
+          "min": 24,
+          "max": 28,
+          "score": 30,
+          "note": "Heavy heat stress for high aerobic effort."
+        },
+        {
+          "min": -100,
+          "max": 0,
+          "score": 0,
+          "note": "Black ice risk or severe freezing hazard."
+        },
+        {
+          "min": 28,
+          "max": 100,
+          "score": 0,
+          "note": "High risk of severe overheating and heat exhaustion."
+        }
+      ],
+    "precipitation": [
+        {
+          "min": 0,
+          "max": 0.01,
+          "score": 100,
+          "note": "Dry asphalt, maximum tire grip."
+        },
+        {
+          "min": 0.01,
+          "max": 0.5,
+          "score": 50,
+          "note": "Light mist, slippery painted road lines and reduced braking efficiency."
+        },
+        {
+          "min": 0.5,
+          "max": 100,
+          "score": 0,
+          "note": "Wet braking surfaces and poor visibility."
+        }
+      ],
+    "wind": [
+        {
+          "min": 0,
+          "max": 2.8,
+          "score": 100,
+          "note": "Calm conditions, zero aerodynamic drag."
+        },
+        {
+          "min": 2.8,
+          "max": 5.4,
+          "score": 80,
+          "note": "Light head/tailwind, minor impact."
+        },
+        {
+          "min": 5.4,
+          "max": 8.2,
+          "score": 50,
+          "note": "Noticeable aerobic resistance."
+        },
+        {
+          "min": 8.2,
+          "max": 11.1,
+          "score": 20,
+          "note": "Exhausting crosswinds."
+        },
+        {
+          "min": 11.1,
+          "max": 100,
+          "score": 0,
+          "note": "Control hazard, dangerous steering."
+        }
+      ],
+    "weightMap": {
+      "temperature": 0.2,
+      "precipitation": 0.35,
+      "wind": 0.4
+    }
+  },
+  "motorcycling": {
+    "temperature": [
+        {
+          "min": 20,
+          "max": 25,
+          "score": 100,
+          "note": "Optimal inside protective gear."
+        },
+        {
+          "min": 15,
+          "max": 20,
+          "score": 80,
+          "note": "Slightly cool wind chill, minor gear adjustment needed."
+        },
+        {
+          "min": 25,
+          "max": 29,
+          "score": 80,
+          "note": "Warm inside heavy gear, minor ventilation needed."
+        },
+        {
+          "min": 10,
+          "max": 15,
+          "score": 50,
+          "note": "Wind chill starts biting hard at speed."
+        },
+        {
+          "min": 29,
+          "max": 33,
+          "score": 50,
+          "note": "Hot inside gear, high sweat and fatigue rate."
+        },
+        {
+          "min": 5,
+          "max": 10,
+          "score": 20,
+          "note": "Requires heated grips or specialized thermal gear to prevent numbness."
+        },
+        {
+          "min": -100,
+          "max": 5,
+          "score": 0,
+          "note": "Hypothermia risk or frost exposure at highway speeds."
+        },
+        {
+          "min": 33,
+          "max": 100,
+          "score": 0,
+          "note": "Severe heat exhaustion risk inside heavy protective gear."
+        }
+      ],
+    "precipitation": [
+        {
+          "min": 0,
+          "max": 0.01,
+          "score": 100,
+          "note": "Dry roads, optimal cornering traction."
+        },
+        {
+          "min": 0.01,
+          "max": 0.2,
+          "score": 25,
+          "note": "Risky oil-slick mixing on road surface at rain onset."
+        },
+        {
+          "min": 0.2,
+          "max": 100,
+          "score": 0,
+          "note": "Hydroplaning risk and compromised visor visibility."
+        }
+      ],
+    "wind": [
+        {
+          "min": 0,
+          "max": 4.2,
+          "score": 100,
+          "note": "Stable air, completely predictable line."
+        },
+        {
+          "min": 4.2,
+          "max": 7.0,
+          "score": 80,
+          "note": "Minor crosswind, easily handled."
+        },
+        {
+          "min": 7.0,
+          "max": 9.8,
+          "score": 50,
+          "note": "Light lane drift on highway."
+        },
+        {
+          "min": 9.8,
+          "max": 12.5,
+          "score": 20,
+          "note": "Heavy micro-adjustments needed to stay in lane."
+        },
+        {
+          "min": 12.5,
+          "max": 100,
+          "score": 0,
+          "note": "Dangerous bike displacement, high accident risk."
+        }
+      ],
+    "weightMap": {
+      "temperature": 0.2,
+      "precipitation": 0.4,
+      "wind": 0.4
+    }
+  },
+  "picnic": {
+    "temperature": [
+        {
+          "min": 22,
+          "max": 26,
+          "score": 100,
+          "note": "Ideal sitting-out temperature."
+        },
+        {
+          "min": 18,
+          "max": 22,
+          "score": 80,
+          "note": "Light sweater or blanket needed."
+        },
+        {
+          "min": 26,
+          "max": 29,
+          "score": 80,
+          "note": "Slightly warm, shade recommended."
+        },
+        {
+          "min": 14,
+          "max": 18,
+          "score": 50,
+          "note": "Borderline comfort, requires jacket."
+        },
+        {
+          "min": 29,
+          "max": 32,
+          "score": 50,
+          "note": "Hot for sitting in open sun, constant shade needed."
+        },
+        {
+          "min": -100,
+          "max": 14,
+          "score": 10,
+          "note": "Too cold to sit comfortably on the grass."
+        },
+        {
+          "min": 32,
+          "max": 100,
+          "score": 10,
+          "note": "Too hot to relax outdoors."
+        }
+      ],
+    "precipitation": [
+        {
+          "min": 0,
+          "max": 1,
+          "score": 100,
+          "note": "Completely safe, dry ground."
+        },
+        {
+          "min": 1,
+          "max": 15,
+          "score": 90,
+          "note": "Very low chance of disturbance."
+        },
+        {
+          "min": 15,
+          "max": 30,
+          "score": 50,
+          "note": "Risk of passing shower, wet grass possible."
+        },
+        {
+          "min": 30,
+          "max": 101,
+          "score": 0,
+          "note": "High rain risk, ruins outdoor picnic setup."
+        }
+      ],
+    "wind": [
+        {
+          "min": 0,
+          "max": 2.8,
+          "score": 100,
+          "note": "Completely calm, ideal for outdoor setup."
+        },
+        {
+          "min": 2.8,
+          "max": 5.1,
+          "score": 80,
+          "note": "Slight breeze, lightweight items stay put."
+        },
+        {
+          "min": 5.1,
+          "max": 6.9,
+          "score": 40,
+          "note": "Napkins and paper plates blowing away."
+        },
+        {
+          "min": 6.9,
+          "max": 100,
+          "score": 0,
+          "note": "Picnic becomes impossible/unusable."
+        }
+      ],
+    "uvIndex": [
+        {
+          "min": 0,
+          "max": 6,
+          "score": 100,
+          "note": "Safe sun exposure levels."
+        },
+        {
+          "min": 6,
+          "max": 9,
+          "score": 70,
+          "note": "Sunscreen and hat required for extended sitting."
+        },
+        {
+          "min": 9,
+          "max": 100,
+          "score": 40,
+          "note": "High skin damage risk for stationary groups in open fields."
+        }
+      ],
+    "weightMap": {
+      "temperature": 0.3,
+      "precipitation": 0.4,
+      "wind": 0.2,
+      "uvIndex": 0.1
+    }
   }
 }

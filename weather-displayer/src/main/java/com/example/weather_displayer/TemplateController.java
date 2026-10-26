@@ -19,7 +19,7 @@ import java.util.List;
 public class TemplateController {
 
     @Autowired
-    private WeatherDisplayService weatherDisplayService;
+    private WeatherCalculationService weatherCalculationService;
 
     static HashMap<Activity, Integer> activityScores = new HashMap<>();
     List<String> cities = new ArrayList<>();

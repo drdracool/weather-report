@@ -3,10 +3,16 @@ package com.example.weather_displayer.model;
 import java.time.LocalDate;
 import java.util.HashMap;
 
-public class FiveDayActivityScore {
+public class cityFiveDayScore {
     String city;
     String name;
     HashMap<LocalDate, ActivityScores> dailyActivityScores;
+
+    public cityFiveDayScore(String city, String name, HashMap<LocalDate, ActivityScores> dailyActivityScores) {
+        this.city = city;
+        this.name = name;
+        this.dailyActivityScores = dailyActivityScores;
+    }
 
     public String getCity() {
         return city;
