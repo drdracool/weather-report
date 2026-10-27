@@ -1,0 +1,78 @@
+
+/* ---------- 1. TOKENS: the only place hex values live ---------- */
+:root {
+    --page:  #E3E8ED;  --panel: #FFFFFF;
+    --ink:   #11151B;  --muted: #556270;
+    --accent: #2453D8;                         /* the single highlight color */
+    --good: #3FA52B;  --good-text: #2A7A1A;    /* fill  /  text on white */
+    --fair: #F0A92A;  --fair-text: #8F5B00;
+    --poor: #E5533F;  --poor-text: #C23A28;
+    --font-body: 'Barlow', sans-serif;
+    --font-display: 'Barlow Condensed', sans-serif;
+}
+
+/* ---------- 2. BOOTSTRAP HOOKS: point Bootstrap's variables at our tokens ---------- */
+:root {
+    --bs-body-bg: var(--page);        --bs-body-bg-rgb: 227, 232, 237;
+    --bs-body-color: var(--ink);      --bs-body-color-rgb: 17, 21, 27;
+    --bs-secondary-color: var(--muted);                 /* .text-body-secondary */
+    --bs-primary: var(--accent);      --bs-primary-rgb: 36, 83, 216;   /* .bg-primary */
+    --bs-body-font-family: var(--font-body);
+}
+.card { --bs-card-bg: var(--panel); }   /* cards default to the page color otherwise */
+
+/* ---------- 3. HELPERS: things Bootstrap has no utility for ---------- */
+.font-display { font-family: var(--font-display); font-weight: 700; }
+.min-w-0   { min-width: 0; }
+.mh-48 { min-height: 48px; }  .mh-52 { min-height: 52px; }  .mh-72 { min-height: 72px; }
+.text-13   { font-size: 13px; }
+.label-caps { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.measure   { max-width: 48rem; }
+
+/* ---------- 4. LAYOUT ---------- */
+@media (min-width: 992px) { .sidebar { width: 288px; } }   /* Bootstrap's lg breakpoint */
+
+/* ---------- 5. COMPONENTS ---------- */
+/* Clickable surfaces. Works on <button> and <a>. */
+.tap, .tap-bare { border: 0; color: inherit; }
+.tap      { background: var(--panel); border-radius: var(--bs-border-radius); }
+.tap-bare { background: none; min-height: 48px; }
+a.tap, a.tap-bare { text-decoration: none; }
+.nav-btn  { width: 52px; height: 52px; font-size: 22px; }
+
+/* Selected state: cities, days, activities. Numbers inside turn white. */
+.is-selected { background: var(--accent); color: #fff; }
+.is-selected [class*="zone-text-"] { color: inherit; }
+
+/* Zone colors: pick by name, e.g. "zone-fill-" + zone  (good | fair | poor) */
+.zone-fill-good { background-color: var(--good); }
+.zone-fill-fair { background-color: var(--fair); }
+.zone-fill-poor { background-color: var(--poor); }
+.zone-text-good { color: var(--good-text); }
+.zone-text-fair { color: var(--fair-text); }
+.zone-text-poor { color: var(--poor-text); }
+.zone-dot-good  { color: var(--good); }
+.zone-dot-fair  { color: var(--fair); }
+.zone-dot-poor  { color: var(--poor); }
+
+/* Big numbers */
+.score-sm   { font-size: 26px; line-height: 1; }
+.hero-score { font-size: 170px; line-height: .95; }
+
+/* Hourly chart. Set the score per bar:  style="--score:78"  */
+.chart    { height: 230px; }
+.bar      { width: 100%; max-width: 30px; border-radius: 3px; height: calc(var(--score) * 1.5px); }
+.hour-now { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 6px; font-weight: 700; }
+
+/* Zone track = Bootstrap stacked progress bar + a marker.
+   Segment width:  style="--w:20"      Marker position:  style="--pos:47.5"   (percent, no unit) */
+.zone-track { position: relative; height: 16px; }
+.zone-track .progress-stacked,
+.zone-track .progress { --bs-progress-height: 10px; --bs-progress-border-radius: 5px; }
+.zone-track .progress-stacked { margin-top: 3px; }
+.zone-track .progress { width: calc(var(--w) * 1%); }
+.marker {
+    position: absolute; top: 0; left: calc(var(--pos) * 1%);
+    width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+    background: var(--ink); box-shadow: 0 0 0 3px var(--panel);
+}

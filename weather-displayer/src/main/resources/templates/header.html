@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <!-- ... -->
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet" />
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+    <div class="d-flex flex-wrap align-items-center gap-2" th:fragment="header">
+        <button class="tap nav-btn" aria-label="Previous day">‹</button>
+        <button class="tap nav-btn" aria-label="Next day">›</button>
+        <div class="ms-2">
+            <div class="small text-body-secondary">[[${currentSelectionCityName}]]</div>
+            <div class="font-display display-5 lh-1">[[${currentDayLong}]]</div>
+        </div>
+    </div>
+</body>
+</html>
