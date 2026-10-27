@@ -37,12 +37,12 @@ public class WeatherCalculationService {
         assert allCityDailyWeatherMap != null;
         for (var city : allCityDailyWeatherMap.keySet()) {
             List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
-            System.out.println("start calculating city: " + city);
+//            System.out.println("start calculating city: " + city);
             List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeatherMap.get(city);
             for (var dailyWeather : cityFiveDayWeather) {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                 LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
-                System.out.println("date: " + date);
+//                System.out.println("date: " + date);
                 Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
                 dailyActivitiesScoreList.add(new DailyActivitiesScore(date, dailyScore));
             }
@@ -102,7 +102,7 @@ public class WeatherCalculationService {
             finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get("uvIndex"));
         }
         if (finalScore > 100) finalScore = 100;
-        System.out.println("activity: " + activity + " finalScore: " + finalScore);
+//        System.out.println("activity: " + activity + " finalScore: " + finalScore);
         return new ActivityScoreObject(finalScore, reasons);
     }
 

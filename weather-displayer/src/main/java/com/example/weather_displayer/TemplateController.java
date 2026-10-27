@@ -21,6 +21,8 @@ public class TemplateController {
         model.addAttribute("dailyScoreEvaluation", weatherDisplayService.getDailyScoreEvaluation());
         model.addAttribute("allCities", weatherDisplayService.getAllCities());
         model.addAttribute("currentSelectionCityName", weatherDisplayService.getCurrentSelectionCityName());
+        model.addAttribute("currentDayLong", weatherDisplayService.getCurrentDayLong());
+        model.addAttribute("currentDayShort", weatherDisplayService.getCurrentDayShort());
         return "index";
     }
 }

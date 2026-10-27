@@ -7,9 +7,12 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.TextStyle;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 @Service
@@ -27,7 +30,6 @@ public class WeatherDisplayService {
     }
 
     public Set<String> getAllCities() {
-        System.out.println("all cities size: " + citiesFiveDayScores.keySet().size());
         return citiesFiveDayScores.keySet();
     }
 
@@ -41,6 +43,21 @@ public class WeatherDisplayService {
 
     public String getCurrentSelectionCityName() {
         return citiesFiveDayScores.get(currentSelection.getCity()).getName();
+    }
+
+    public String getCurrentDayLong() {
+        LocalDate localDate = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
+        String day = localDate.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+        String date = String.valueOf(localDate.getDayOfMonth());
+        String month = localDate.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+        return day + ", " + date + " " + month;
+    }
+
+    public String getCurrentDayShort() {
+        LocalDate localDate = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
+        String day = localDate.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+        String date = String.valueOf(localDate.getDayOfMonth());
+        return day + " " + date;
     }
 
     public String getDailyScoreEvaluation() {
