@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="d-flex flex-column flex-lg-row min-vh-100">
-    <div th:replace="~{sidebar::sidebar(citiesFiveDayScores=${citiesFiveDayScores},currentSelection=${currentSelection})}" />
+    <div th:replace="~{sidebar::sidebar}" />
 
     <main class="flex-grow-1 min-w-0 p-3 px-lg-5 pt-lg-4 pb-lg-5 d-flex flex-column gap-4">
 
@@ -16,7 +16,7 @@
             <button class="tap nav-btn" aria-label="Previous day">‹</button>
             <button class="tap nav-btn" aria-label="Next day">›</button>
             <div class="ms-2">
-                <div class="small text-body-secondary">[[${currentSelection.city}]] · today</div>
+                <div class="small text-body-secondary">[[${currentSelectionCityName}]]</div>
                 <div class="font-display display-5 lh-1">Monday, 15 October</div>
             </div>
         </div>
@@ -27,16 +27,13 @@
         <!-- Hero score + hourly chart -->
         <div class="row g-4">
             <section class="col-lg-4">
-                <div th:with="score=${citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(0).getActivitiesScore().get(currentSelection.getActivity()).getScore()}"
-                     class="bg-primary text-white rounded-3 p-4 h-100 d-flex flex-column gap-1">
+                <div class="bg-primary text-white rounded-3 p-4 h-100 d-flex flex-column gap-1">
                     <div class="label-caps">[[${currentSelection.activity}]] · Mon 19</div>
-                    <div class="font-display hero-score">[[${score}]]</div>
-                    <div th:switch="${true}" class="fs-4 fw-bold lh-sm">
-                        <p th:case="${score} >= 70">Good day for a walk</p>
-                        <p th:case="${score} >= 45 and ${score} < 70">Fair day for a walk</p>
-                        <p th:case="${score} < 45">Poor day for a walk</p>
+                    <div class="font-display hero-score">[[${currentCityDailyScore}]]</div>
+                    <div class="fs-4 fw-bold lh-sm">
+                        [[${dailyScoreEvaluation}]] day for a walk
                     </div>
-                    <div th:each="reason : ${citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(0).getActivitiesScore().get(currentSelection.getActivity()).getReasons()}">
+                    <div th:each="reason : ${currentCityDailyScoreReasons}">
                         <div class="opacity-90">[[${reason}]]</div>
                     </div>
                 </div>
