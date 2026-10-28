@@ -10,10 +10,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.TextStyle;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class WeatherDisplayService {
@@ -27,6 +24,16 @@ public class WeatherDisplayService {
     private void initialize() {
         citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
         currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, getCurrentHour());
+    }
+
+    public Map<String, Integer> getFiveDayDailyScores() {
+        Map<String, Integer> result = new LinkedHashMap<>();
+        for (var dailyActivitiesScore : citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores()) {
+            String date = getShortFromLocalDate(dailyActivitiesScore.getDate());
+            Integer score = dailyActivitiesScore.getActivitiesScore().get(currentSelection.getActivity()).getScore();
+            result.put(date, score);
+        }
+        return result;
     }
 
     public Set<String> getAllCities() {
@@ -55,6 +62,10 @@ public class WeatherDisplayService {
 
     public String getCurrentDayShort() {
         LocalDate localDate = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
+        return getShortFromLocalDate(localDate);
+    }
+
+    private String getShortFromLocalDate(LocalDate localDate) {
         String day = localDate.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
         String date = String.valueOf(localDate.getDayOfMonth());
         return day + " " + date;
