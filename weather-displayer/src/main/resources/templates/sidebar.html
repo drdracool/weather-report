@@ -10,10 +10,10 @@
         <div class="font-display fs-2 lh-1 mb-4 ms-3">Is it a day<br>for…?</div>
         <div class="label-caps text-body-secondary ms-3 mb-1">CITIES · [[${currentSelection.activity}]] SCORE</div>
         <div id="cities" class="d-flex flex-column gap-2">
-            <div th:each="city : ${allCities}" class="d-flex align-items-center rounded-2 ${on ? 'is-selected' : ''}">
+            <div th:each="currentDayAndActivityCityScore : ${currentDayAndActivityCityScores}" class="d-flex align-items-center rounded-2 ${on ? 'is-selected' : ''}">
                 <button class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
-                    <span th:text="${#strings.capitalize(city)}">Wien</span>
-<!--                    <span class="font-display score-sm zone-text-${zone(s)}">${s}</span>-->
+                    <span>[[${currentDayAndActivityCityScore.city}]]</span>
+                    <span class="font-display score-sm zone-text-${zone(s)}">[[${currentDayAndActivityCityScore.score}]]</span>
                 </button>
                 <button class="tap-bare px-3 ${on ? '' : 'text-body-secondary'}" aria-label="Remove ${n}">×</button>
             </div>
