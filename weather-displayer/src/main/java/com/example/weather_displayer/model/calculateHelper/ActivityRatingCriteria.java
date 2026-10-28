@@ -1,4 +1,4 @@
-package com.example.weather_displayer.model;
+package com.example.weather_displayer.model.calculateHelper;
 
 import java.util.ArrayList;
 import java.util.HashMap;

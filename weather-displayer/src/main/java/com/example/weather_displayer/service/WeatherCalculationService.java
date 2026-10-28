@@ -1,7 +1,8 @@
-package com.example.weather_displayer;
+package com.example.weather_displayer.service;
 
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.weather_displayer.model.*;
+import com.example.weather_displayer.model.calculateHelper.*;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.HttpMethod;

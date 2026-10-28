@@ -1,4 +1,6 @@
-package com.example.weather_displayer.model;
+package com.example.weather_displayer.model.calculateHelper;
+
+import com.example.weather_displayer.model.Activity;
 
 import java.util.Map;
 

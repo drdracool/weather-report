@@ -1,4 +1,6 @@
-package com.example.weather_displayer.model;
+package com.example.weather_displayer.model.displayHelper;
+
+import com.example.weather_displayer.model.Activity;
 
 public class CurrentSelection {
     String city;

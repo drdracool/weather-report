@@ -1,9 +1,9 @@
-package com.example.weather_displayer;
+package com.example.weather_displayer.service;
 
 import com.example.weather_displayer.model.Activity;
-import com.example.weather_displayer.model.ActivityScoreObject;
-import com.example.weather_displayer.model.CityFiveDayScore;
-import com.example.weather_displayer.model.CurrentSelection;
+import com.example.weather_displayer.model.calculateHelper.ActivityScoreObject;
+import com.example.weather_displayer.model.calculateHelper.CityFiveDayScore;
+import com.example.weather_displayer.model.displayHelper.CurrentSelection;
 import com.example.weather_displayer.model.displayHelper.CurrentCityAndActivityDailyScore;
 import com.example.weather_displayer.model.displayHelper.CurrentCityAndDayActivityScore;
 import com.example.weather_displayer.model.displayHelper.CurrentDayAndActivityCityScore;
