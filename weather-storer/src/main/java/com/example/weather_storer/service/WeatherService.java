@@ -35,7 +35,6 @@ public class WeatherService {
     private void initialize() {
         CityList list = new CityList(targetCityList);
         subscriptionKafkaProducer.sendMessage(list);
-        dailyWeatherRepository.deleteAll();
     }
 
     public void upsertWeather(String key, WeatherAPIModel message) {
@@ -43,19 +42,18 @@ public class WeatherService {
         String city = keyList[0];
         String name = message.getLocation().getName();
 
+        dailyWeatherRepository.deleteByCity(city);
         for (var dailyWeather : message.getTimelines().getDaily()) {
             saveDailyWeatherData(dailyWeather, city, name);
         }
 
+        hourlyWeatherRepository.deleteByCity(city);
         for (var hourlyWeather : message.getTimelines().getHourly()) {
             saveHourlyWeatherData(hourlyWeather, city, name);
         }
     }
 
     private void saveDailyWeatherData(DailyWeatherObject weatherObject, String city, String name) {
-        if (dailyWeatherRepository.existsByNameAndTime(name, weatherObject.getTime())) {
-            dailyWeatherRepository.deleteByNameAndTime(name, weatherObject.getTime());
-        }
         DailyWeatherValues actualWeatherData = weatherObject.getValues();
         DailyWeatherEntity weather = new DailyWeatherEntity(
                 city,
@@ -73,14 +71,15 @@ public class WeatherService {
     }
 
     private void saveHourlyWeatherData(HourlyWeatherObject weatherObject, String city, String name) {
-        if (hourlyWeatherRepository.existsByNameAndTime(name, weatherObject.getTime())) {
-            hourlyWeatherRepository.deleteByNameAndTime(name, weatherObject.getTime());
-        }
+        String localDate = weatherObject.getTime().substring(0, 10);
+        int hour = Integer.parseInt(weatherObject.getTime().substring(11, 13));
         HourlyWeatherValues actualWeatherData = weatherObject.getValues();
+
         HourlyWeatherEntity weather = new HourlyWeatherEntity(
                 city,
                 name,
-                weatherObject.getTime(),
+                localDate,
+                hour,
                 actualWeatherData.getTemperatureApparent(),
                 actualWeatherData.getPrecipitationProbability(),
                 actualWeatherData.getWindSpeed(),
@@ -95,6 +94,11 @@ public class WeatherService {
     public List<DailyWeatherDTO> getCityDailyWeather(String city) {
         List<DailyWeatherEntity> weatherEntityList = dailyWeatherRepository.findByCityOrderByTimeAsc(city);
         return weatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList();
+    }
+
+    public List<HourlyWeatherDTO> getHourlyWeatherByCityAndDate(String city, String date) {
+        List<HourlyWeatherEntity> weatherEntities = hourlyWeatherRepository.findByCityAndLocalDate(city, date);
+        return weatherEntities.stream().filter(hourlyWeatherEntity -> hourlyWeatherEntity.getHour() >= 6 && hourlyWeatherEntity.getHour() <= 23).map(this::convertWeatherEntityToWeather).toList();
     }
 
     public List<String> getTargetCityList() {
@@ -128,7 +132,8 @@ public class WeatherService {
         return new HourlyWeatherDTO(
                 entity.getCity(),
                 entity.getName(),
-                entity.getTime(),
+                entity.getLocalDate(),
+                entity.getHour(),
                 entity.getTemperatureApparent(),
                 entity.getWindSpeed(),
                 entity.getWindGust(),

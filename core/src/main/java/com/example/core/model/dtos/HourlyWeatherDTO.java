@@ -2,7 +2,8 @@ package com.example.core.model.dtos;
 
 public record HourlyWeatherDTO (String city,
                                 String name,
-                                String time,
+                                String localDate,
+                                int hour,
                                 double temperatureApparent,
                                 double precipitationProbability,
                                 double windSpeed,

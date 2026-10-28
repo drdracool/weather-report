@@ -13,7 +13,9 @@ public class HourlyWeatherEntity {
 
     private String name;
 
-    private String time;
+    private String localDate;
+
+    private int hour;
 
     private double temperatureApparent;
     private double precipitationProbability;
@@ -26,10 +28,11 @@ public class HourlyWeatherEntity {
     public HourlyWeatherEntity() {
     }
 
-    public HourlyWeatherEntity(String city, String name, String time, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
+    public HourlyWeatherEntity(String city, String name, String localDate, int hour, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
         this.city = city;
         this.name = name;
-        this.time = time;
+        this.localDate = localDate;
+        this.hour = hour;
         this.temperatureApparent = temperatureApparent;
         this.precipitationProbability = precipitationProbability;
         this.windSpeed = windSpeed;
@@ -95,12 +98,20 @@ public class HourlyWeatherEntity {
         this.temperatureApparent = temperatureApparent;
     }
 
-    public String getTime() {
-        return time;
+    public String getLocalDate() {
+        return localDate;
     }
 
-    public void setTime(String time) {
-        this.time = time;
+    public void setLocalDate(String localDate) {
+        this.localDate = localDate;
+    }
+
+    public int getHour() {
+        return hour;
+    }
+
+    public void setHour(int hour) {
+        this.hour = hour;
     }
 
     public String getName() {

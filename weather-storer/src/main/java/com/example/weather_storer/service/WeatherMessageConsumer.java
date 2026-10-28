@@ -9,7 +9,7 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DailyMessageConsumer {
+public class WeatherMessageConsumer {
     @Autowired
     private WeatherService weatherService;
 
