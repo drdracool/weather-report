@@ -110,11 +110,11 @@ public class WeatherDisplayService {
 
     public String getScoreEvaluation(int score) {
         if (score >= 70) {
-            return "Good";
+            return "good";
         } else if (score >= 45) {
-            return "Fair";
+            return "fair";
         } else {
-            return "Poor";
+            return "poor";
         }
     }
 

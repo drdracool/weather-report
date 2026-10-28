@@ -10,13 +10,13 @@
     <div id="days" class="d-flex gap-2">
         <button th:each="currentCityAndActivityFiveDayScores : ${currentCityAndActivityFiveDayScores}" class="tap mh-72 flex-fill d-flex flex-column align-items-center justify-content-center ${sel(on)}">
             <span class="text-13">[[${currentCityAndActivityFiveDayScores.dateShort}]]</span>
-            <span class="font-display fs-2 lh-1 zone-text-${zone(s)}">[[${currentCityAndActivityFiveDayScores.score}]]</span>
+            <span class="font-display fs-2 lh-1" th:classappend="'zone-text-'+${currentCityAndActivityFiveDayScores.evaluation}">[[${currentCityAndActivityFiveDayScores.score}]]</span>
         </button>
     </div>
     <div id="acts" class="d-flex flex-wrap gap-1 bg-white rounded-3 p-1">
         <button th:each="currentCityAndDayActivityScore : ${currentCityAndDayActivityScores}" class="tap mh-52 flex-fill d-flex align-items-center justify-content-center gap-2 fw-semibold ${sel(on)}">
             [[${currentCityAndDayActivityScore.activity}]]
-            <span class="font-display fs-4 zone-text-${zone(s)}">[[${currentCityAndDayActivityScore.score}]]</span>
+            <span class="font-display fs-4" th:classappend="'zone-text-'+${currentCityAndDayActivityScore.evaluation}">[[${currentCityAndDayActivityScore.score}]]</span>
         </button>
     </div>
 </div>

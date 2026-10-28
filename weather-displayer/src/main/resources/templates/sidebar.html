@@ -13,7 +13,7 @@
             <div th:each="currentDayAndActivityCityScore : ${currentDayAndActivityCityScores}" class="d-flex align-items-center rounded-2 ${on ? 'is-selected' : ''}">
                 <button class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
                     <span>[[${currentDayAndActivityCityScore.city}]]</span>
-                    <span class="font-display score-sm zone-text-${zone(s)}">[[${currentDayAndActivityCityScore.score}]]</span>
+                    <span class="font-display score-sm" th:classappend="'zone-text-'+${currentDayAndActivityCityScore.evaluation}">[[${currentDayAndActivityCityScore.score}]]</span>
                 </button>
                 <button class="tap-bare px-3 ${on ? '' : 'text-body-secondary'}" aria-label="Remove ${n}">×</button>
             </div>
