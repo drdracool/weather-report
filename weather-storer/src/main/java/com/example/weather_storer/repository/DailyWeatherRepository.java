@@ -8,7 +8,7 @@ import java.util.List;
 public interface DailyWeatherRepository extends JpaRepository<DailyWeatherEntity, Long> {
     boolean existsByNameAndTime(String name, String time);
 
-    long deleteByNameAndTime(String name, String time);
+    void deleteByNameAndTime(String name, String time);
 
     List<DailyWeatherEntity> findByCityOrderByTimeAsc(String city);
 

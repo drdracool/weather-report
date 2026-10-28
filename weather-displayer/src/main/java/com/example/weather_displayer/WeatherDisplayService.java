@@ -23,7 +23,7 @@ public class WeatherDisplayService {
     private WeatherCalculationService weatherCalculationService;
 
     CurrentSelection currentSelection = new CurrentSelection();
-    HashMap<String, CityFiveDayScore> citiesFiveDayScores;
+    Map<String, CityFiveDayScore> citiesFiveDayScores;
 
     @PostConstruct
     private void initialize() {
@@ -37,7 +37,7 @@ public class WeatherDisplayService {
             String city = c.substring(0, 1).toUpperCase() + c.substring(1).toLowerCase();
             Integer score = citiesFiveDayScores.get(c).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getActivitiesScore().get(currentSelection.getActivity()).getScore();
             String evaluation = getScoreEvaluation(score);
-            result.add(new CurrentDayAndActivityCityScore(city, score, evaluation));
+            result.add(new CurrentDayAndActivityCityScore(city, score, evaluation, c.equals(currentSelection.getCity())));
         }
         return result;
     }
@@ -48,7 +48,8 @@ public class WeatherDisplayService {
             String date = getShortFromLocalDate(dailyActivitiesScore.getDate());
             Integer score = dailyActivitiesScore.getActivitiesScore().get(currentSelection.getActivity()).getScore();
             String evaluation = getScoreEvaluation(score);
-            result.add(new CurrentCityAndActivityDailyScore(date, score, evaluation));
+            int index = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().indexOf(dailyActivitiesScore);
+            result.add(new CurrentCityAndActivityDailyScore(date, score, evaluation, index == currentSelection.getCurrentDay()));
         }
         return result;
     }
@@ -57,7 +58,7 @@ public class WeatherDisplayService {
         List<CurrentCityAndDayActivityScore> result = new ArrayList<>();
         Map<Activity, ActivityScoreObject> activitiesScore = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getActivitiesScore();
         for (var activity : activitiesScore.keySet()) {
-            result.add(new CurrentCityAndDayActivityScore(activity.toString(), activitiesScore.get(activity).getScore(), getScoreEvaluation(activitiesScore.get(activity).getScore())));
+            result.add(new CurrentCityAndDayActivityScore(activity.toString(), activitiesScore.get(activity).getScore(), getScoreEvaluation(activitiesScore.get(activity).getScore()), activity.equals(currentSelection.getActivity())));
         }
         return result;
     }

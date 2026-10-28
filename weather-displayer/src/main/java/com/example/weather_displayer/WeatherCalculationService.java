@@ -18,7 +18,7 @@ import java.util.*;
 @Service
 public class WeatherCalculationService {
     RatingSystem ratingSystem;
-    HashMap<String, CityFiveDayScore> citiesFiveDayScores = new HashMap<>();
+    Map<String, CityFiveDayScore> citiesFiveDayScores = new LinkedHashMap<>();
 
     String BAD_WEATHER_REASON = "Severe weather conditions such as heavy rain, snow, ice pellets, or thunderstorms are forecasted, creating hazardous environments and absolute loss of traction for all outdoor activities.";
     String RAINY_WEATHER_REASON = "Reduced visibility from fog or active precipitation has developed, restricting high-speed vehicles and open-air setups while remaining manageable only for slow-paced walking.";
@@ -52,7 +52,7 @@ public class WeatherCalculationService {
     }
 
     private Map<Activity, ActivityScoreObject> calculateAllActivityScores(DailyWeatherDTO weather) {
-        Map<Activity, ActivityScoreObject> result = new HashMap<>();
+        Map<Activity, ActivityScoreObject> result = new LinkedHashMap<>();
         for (var activity: Activity.values()) {
             if (weather.weatherCodeMax() > 4200) {
                 // Anything more than light rain
@@ -120,7 +120,7 @@ public class WeatherCalculationService {
         }
     }
 
-    public HashMap<String, CityFiveDayScore> getCitiesFiveDayScores() {
+    public Map<String, CityFiveDayScore> getCitiesFiveDayScores() {
         return citiesFiveDayScores;
     }
 }
