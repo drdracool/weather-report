@@ -9,6 +9,7 @@
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherDisplayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherDisplayService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/overview.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/overview.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

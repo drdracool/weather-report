@@ -1,6 +1,7 @@
 package com.example.weather_displayer;
 
 import com.example.weather_displayer.model.Activity;
+import com.example.weather_displayer.model.ActivityScoreObject;
 import com.example.weather_displayer.model.CityFiveDayScore;
 import com.example.weather_displayer.model.CurrentSelection;
 import jakarta.annotation.PostConstruct;
@@ -36,11 +37,20 @@ public class WeatherDisplayService {
         return result;
     }
 
+    public Map<String, Integer> getCurrentCityAndDayActivityScores() {
+        Map<String, Integer> result = new LinkedHashMap<>();
+        Map<Activity, ActivityScoreObject> activitiesScore = citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getActivitiesScore();
+        for (var activity : activitiesScore.keySet()) {
+            result.put(activity.toString(), activitiesScore.get(activity).getScore());
+        }
+        return result;
+    }
+
     public Set<String> getAllCities() {
         return citiesFiveDayScores.keySet();
     }
 
-    public int getCurrentCityDailyScore() {
+    public int getCurrentCityAndActivityDailyScore() {
         return citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getActivitiesScore().get(currentSelection.getActivity()).getScore();
     }
 
@@ -72,7 +82,7 @@ public class WeatherDisplayService {
     }
 
     public String getDailyScoreEvaluation() {
-        int score = getCurrentCityDailyScore();
+        int score = getCurrentCityAndActivityDailyScore();
         if (score >= 70) {
             return "Good";
         } else if (score >= 45) {

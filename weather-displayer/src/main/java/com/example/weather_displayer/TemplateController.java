@@ -16,7 +16,7 @@ public class TemplateController {
     @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("currentSelection", weatherDisplayService.getCurrentSelection());
-        model.addAttribute("currentCityDailyScore", weatherDisplayService.getCurrentCityDailyScore());
+        model.addAttribute("currentCityAndActivityDailyScore", weatherDisplayService.getCurrentCityAndActivityDailyScore());
         model.addAttribute("currentCityDailyScoreReasons", weatherDisplayService.getCurrentCityDailyScoreReasons());
         model.addAttribute("dailyScoreEvaluation", weatherDisplayService.getDailyScoreEvaluation());
         model.addAttribute("allCities", weatherDisplayService.getAllCities());
@@ -24,6 +24,7 @@ public class TemplateController {
         model.addAttribute("currentDayLong", weatherDisplayService.getCurrentDayLong());
         model.addAttribute("currentDayShort", weatherDisplayService.getCurrentDayShort());
         model.addAttribute("fiveDayDailyScores", weatherDisplayService.getFiveDayDailyScores());
+        model.addAttribute("currentCityAndDayActivityScores", weatherDisplayService.getCurrentCityAndDayActivityScores());
         return "index";
     }
 

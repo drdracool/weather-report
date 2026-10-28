@@ -6,14 +6,19 @@
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
-<div th:fragment="overview">
+<div th:fragment="overview" class="d-flex flex-column gap-4">
     <div id="days" class="d-flex gap-2">
         <button th:each="city : ${fiveDayDailyScores.keySet()}" class="tap mh-72 flex-fill d-flex flex-column align-items-center justify-content-center ${sel(on)}">
             <span class="text-13">[[${city}]]</span>
             <span class="font-display fs-2 lh-1 zone-text-${zone(s)}">[[${fiveDayDailyScores.get(city)}]]</span>
         </button>
     </div>
-    <div id="acts" class="d-flex flex-wrap gap-1 bg-white rounded-3 p-1"></div>
+    <div id="acts" class="d-flex flex-wrap gap-1 bg-white rounded-3 p-1">
+        <button th:each="activity : ${currentCityAndDayActivityScores.keySet()}" class="tap mh-52 flex-fill d-flex align-items-center justify-content-center gap-2 fw-semibold ${sel(on)}">
+            [[${activity}]]
+            <span class="font-display fs-4 zone-text-${zone(s)}">[[${currentCityAndDayActivityScores.get(activity)}]]</span>
+        </button>
+    </div>
 </div>
 </body>
 </html>
