@@ -6,9 +6,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface DailyWeatherRepository extends JpaRepository<DailyWeatherEntity, Long> {
-    List<DailyWeatherEntity> findByCity(String city);
-
     boolean existsByNameAndTime(String name, String time);
 
     long deleteByNameAndTime(String name, String time);
+
+    List<DailyWeatherEntity> findByCityOrderByTimeAsc(String city);
+
 }

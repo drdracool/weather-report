@@ -35,6 +35,7 @@ public class WeatherService {
     private void initialize() {
         CityList list = new CityList(targetCityList);
         subscriptionKafkaProducer.sendMessage(list);
+        dailyWeatherRepository.deleteAll();
     }
 
     public void upsertWeather(String key, WeatherAPIModel message) {
@@ -92,7 +93,7 @@ public class WeatherService {
     }
 
     public List<DailyWeatherDTO> getCityDailyWeather(String city) {
-        List<DailyWeatherEntity> weatherEntityList = dailyWeatherRepository.findByCity(city);
+        List<DailyWeatherEntity> weatherEntityList = dailyWeatherRepository.findByCityOrderByTimeAsc(city);
         return weatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList();
     }
 
@@ -103,7 +104,7 @@ public class WeatherService {
     public Map<String, List<DailyWeatherDTO>> getAllCityWeather() {
         Map<String, List<DailyWeatherDTO>> result = new HashMap<>();
         for (var city : targetCityList) {
-            List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByCity(city);
+            List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByCityOrderByTimeAsc(city);
             result.put(city, dailyWeatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList());
         }
         return result;
