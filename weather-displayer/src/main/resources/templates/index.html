@@ -37,12 +37,14 @@
                     <div class="d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
                         <span>Score by hour</span>
                         <span>
-                          <b class="zone-dot-good">■</b> Good 70+ &nbsp;
-                          <b class="zone-dot-fair">■</b> Fair 45–69 &nbsp;
-                          <b class="zone-dot-poor">■</b> Poor 45-
-                        </span>
+              <b class="zone-dot-good">■</b> Good 70+ &nbsp;
+              <b class="zone-dot-fair">■</b> Fair 45–69 &nbsp;
+              <b class="zone-dot-poor">■</b> Poor under 45 &nbsp;
+              <span class="hatch"></span> 0 = blocked by weather code
+            </span>
                     </div>
-                    <div id="bars" class="chart d-flex align-items-end gap-1"></div>
+                    <div id="bars" class="chart"></div>
+                    <div id="strip" class="chart-strip"></div>
                 </div>
             </section>
         </div>
@@ -50,13 +52,12 @@
         <!-- How it is calculated -->
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-2">
             <h2 class="font-display fs-2 mb-0">How the walking score is calculated</h2>
-            <span class="small text-body-secondary">12:00 · tap any hour to change</span>
+            <span id="calc-context" class="small text-body-secondary"></span>
         </div>
-        <p class="text-body-secondary mb-0 measure">Each value is placed on a poor-to-ideal scale, turned into a sub-score, then weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
+        <p class="text-body-secondary mb-0 measure">First the weather code is checked against the activity’s limit. If it passes, each value is placed on a poor-to-ideal scale, turned into a sub-score and weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
+        <div id="check"></div>
         <div id="tiles" class="row g-3"></div>
-        <div class="text-end fs-5 text-body-secondary">
-            0.40 × 90 + 0.35 × 95 + 0.25 × 75 = <b class="font-display fs-1 align-middle zone-text-good">88</b>
-        </div>
+        <div id="result"></div>
     </main>
     </div>
 </body>

@@ -1,10 +1,14 @@
 package com.example.weather_displayer.service;
 
 import com.example.core.model.dtos.DailyWeatherDTO;
+import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.weather_displayer.model.*;
 import com.example.weather_displayer.model.calculateHelper.*;
+import com.example.weather_displayer.model.displayHelper.CurrentSelection;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ResourceLoader;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
@@ -13,13 +17,16 @@ import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Service
 public class WeatherCalculationService {
+    CurrentSelection currentSelection;
     RatingSystem ratingSystem;
     Map<String, CityFiveDayScore> citiesFiveDayScores = new LinkedHashMap<>();
+    List<CurrentSelectionHourlyWeatherScore> currentSelectionHourlyWeatherScores = new ArrayList<>();
 
     String BAD_WEATHER_REASON = "Severe weather conditions such as heavy rain, snow, ice pellets, or thunderstorms are forecasted, creating hazardous environments and absolute loss of traction for all outdoor activities.";
     String RAINY_WEATHER_REASON = "Reduced visibility from fog or active precipitation has developed, restricting high-speed vehicles and open-air setups while remaining manageable only for slow-paced walking.";
@@ -28,6 +35,45 @@ public class WeatherCalculationService {
         ObjectMapper objectMapper = new ObjectMapper();
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
         getAllCityDailyWeatherFromStorerAndCalculate();
+        currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
+        getCurrentSelectionHourlyWeatherScores();
+    }
+
+    public void getCurrentSelectionHourlyWeatherScores() {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("city", currentSelection.getCity());
+        headers.set("date", getCurrentLocalDate().toString());
+        System.out.println("city: " + currentSelection.getCity());
+        System.out.println("date: " + getCurrentLocalDate().toString());
+        ResponseEntity<List<HourlyWeatherDTO>> response;
+        response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+        });
+        if (response.getBody().isEmpty()) {
+            citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().removeFirst();
+            headers.remove("date");
+            headers.set("date", getCurrentLocalDate().toString());
+            System.out.println("new date: " + getCurrentLocalDate().toString());
+            response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+            });
+        }
+        List<HourlyWeatherDTO> hourlyWeatherDTOS = response.getBody();
+        System.out.println("hourlyWeatherDTOS: " + hourlyWeatherDTOS.size());
+
+        assert hourlyWeatherDTOS != null;
+        for (var hourlyWeather : hourlyWeatherDTOS) {
+            CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
+            ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
+            int score = activityScoreObject.getScore();
+            CurrentSelectionHourlyWeatherScore currentSelectionHourlyWeatherScore = new CurrentSelectionHourlyWeatherScore(hourlyWeather.hour(), score,
+                    getScoreEvaluation(score), activityScoreObject.getReasons().getFirst());
+            currentSelectionHourlyWeatherScores.add(currentSelectionHourlyWeatherScore);
+            System.out.println("new hour score: " + score);
+        }
+    }
+
+    public LocalDate getCurrentLocalDate() {
+        return citiesFiveDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
     }
 
     public void getAllCityDailyWeatherFromStorerAndCalculate(){
@@ -53,56 +99,77 @@ public class WeatherCalculationService {
     private Map<Activity, ActivityScoreObject> calculateAllActivityScores(DailyWeatherDTO weather) {
         Map<Activity, ActivityScoreObject> result = new LinkedHashMap<>();
         for (var activity: Activity.values()) {
-            if (weather.weatherCodeMax() > 4200) {
-                // Anything more than light rain
-                ActivityScoreObject score = new ActivityScoreObject(0, List.of(BAD_WEATHER_REASON));
-                result.put(activity, score);
-            } else if (weather.weatherCodeMax() > 2100) {
-                // Anything more than light fog
-                ActivityScoreObject score = activity.equals(Activity.WALKING)
-                                            ? calculateActivityScore(activity, weather)
-                                            : new ActivityScoreObject(0, List.of(RAINY_WEATHER_REASON));
-                result.put(activity, score);
-            } else {
-                ActivityScoreObject score = calculateActivityScore(activity, weather);
-                result.put(activity, score);
-            }
+            CalculationBasis calculationBasis = getCalculationBasisForDaily(activity, weather);
+            result.put(activity, checkWeatherCodeAndCalculateActivityScore(activity, calculationBasis));
         }
 
         return result;
     }
 
-    private ActivityScoreObject calculateActivityScore(Activity activity, DailyWeatherDTO weather) {
+    private ActivityScoreObject checkWeatherCodeAndCalculateActivityScore(Activity activity, CalculationBasis calculationBasis) {
+        ActivityScoreObject score;
+        if (calculationBasis.weatherCode() > 4200) {
+            // Anything more than light rain
+            score = new ActivityScoreObject(0, List.of(BAD_WEATHER_REASON));
+
+        } else if (calculationBasis.weatherCode() > 2100) {
+            // Anything more than light fog
+            score = activity.equals(Activity.WALKING)
+                    ? calculateActivityScore(activity, calculationBasis)
+                    : new ActivityScoreObject(0, List.of(RAINY_WEATHER_REASON));
+        } else {
+            score = calculateActivityScore(activity, calculationBasis);
+        }
+        return score;
+    }
+
+    private ActivityScoreObject calculateActivityScore(Activity activity, CalculationBasis calculationBasis) {
         int finalScore;
         List<String> reasons = new ArrayList<>();
         ActivityRatingCriteria ratingCriteria = ratingSystem.getActivities().get(activity);
-        ScoreObject temperatureScore = findScoreObject(weather.temperatureApparentAvg(), ratingCriteria.getTemperature());
+        ScoreObject temperatureScore = findScoreObject(calculationBasis.tempValue(), ratingCriteria.getTemperature());
         reasons.add(temperatureScore.getNote());
 
-        double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
-                ? weather.precipitationProbabilityMax()
-                : weather.rainIntensityMax();
-
-        double windValue = activity.equals(Activity.MOTORCYCLING)
-                            ? weather.windGustMax()
-                            : weather.windSpeedMax();
-
-        ScoreObject preciScore = findScoreObject(preciValue, ratingCriteria.getPrecipitation());
+        ScoreObject preciScore = findScoreObject(calculationBasis.preciValue(), ratingCriteria.getPrecipitation());
         reasons.add(preciScore.getNote());
 
-        ScoreObject windScore = findScoreObject(windValue, ratingCriteria.getWind());
+        ScoreObject windScore = findScoreObject(calculationBasis.windValue(), ratingCriteria.getWind());
         reasons.add(windScore.getNote());
 
         finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
 
         if (activity.equals(Activity.PICNIC)) {
-            ScoreObject uvIndexScore = findScoreObject(weather.uvIndexMax(), ratingCriteria.getUvIndex());
+            ScoreObject uvIndexScore = findScoreObject(calculationBasis.uvValue(), ratingCriteria.getUvIndex());
             reasons.add(uvIndexScore.getNote());
             finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get("uvIndex"));
         }
         if (finalScore > 100) finalScore = 100;
 //        System.out.println("activity: " + activity + " finalScore: " + finalScore);
         return new ActivityScoreObject(finalScore, reasons);
+    }
+
+    private CalculationBasis getCalculationBasisForDaily(Activity activity, DailyWeatherDTO weather) {
+        double tempValue = weather.temperatureApparentAvg();
+        double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
+                ? weather.precipitationProbabilityMax()
+                : weather.rainIntensityMax();
+        double windValue = activity.equals(Activity.MOTORCYCLING)
+                ? weather.windGustMax()
+                : weather.windSpeedMax();
+        int uvValue = weather.uvIndexMax();
+        return new CalculationBasis(weather.weatherCodeMax(), tempValue, preciValue, windValue, uvValue);
+    }
+
+    private CalculationBasis getCalculationBasisForHourly(Activity activity, HourlyWeatherDTO weather) {
+        double tempValue = weather.temperatureApparent();
+        double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
+                ? weather.precipitationProbability()
+                : weather.rainIntensity();
+        double windValue = activity.equals(Activity.MOTORCYCLING)
+                ? weather.windGust()
+                : weather.windSpeed();
+        int uvValue = weather.uvIndex();
+        return new CalculationBasis(weather.weatherCode(), tempValue, preciValue, windValue, uvValue);
     }
 
     private int calculateFinalScore(ScoreObject temp, ScoreObject preci, ScoreObject wind, Map<String, Float> weight) {
@@ -119,7 +186,21 @@ public class WeatherCalculationService {
         }
     }
 
+    public String getScoreEvaluation(int score) {
+        if (score >= 70) {
+            return "good";
+        } else if (score >= 45) {
+            return "fair";
+        } else {
+            return "poor";
+        }
+    }
+
     public Map<String, CityFiveDayScore> getCitiesFiveDayScores() {
         return citiesFiveDayScores;
+    }
+
+    public CurrentSelection getCurrentSelection() {
+        return currentSelection;
     }
 }

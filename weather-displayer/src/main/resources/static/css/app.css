@@ -1,3 +1,8 @@
+/* =====================================================================
+   app.css  ->  src/main/resources/static/css/app.css   (URL: /css/app.css)
+   Load AFTER bootstrap.min.css so these rules win.
+   Sections: 1 Tokens · 2 Bootstrap hooks · 3 Helpers · 4 Layout · 5 Components
+   ===================================================================== */
 
 /* ---------- 1. TOKENS: the only place hex values live ---------- */
 :root {
@@ -7,6 +12,8 @@
     --good: #3FA52B;  --good-text: #2A7A1A;    /* fill  /  text on white */
     --fair: #F0A92A;  --fair-text: #8F5B00;
     --poor: #E5533F;  --poor-text: #C23A28;
+    --good-tint: #E3F3DE;  --poor-tint: #FBE3DE;  --poor-strong: #A32E1D;   /* badges, blocked strip */
+    --hatch: repeating-linear-gradient(45deg, #B9C3CD 0 3px, #E3E8ED 3px 6px);  /* blocked hours */
     --font-body: 'Barlow', sans-serif;
     --font-display: 'Barlow Condensed', sans-serif;
 }
@@ -59,10 +66,23 @@ a.tap, a.tap-bare { text-decoration: none; }
 .score-sm   { font-size: 26px; line-height: 1; }
 .hero-score { font-size: 170px; line-height: .95; }
 
-/* Hourly chart. Set the score per bar:  style="--score:78"  */
-.chart    { height: 230px; }
+/* Hourly chart: one grid column per hour. Set --cols on .chart, --score on each .bar */
+.chart { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; align-items: end; height: 230px; }
+.hour-col { background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
 .bar      { width: 100%; max-width: 30px; border-radius: 3px; height: calc(var(--score) * 1.5px); }
+.bar-blocked { height: 6px; background: var(--hatch); }        /* weather-code gate: score is 0 (no --score needed) */
 .hour-now { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 6px; font-weight: 700; }
+.chart-strip { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
+.blocked-strip { grid-column: var(--from) / span var(--n); background: var(--poor-tint); color: var(--poor-strong);
+    border-radius: 6px; font-size: 13px; font-weight: 700; text-align: center; padding: 4px 8px; }
+.hatch { display: inline-block; width: 11px; height: 11px; background: var(--hatch); vertical-align: -1px; }
+
+/* Calculation panel, step 1: weather code check */
+.check-badge { font-weight: 700; border-radius: 6px; padding: 6px 14px; white-space: nowrap; }
+.check-pass  { background: var(--good-tint); color: var(--good-text); }
+.check-fail  { background: var(--poor-tint); color: var(--poor-strong); }
+.score-xl    { font-size: 72px; line-height: 1; }
 
 /* Zone track = Bootstrap stacked progress bar + a marker.
    Segment width:  style="--w:20"      Marker position:  style="--pos:47.5"   (percent, no unit) */
