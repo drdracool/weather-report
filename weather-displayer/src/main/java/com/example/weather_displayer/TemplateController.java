@@ -25,7 +25,8 @@ public class TemplateController {
         model.addAttribute("currentCityAndDayActivityScores", weatherDisplayService.getCurrentCityAndDayActivityScores());
         model.addAttribute("currentDayAndActivityCityScores", weatherDisplayService.getCurrentDayAndActivityCityScores());
 
-        model.addAttribute("currentSelectionHourlyWeatherScores", weatherDisplayService.getCurrentSelectionHourlyWeatherScores());
+        model.addAttribute("currentHourScores", weatherDisplayService.getCurrentHourScores());
+        model.addAttribute("currentHourScore", weatherDisplayService.getCurrentHourScore());
 
 
         return "index";

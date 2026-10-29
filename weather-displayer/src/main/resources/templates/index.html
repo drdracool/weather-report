@@ -18,18 +18,56 @@
 
         <div th:replace="~{overview::overview}" />
 
-        <!-- Hero score + hourly chart -->
         <div th:replace="~{dailyOverview::dailyOverview}" />
 
         <!-- How it is calculated -->
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-2">
-            <h2 class="font-display fs-2 mb-0">How the walking score is calculated</h2>
+            <h2 class="font-display fs-2 mb-0">How the [[${#strings.toLowerCase(currentSelection.activity)}]] score is calculated</h2>
             <span id="calc-context" class="small text-body-secondary"></span>
         </div>
-        <p class="text-body-secondary mb-0 measure">First the weather code is checked against the activity’s limit. If it passes, each value is placed on a poor-to-ideal scale, turned into a sub-score and weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
-        <div id="check"></div>
-        <div id="tiles" class="row g-3"></div>
-        <div id="result"></div>
+        <p class="text-body-secondary mb-0 measure">First the weather condition is checked against the activity’s limit. If it passes, each value is placed on a poor-to-ideal scale, turned into a sub-score and weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
+        <div id="check">
+            <div class="bg-white rounded-3 p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <div class="label-caps text-body-secondary">Step 1 · Weather check</div>
+                    <div class="font-display display-5 lh-1">[[${currentHourScore.weatherCodeDescription}]]</div>
+                </div>
+                <div class="text-body-secondary">[[${currentHourScore.score == 0 ? 'The weather is too bad, so the factors below are not used.' : 'The weather is fine, so the factors below decide the score.'}]]</div>
+                <span class="check-badge ${currentHourScore.score == 0 ? 'check-fail' : 'check-pass'}">[[${currentHourScore.score == 0 ? '✗ Too bad' : '✓ Passed'}]]</span>
+            </div>
+        </div>
+        <div th:if="${currentHourScore.score != 0}" id="tiles" class="row g-3">
+            <div class="col-12 label-caps text-body-secondary">Step 2 · Weighted factors</div>
+            <div th:each="subScore : ${currentHourScore.subScores}" class="col-md-4">
+                <div class="card border-0 h-100"><div class="card-body p-4 d-flex flex-column gap-3">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline"><span class="fw-semibold">[[${subScore.name}]]</span><span class="text-13 text-body-secondary">${f.weight}% weight</span></div>
+                    </div>
+                    <div class="font-display display-5 lh-1">[[${subScore.value}]]</div>
+                    <div class="zone-track">
+                        <div class="progress-stacked">${f.zones.map(([w, z]) => `<div class="progress" style="--w:${w}"><div class="progress-bar zone-fill-${z}"></div></div>`).join('')}</div>
+                        <div class="marker" style="--pos:${f.pos}"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-baseline text-13 text-body-secondary">
+                        <span>${f.ideal}</span>
+                        <span>sub-score <b class="font-display fs-3 text-body">[[${subScore.value}]]</b></span>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+        <div id="result">
+            <div th:if="${currentHourScore.score == 0}" class="bg-white rounded-3 p-4 d-flex flex-wrap align-items-center gap-4">
+                <div class="font-display score-xl">0</div>
+                <div>
+                    <div class="fs-5 fw-semibold">Score is 0 for this hour</div>
+                    <div class="text-body-secondary">[[${currentHourScore.weatherCodeDescription}]] makes this hour too bad for [[${#strings.toLowerCase(currentSelection.activity)}]], so we score it 0 and don’t count temperature, rain chance or wind.</div>
+                </div>
+            </div>
+            <div th:if="${currentHourScore.score != 0}" class="text-end fs-5 text-body-secondary">
+                0.40 × ${r.sT} + 0.35 × ${r.sR} + 0.25 × ${r.sW} =
+                <b class="font-display fs-1 align-middle" th:classappend="'zone-text-'+${currentHourScore.evaluation}">[[${currentHourScore.score}]]</b>
+            </div>
+        </div>
     </main>
     </div>
 </body>

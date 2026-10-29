@@ -30,15 +30,15 @@
               <span class="hatch"></span> 0 = blocked by weather code
             </span>
             </div>
-            <div id="bars" class="chart" th:style="'--cols: '+${currentSelectionHourlyWeatherScores.size()}+';'">
-                <button th:each="currentSelectionHourlyWeatherScore : ${currentSelectionHourlyWeatherScores}" class="hour-col">
-                    <span class="small fw-semibold ${currentSelectionHourlyWeatherScore.score == 0 ? 'text-body-secondary' : ''}">[[${currentSelectionHourlyWeatherScore.score}]]</span>
+            <div id="bars" class="chart" th:style="'--cols: '+${currentHourScores.size()}+';'">
+                <button th:each="currentHourScore : ${currentHourScores}" class="hour-col">
+                    <span class="small fw-semibold ${currentHourScore.score == 0 ? 'text-body-secondary' : ''}">[[${currentHourScore.score}]]</span>
                     <div class="bar"
-                         th:classappend="${currentSelectionHourlyWeatherScore.score} == 0
+                         th:classappend="${currentHourScore.score} == 0
                                 ? 'bar-blocked'
-                                : 'zone-fill-'+${currentSelectionHourlyWeatherScore.evaluation}"
-                         th:style="'--score:'+${currentSelectionHourlyWeatherScore.score}+';'"></div>
-                    <span class="text-13 ${currentSelectionHourlyWeatherScore.hour === currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}">[[${currentSelectionHourlyWeatherScore.hour}]]</span>
+                                : 'zone-fill-'+${currentHourScore.evaluation}"
+                         th:style="'--score:'+${currentHourScore.score}+';'"></div>
+                    <span class="text-13 ${currentHourScore.hour === currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}">[[${currentHourScore.hour}]]</span>
                 </button>
             </div>
         </div>
