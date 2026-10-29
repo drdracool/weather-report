@@ -36,10 +36,10 @@ public class WeatherCalculationService {
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
         getAllCityDailyWeatherFromStorerAndCalculate();
         currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
-        getCurrentSelectionHourlyWeatherScores();
+        calculateCurrentSelectionHourlyWeatherScores();
     }
 
-    public void getCurrentSelectionHourlyWeatherScores() {
+    public void calculateCurrentSelectionHourlyWeatherScores() {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
         headers.set("city", currentSelection.getCity());
@@ -202,5 +202,9 @@ public class WeatherCalculationService {
 
     public CurrentSelection getCurrentSelection() {
         return currentSelection;
+    }
+
+    public List<CurrentSelectionHourlyWeatherScore> getCurrentSelectionHourlyWeatherScores() {
+        return currentSelectionHourlyWeatherScores;
     }
 }

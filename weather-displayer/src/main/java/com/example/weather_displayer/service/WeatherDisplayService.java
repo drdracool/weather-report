@@ -3,6 +3,7 @@ package com.example.weather_displayer.service;
 import com.example.weather_displayer.model.Activity;
 import com.example.weather_displayer.model.calculateHelper.ActivityScoreObject;
 import com.example.weather_displayer.model.calculateHelper.CityFiveDayScore;
+import com.example.weather_displayer.model.calculateHelper.CurrentSelectionHourlyWeatherScore;
 import com.example.weather_displayer.model.displayHelper.CurrentSelection;
 import com.example.weather_displayer.model.displayHelper.CurrentCityAndActivityDailyScore;
 import com.example.weather_displayer.model.displayHelper.CurrentCityAndDayActivityScore;
@@ -28,6 +29,10 @@ public class WeatherDisplayService {
     private void initialize() {
         citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
         currentSelection = weatherCalculationService.getCurrentSelection();
+    }
+
+    public List<CurrentSelectionHourlyWeatherScore> getCurrentSelectionHourlyWeatherScores() {
+        return weatherCalculationService.getCurrentSelectionHourlyWeatherScores();
     }
 
     public List<CurrentDayAndActivityCityScore> getCurrentDayAndActivityCityScores() {
