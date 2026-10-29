@@ -19,44 +19,7 @@
         <div th:replace="~{overview::overview}" />
 
         <!-- Hero score + hourly chart -->
-        <div class="row g-4">
-            <section class="col-lg-4">
-                <div class="bg-primary text-white rounded-3 p-4 h-100 d-flex flex-column gap-1">
-                    <div class="label-caps">[[${currentSelection.activity}]] · [[${currentSelectionDetailedInfo.dateShort}]]</div>
-                    <div class="font-display hero-score">[[${currentSelectionDetailedInfo.score}]]</div>
-                    <div class="fs-4 fw-bold lh-sm">
-                        [[${currentSelectionDetailedInfo.evaluation}]] day for a walk
-                    </div>
-                    <div th:each="reason : ${currentSelectionDetailedInfo.reasons}">
-                        <div class="opacity-90">[[${reason}]]</div>
-                    </div>
-                </div>
-            </section>
-            <section class="col-lg-8">
-                <div class="bg-white rounded-3 p-4 pb-3 h-100 d-flex flex-column gap-3">
-                    <div class="d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
-                        <span>Score by hour</span>
-                        <span>
-              <b class="zone-dot-good">■</b> Good 70+ &nbsp;
-              <b class="zone-dot-fair">■</b> Fair 45–69 &nbsp;
-              <b class="zone-dot-poor">■</b> Poor under 45 &nbsp;
-              <span class="hatch"></span> 0 = blocked by weather code
-            </span>
-                    </div>
-                    <div id="bars" class="chart" th:style="'--cols: '+${currentSelectionHourlyWeatherScores.size()}+';'">
-                        <button th:each="currentSelectionHourlyWeatherScore : ${currentSelectionHourlyWeatherScores}" class="hour-col">
-                            <span class="small fw-semibold ${currentSelectionHourlyWeatherScore.score == 0 ? 'text-body-secondary' : ''}">[[${currentSelectionHourlyWeatherScore.score}]]</span>
-                            <div class="bar"
-                                 th:classappend="${currentSelectionHourlyWeatherScore.score} == 0
-                                ? 'bar-blocked'
-                                : 'zone-fill-'+${currentSelectionHourlyWeatherScore.evaluation}"
-                                 th:style="'--score:'+${currentSelectionHourlyWeatherScore.score}+';'"></div>
-                            <span class="text-13 ${currentSelectionHourlyWeatherScore.hour === currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}">[[${currentSelectionHourlyWeatherScore.hour}]]</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-        </div>
+        <div th:replace="~{dailyOverview::dailyOverview}" />
 
         <!-- How it is calculated -->
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-2">
