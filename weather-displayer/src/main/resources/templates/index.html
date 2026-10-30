@@ -25,7 +25,7 @@
             <h2 class="font-display fs-2 mb-0">How the [[${#strings.toLowerCase(currentSelection.activity)}]] score is calculated</h2>
             <span id="calc-context" class="small text-body-secondary"></span>
         </div>
-        <p class="text-body-secondary mb-0 measure">First the weather condition is checked against the activity’s limit. If it passes, each value is placed on a poor-to-ideal scale, turned into a sub-score and weighted. The day score averages the hourly scores from 06:00 to 21:00.</p>
+        <p class="text-body-secondary mb-0 measure">First the weather condition is checked against the activity’s limit. If it passes, each value is placed on a poor-to-ideal scale, turned into a sub-score and weighted. The day score averages the hourly scores from 06:00 to 23:00.</p>
         <div id="check">
             <div class="bg-white rounded-3 p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
@@ -45,7 +45,34 @@
                     </div>
                     <div class="font-display display-5 lh-1">[[${subScore.value}]]</div>
                     <div class="zone-track">
-                        <div class="progress-stacked">${f.zones.map(([w, z]) => `<div class="progress" style="--w:${w}"><div class="progress-bar zone-fill-${z}"></div></div>`).join('')}</div>
+                        <div th:if="${subScore.name} == 'Feels-like temperature'" class="progress-stacked">
+                            <div class="progress" style="--w:20">
+                                <div class="progress-bar zone-fill-poor"></div>
+                            </div>
+                            <div class="progress" style="--w:20">
+                                <div class="progress-bar zone-fill-fair"></div>
+                            </div>
+                            <div class="progress" style="--w:20">
+                                <div class="progress-bar zone-fill-good"></div>
+                            </div>
+                            <div class="progress" style="--w:20">
+                                <div class="progress-bar zone-fill-fair"></div>
+                            </div>
+                            <div class="progress" style="--w:20">
+                                <div class="progress-bar zone-fill-poor"></div>
+                            </div>
+                        </div>
+                        <div th:if="${subScore.name} != 'Feels-like temperature'" class="progress-stacked">
+                            <div class="progress" style="--w:33.3">
+                                <div class="progress-bar zone-fill-good"></div>
+                            </div>
+                            <div class="progress" style="--w:33.3">
+                                <div class="progress-bar zone-fill-fair"></div>
+                            </div>
+                            <div class="progress" style="--w:33.3">
+                                <div class="progress-bar zone-fill-poor"></div>
+                            </div>
+                        </div>
                         <div class="marker" style="--pos:${f.pos}"></div>
                     </div>
                     <div class="d-flex justify-content-between align-items-baseline text-13 text-body-secondary">
