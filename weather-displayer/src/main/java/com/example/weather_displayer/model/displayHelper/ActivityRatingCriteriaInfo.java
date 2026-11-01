@@ -7,6 +7,6 @@ import java.util.Map;
 public record ActivityRatingCriteriaInfo(
         Double progressMarkerPosition,
         Map<WeatherField, Float> weightMap,
-        String ideaDescription
+        String idealDescription
 ) {}
 

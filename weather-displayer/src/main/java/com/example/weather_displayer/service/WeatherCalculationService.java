@@ -51,8 +51,8 @@ public class WeatherCalculationService {
         return new WeatherFieldCalculationInfo(calculateMarkerPosition(weatherField), calculateWeight(weatherField), calculateIdealDescription(weatherField));
     }
 
-    public float calculateWeight(WeatherField weatherField) {
-        return ratingSystem.getActivities().get(currentSelection.getActivity()).getWeightMap().get(weatherField);
+    public int calculateWeight(WeatherField weatherField) {
+        return (int) (ratingSystem.getActivities().get(currentSelection.getActivity()).getWeightMap().get(weatherField) * 100);
     }
 
     public String calculateIdealDescription(WeatherField weatherField) {
