@@ -38,7 +38,7 @@
                                 ? 'bar-blocked'
                                 : 'zone-fill-'+${currentHourScore.evaluation}"
                          th:style="'--score:'+${currentHourScore.score}+';'"></div>
-                    <span class="text-13 ${currentHourScore.hour === currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}">[[${currentHourScore.hour}]]</span>
+                    <span th:classappend="${currentHourScore.hour == currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}" class="text-13">[[${currentHourScore.hour}]]</span>
                 </button>
             </div>
         </div>

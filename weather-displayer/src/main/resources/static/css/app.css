@@ -34,7 +34,7 @@
 .mh-48 { min-height: 48px; }  .mh-52 { min-height: 52px; }  .mh-72 { min-height: 72px; }
 .text-13   { font-size: 13px; }
 .label-caps { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.measure   { max-width: 48rem; }
+.measure   { max-width: 50rem; }
 
 /* ---------- 4. LAYOUT ---------- */
 @media (min-width: 992px) { .sidebar { width: 288px; } }   /* Bootstrap's lg breakpoint */
