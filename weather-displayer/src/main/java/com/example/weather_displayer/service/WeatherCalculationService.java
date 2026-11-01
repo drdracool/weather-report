@@ -5,6 +5,7 @@ import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.weather_displayer.model.*;
 import com.example.weather_displayer.model.calculateHelper.*;
 import com.example.weather_displayer.model.displayHelper.CurrentSelection;
+import com.example.weather_displayer.model.displayHelper.WeatherFieldCalculationInfo;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.HttpEntity;
@@ -15,6 +16,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.ObjectMapper;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -34,9 +36,65 @@ public class WeatherCalculationService {
     public WeatherCalculationService(ResourceLoader resourceLoader) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
+        System.out.println("ratingSystem.getActivities().size(): " + ratingSystem.getActivities().get(Activity.WALKING).getTemperature());
+        System.out.println("rating system walking temperature size: " + ratingSystem.getActivities().get(Activity.WALKING).getTemperature().size());
         getAllDailyWeatherFromStorerAndCalculate();
         currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
         calculateCurrentSelectionHourlyWeatherScores();
+    }
+
+    public Set<WeatherField> getCurrentActivityWeatherFields() {
+        return ratingSystem.getActivities().get(currentSelection.getActivity()).getWeightMap().keySet();
+    }
+
+    public WeatherFieldCalculationInfo getWeatherFieldCalculationInfo(WeatherField weatherField) {
+        return new WeatherFieldCalculationInfo(calculateMarkerPosition(weatherField), calculateWeight(weatherField), calculateIdealDescription(weatherField));
+    }
+
+    public float calculateWeight(WeatherField weatherField) {
+        return ratingSystem.getActivities().get(currentSelection.getActivity()).getWeightMap().get(weatherField);
+    }
+
+    public String calculateIdealDescription(WeatherField weatherField) {
+        List<Range> ranges = ratingSystem.getActivities().get(currentSelection.getActivity()).getZones().get(weatherField);
+        return switch (weatherField) {
+            case TEMPERATURE -> {
+                Range middle = ranges.get(2);
+                yield "Ideal " + middle.min() + "-" + middle.max() + "°C";
+            }
+            case PRECIPITATION -> "Ideal under " + ranges.getFirst().max() + " %";
+            case WIND -> "Ideal under " + ranges.getFirst().max() + " km/h";
+            case UVINDEX -> "Ideal under " + ranges.getFirst().max();
+        };
+    }
+
+    public double calculateMarkerPosition(WeatherField weatherField) {
+        double weatherFieldValue = getCurrentHourScore().calculationBasis().weatherFieldValueMap().get(weatherField);
+        System.out.println("weather field: " + weatherField);
+        System.out.println("ratingSystem.getActivities().get(currentSelection.getActivity()).getZones(): " + ratingSystem.getActivities().get(currentSelection.getActivity()).getZones().get(weatherField).size());
+        List<Range> ranges = ratingSystem.getActivities().get(currentSelection.getActivity()).getZones().get(weatherField);
+        return calculateMarkerPosition(weatherFieldValue, ranges);
+    }
+
+    public CurrentHourScore getCurrentHourScore() {
+        return Objects.requireNonNull(getCurrentHourScores().stream()
+                .filter(currentHourScore -> currentHourScore.hour() == getCurrentSelection().getCurrentHour())
+                .findFirst().orElse(null));
+    }
+
+    private double calculateMarkerPosition(double value, List<Range> ranges) {
+        if (value < ranges.getFirst().min()) return 0;
+        if (value >= ranges.getLast().min()) return 100;
+        for (var i = 0; i < ranges.size(); i++) {
+            Range range = ranges.get(i);
+            if (range.contains(value)) {
+                double percentageWithinRange = (value - range.min()) / (range.max() - range.min());
+                double lengthOfEachRange = (double) 100 / ranges.size();
+                return lengthOfEachRange * (i + percentageWithinRange);
+            }
+        }
+        System.out.println("cannot find any range");
+        return 0;
     }
 
     public void calculateCurrentSelectionHourlyWeatherScores() {
@@ -44,8 +102,6 @@ public class WeatherCalculationService {
         HttpHeaders headers = new HttpHeaders();
         headers.set("city", currentSelection.getCity());
         headers.set("date", getCurrentLocalDate().toString());
-        System.out.println("city: " + currentSelection.getCity());
-        System.out.println("date: " + getCurrentLocalDate().toString());
         ResponseEntity<List<HourlyWeatherDTO>> response;
         response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
         });
@@ -89,11 +145,11 @@ public class WeatherCalculationService {
         Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = response.getBody();
         assert allCityDailyWeatherMap != null;
         for (var city : allCityDailyWeatherMap.keySet()) {
-            calculateCityFiveDayScoreForOneCity(city, allCityDailyWeatherMap);
+            calculateFiveDayScoreForOneCity(city, allCityDailyWeatherMap);
         }
     }
 
-    private void calculateCityFiveDayScoreForOneCity(String city, Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap) {
+    private void calculateFiveDayScoreForOneCity(String city, Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap) {
         List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
         List<DailyWeatherDTO> cityFiveDayWeather = allCityDailyWeatherMap.get(city);
         for (var dailyWeather : cityFiveDayWeather) {
@@ -135,38 +191,43 @@ public class WeatherCalculationService {
 
     private ActivityScoreObject calculateActivityScore(Activity activity, CalculationBasis calculationBasis) {
         int finalScore;
-        List<WeatherNameValueObject> subScore = new ArrayList<>();
+        List<WeatherFieldDisplayObject> subScore = new ArrayList<>();
         List<String> reasons = new ArrayList<>();
         ActivityRatingCriteria ratingCriteria = ratingSystem.getActivities().get(activity);
 
-        ScoreObject temperatureScore = findScoreObject(calculationBasis.temp(), ratingCriteria.getTemperature());
+        System.out.println("getting temperatureScore for activity: " + activity);
+        ScoreObject temperatureScore = findScoreObject(calculationBasis.weatherFieldValueMap().get(WeatherField.TEMPERATURE), ratingCriteria.getTemperature());
         reasons.add(temperatureScore.getNote());
-        WeatherNameValueObject temp = new WeatherNameValueObject("Feels-like temperature", temperatureScore.getScore());
+        WeatherFieldDisplayObject temp = new WeatherFieldDisplayObject(WeatherField.TEMPERATURE, "Feels-like temperature", temperatureScore.getScore());
         subScore.add(temp);
 
-        ScoreObject preciScore = findScoreObject(calculationBasis.preci(), ratingCriteria.getPrecipitation());
+        System.out.println("getting preciScore for activity: " + activity);
+        ScoreObject preciScore = findScoreObject(calculationBasis.weatherFieldValueMap().get(WeatherField.PRECIPITATION), ratingCriteria.getPrecipitation());
         reasons.add(preciScore.getNote());
-        WeatherNameValueObject preci = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
-                ? new WeatherNameValueObject("Precipitation chance", preciScore.getScore())
-                : new WeatherNameValueObject("Rain intensity", preciScore.getScore());
+        WeatherFieldDisplayObject preci = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
+                ? new WeatherFieldDisplayObject(WeatherField.PRECIPITATION, "Precipitation chance", preciScore.getScore())
+                : new WeatherFieldDisplayObject(WeatherField.PRECIPITATION, "Rain intensity", preciScore.getScore());
         subScore.add(preci);
 
-        ScoreObject windScore = findScoreObject(calculationBasis.wind(), ratingCriteria.getWind());
+        System.out.println("getting windScore for activity: " + activity);
+        ScoreObject windScore = findScoreObject(calculationBasis.weatherFieldValueMap().get(WeatherField.WIND), ratingCriteria.getWind());
         reasons.add(windScore.getNote());
-        WeatherNameValueObject wind = activity.equals(Activity.MOTORCYCLING)
-                ? new WeatherNameValueObject("Wind gust", windScore.getScore())
-                : new WeatherNameValueObject("Wind speed", windScore.getScore());
+        WeatherFieldDisplayObject wind = activity.equals(Activity.MOTORCYCLING)
+                ? new WeatherFieldDisplayObject(WeatherField.WIND,"Wind gust", windScore.getScore())
+                : new WeatherFieldDisplayObject(WeatherField.WIND, "Wind speed", windScore.getScore());
         subScore.add(wind);
 
         finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
 
         if (activity.equals(Activity.PICNIC)) {
-            ScoreObject uvIndexScore = findScoreObject(calculationBasis.uv(), ratingCriteria.getUvIndex());
+            System.out.println("getting uvIndexScore for activity: " + activity);
+            System.out.println("ratingCriteria.getUvIndex().size(): " + ratingCriteria.getUvIndex().size());
+            ScoreObject uvIndexScore = findScoreObject(calculationBasis.weatherFieldValueMap().get(WeatherField.UVINDEX), ratingCriteria.getUvIndex());
             reasons.add(uvIndexScore.getNote());
-            WeatherNameValueObject uv = new WeatherNameValueObject("UV index", uvIndexScore.getScore());
+            WeatherFieldDisplayObject uv = new WeatherFieldDisplayObject(WeatherField.UVINDEX, "UV index", uvIndexScore.getScore());
             subScore.add(uv);
 
-            finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get("uvIndex"));
+            finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get(WeatherField.UVINDEX));
         }
         if (finalScore > 100) finalScore = 100;
 //        System.out.println("activity: " + activity + " finalScore: " + finalScore);
@@ -174,34 +235,45 @@ public class WeatherCalculationService {
     }
 
     private CalculationBasis getCalculationBasisForDaily(Activity activity, DailyWeatherDTO weather) {
+        Map<WeatherField, Double> weatherFieldDoubleMap = new HashMap<>();
         double tempValue = weather.temperatureApparentAvg();
+        weatherFieldDoubleMap.put(WeatherField.TEMPERATURE, tempValue);
         double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
                 ? weather.precipitationProbabilityMax()
                 : weather.rainIntensityMax();
+        weatherFieldDoubleMap.put(WeatherField.PRECIPITATION, preciValue);
         double windValue = activity.equals(Activity.MOTORCYCLING)
                 ? weather.windGustMax()
                 : weather.windSpeedMax();
-        int uvValue = weather.uvIndexMax();
-        return new CalculationBasis(weather.weatherCodeMax(), tempValue, preciValue, windValue, uvValue);
+        weatherFieldDoubleMap.put(WeatherField.WIND, windValue);
+        double uvValue = weather.uvIndexMax();
+        weatherFieldDoubleMap.put(WeatherField.UVINDEX, uvValue);
+        return new CalculationBasis(weather.weatherCodeMax(), weatherFieldDoubleMap);
     }
 
     private CalculationBasis getCalculationBasisForHourly(Activity activity, HourlyWeatherDTO weather) {
+        Map<WeatherField, Double> weatherFieldDoubleMap = new HashMap<>();
         double tempValue = weather.temperatureApparent();
+        weatherFieldDoubleMap.put(WeatherField.TEMPERATURE, tempValue);
         double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
                 ? weather.precipitationProbability()
                 : weather.rainIntensity();
+        weatherFieldDoubleMap.put(WeatherField.PRECIPITATION, preciValue);
         double windValue = activity.equals(Activity.MOTORCYCLING)
                 ? weather.windGust()
                 : weather.windSpeed();
-        int uvValue = weather.uvIndex();
-        return new CalculationBasis(weather.weatherCode(), tempValue, preciValue, windValue, uvValue);
+        weatherFieldDoubleMap.put(WeatherField.WIND, windValue);
+        double uvValue = weather.uvIndex();
+        weatherFieldDoubleMap.put(WeatherField.UVINDEX, uvValue);
+        return new CalculationBasis(weather.weatherCode(), weatherFieldDoubleMap);
     }
 
-    private int calculateFinalScore(ScoreObject temp, ScoreObject preci, ScoreObject wind, Map<String, Float> weight) {
-        return (int) (temp.getScore() * weight.get("temperature") + preci.getScore() * weight.get("precipitation") + wind.getScore() * weight.get("wind"));
+    private int calculateFinalScore(ScoreObject temp, ScoreObject preci, ScoreObject wind, Map<WeatherField, Float> weight) {
+        return (int) (temp.getScore() * weight.get(WeatherField.TEMPERATURE) + preci.getScore() * weight.get(WeatherField.PRECIPITATION) + wind.getScore() * weight.get(WeatherField.WIND));
     }
 
     private ScoreObject findScoreObject(double value, List<ScoreObject> scoreObjects) {
+        System.out.println("value: "  + value);
         Optional<ScoreObject> result = scoreObjects.stream().filter(scoreObject -> value >= scoreObject.getMin() && value < scoreObject.getMax()).findFirst();
         if (result.isEmpty()) {
             System.out.println("ERROR: no corresponding score");
@@ -231,5 +303,9 @@ public class WeatherCalculationService {
 
     public List<CurrentHourScore> getCurrentHourScores() {
         return hourlyWeatherScores;
+    }
+
+    public RatingSystem getRatingSystem() {
+        return ratingSystem;
     }
 }

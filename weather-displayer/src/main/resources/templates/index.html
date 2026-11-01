@@ -45,7 +45,7 @@
                     </div>
                     <div class="font-display display-5 lh-1">[[${subScore.value}]]</div>
                     <div class="zone-track">
-                        <div th:if="${subScore.name} == 'Feels-like temperature'" class="progress-stacked">
+                        <div th:if="${subScore.weatherField} == 'TEMPERATURE'" class="progress-stacked">
                             <div class="progress" style="--w:20">
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
@@ -62,7 +62,7 @@
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
                         </div>
-                        <div th:if="${subScore.name} != 'Feels-like temperature'" class="progress-stacked">
+                        <div th:if="${subScore.weatherField} != 'TEMPERATURE'" class="progress-stacked">
                             <div class="progress" style="--w:33.3">
                                 <div class="progress-bar zone-fill-good"></div>
                             </div>
@@ -73,7 +73,7 @@
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
                         </div>
-                        <div class="marker" style="--pos:${f.pos}"></div>
+                        <div class="marker" th:style="'--pos: '+${activityRatingCriteriaInfo.get(subScore.weatherField).markerPosition()}+';'"></div>
                     </div>
                     <div class="d-flex justify-content-between align-items-baseline text-13 text-body-secondary">
                         <span>${f.ideal}</span>

@@ -1,6 +1,7 @@
 package com.example.weather_displayer.model.calculateHelper;
 
-public record WeatherNameValueObject(
+public record WeatherFieldDisplayObject(
+        WeatherField weatherField,
         String name,
         double value
 ) {

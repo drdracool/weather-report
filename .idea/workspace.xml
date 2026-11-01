@@ -5,16 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherNameValueObject.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/Range.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherField.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/WeatherFieldCalculationInfo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityRatingCriteria.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityRatingCriteria.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityScoreObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityScoreObject.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CalculationBasis.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CalculationBasis.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentSelectionHourlyWeatherScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentHourScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/RatingSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/RatingSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentHourScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentHourScore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherNameValueObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherFieldDisplayObject.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/dailyOverview.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/dailyOverview.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/weather-rating-system.json" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/weather-rating-system.json" afterDir="false" />
     </list>
@@ -67,8 +69,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Enum" />
         <option value="Class" />
+        <option value="Enum" />
         <option value="Record" />
       </list>
     </option>

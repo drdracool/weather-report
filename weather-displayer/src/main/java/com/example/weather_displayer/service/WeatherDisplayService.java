@@ -1,14 +1,8 @@
 package com.example.weather_displayer.service;
 
 import com.example.weather_displayer.model.Activity;
-import com.example.weather_displayer.model.calculateHelper.ActivityScoreObject;
-import com.example.weather_displayer.model.calculateHelper.CityFiveDayScore;
-import com.example.weather_displayer.model.calculateHelper.CurrentHourScore;
-import com.example.weather_displayer.model.displayHelper.CurrentSelection;
-import com.example.weather_displayer.model.displayHelper.CurrentCityAndActivityDailyScore;
-import com.example.weather_displayer.model.displayHelper.CurrentCityAndDayActivityScore;
-import com.example.weather_displayer.model.displayHelper.CurrentDayAndActivityCityScore;
-import com.example.weather_displayer.model.displayHelper.CurrentSelectionDetailedInfo;
+import com.example.weather_displayer.model.calculateHelper.*;
+import com.example.weather_displayer.model.displayHelper.*;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,14 +23,20 @@ public class WeatherDisplayService {
         citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
     }
 
+    public Map<WeatherField, WeatherFieldCalculationInfo> getActivityRatingCriteriaInfo() {
+        Map<WeatherField, WeatherFieldCalculationInfo> result = new LinkedHashMap<>();
+        for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
+            result.put(weatherField, weatherCalculationService.getWeatherFieldCalculationInfo(weatherField));
+        }
+        return result;
+    }
+
     public List<CurrentHourScore> getCurrentHourScores() {
         return weatherCalculationService.getCurrentHourScores();
     }
-    
+
     public CurrentHourScore getCurrentHourScore() {
-        return Objects.requireNonNull(getCurrentHourScores().stream()
-                .filter(currentHourScore -> currentHourScore.hour() == weatherCalculationService.getCurrentSelection().getCurrentHour())
-                .findFirst().orElse(null));
+        return weatherCalculationService.getCurrentHourScore();
     }
 
     public List<CurrentDayAndActivityCityScore> getCurrentDayAndActivityCityScores() {

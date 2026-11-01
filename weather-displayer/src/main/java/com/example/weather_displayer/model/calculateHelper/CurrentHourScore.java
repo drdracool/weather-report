@@ -7,6 +7,6 @@ public record CurrentHourScore(int hour,
                                String evaluation,
                                String reason,
                                CalculationBasis calculationBasis,
-                               List<WeatherNameValueObject> subScores,
+                               List<WeatherFieldDisplayObject> subScores,
                                String weatherCodeDescription) {
 }

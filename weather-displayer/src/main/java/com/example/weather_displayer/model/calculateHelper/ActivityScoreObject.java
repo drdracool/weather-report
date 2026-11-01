@@ -1,14 +1,13 @@
 package com.example.weather_displayer.model.calculateHelper;
 
 import java.util.List;
-import java.util.Map;
 
 public class ActivityScoreObject {
     Integer score;
-    List<WeatherNameValueObject> subScore;
+    List<WeatherFieldDisplayObject> subScore;
     List<String> reasons;
 
-    public ActivityScoreObject(Integer score, List<WeatherNameValueObject> subScore, List<String> reasons) {
+    public ActivityScoreObject(Integer score, List<WeatherFieldDisplayObject> subScore, List<String> reasons) {
         this.score = score;
         this.subScore = subScore;
         this.reasons = reasons;
@@ -22,11 +21,11 @@ public class ActivityScoreObject {
         this.reasons = reasons;
     }
 
-    public List<WeatherNameValueObject> getSubScore() {
+    public List<WeatherFieldDisplayObject> getSubScore() {
         return subScore;
     }
 
-    public void setSubScore(List<WeatherNameValueObject> subScore) {
+    public void setSubScore(List<WeatherFieldDisplayObject> subScore) {
         this.subScore = subScore;
     }
 
