@@ -10,12 +10,15 @@
         <div class="font-display fs-2 lh-1 mb-4 ms-3">Is it a day<br>for…?</div>
         <div class="label-caps text-body-secondary ms-3 mb-1">CITIES · [[${currentSelection.activity}]] SCORE</div>
         <div id="cities" class="d-flex flex-column gap-2">
-            <div th:each="currentDayAndActivityCityScore : ${currentDayAndActivityCityScores}" class="d-flex align-items-center rounded-2"
+            <div th:each="currentDayAndActivityCityScore : ${currentDayAndActivityCityScores}"
+
+                 class="d-flex align-items-center rounded-2"
                  th:classappend="${currentDayAndActivityCityScore.isSelected} ? 'is-selected'">
-                <button class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
+                <a th:href="@{${currentDayAndActivityCityScore.url(currentSelection)}}"
+                   class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
                     <span>[[${currentDayAndActivityCityScore.city}]]</span>
                     <span class="font-display score-sm" th:classappend="'zone-text-'+${currentDayAndActivityCityScore.evaluation}">[[${currentDayAndActivityCityScore.score}]]</span>
-                </button>
+                </a>
                 <button class="tap-bare px-3 ${on ? '' : 'text-body-secondary'}" aria-label="Remove ${n}">×</button>
             </div>
         </div>

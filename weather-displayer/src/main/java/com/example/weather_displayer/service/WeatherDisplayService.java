@@ -23,6 +23,13 @@ public class WeatherDisplayService {
         citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
     }
 
+    public void setSelection(String city, String activity, Integer currentDay, Integer currentHour) {
+        if (city != null) weatherCalculationService.getCurrentSelection().setCity(city);
+        if (activity != null) weatherCalculationService.getCurrentSelection().setActivity(Activity.valueOf(activity));
+        if (currentDay != null) weatherCalculationService.getCurrentSelection().setCurrentDay(currentDay);
+        if (currentHour != null) weatherCalculationService.getCurrentSelection().setCurrentHour(currentHour);
+    }
+
     public String getHourlyScoreCalculationEquation() {
         Map<WeatherField, WeatherSubScoreInfo> weatherSubScoreInfoMap = getWeatherSubScoreInfoMap();
         CurrentHourScore currentHourScore = getCurrentHourScore();
