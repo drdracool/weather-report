@@ -38,15 +38,15 @@
         </div>
         <div th:if="${currentHourScore.score != 0}" id="tiles" class="row g-3">
             <div class="col-12 label-caps text-body-secondary">Step 2 · Weighted factors</div>
-            <div th:each="subScore : ${currentHourScore.subScores}" class="col-md-4">
+            <div th:each="subScore : ${currentHourScore.subScores().entrySet()}" class="col-md-4">
                 <div class="card border-0 h-100"><div class="card-body p-4 d-flex flex-column gap-3">
                     <div>
-                        <div class="d-flex justify-content-between align-items-baseline"><span class="fw-semibold">[[${subScore.name}]]</span>
-                            <span class="text-13 text-body-secondary">[[${activityRatingCriteriaInfo.get(subScore.weatherField).weight}]]% weight</span></div>
+                        <div class="d-flex justify-content-between align-items-baseline"><span class="fw-semibold">[[${subScore.value.name}]]</span>
+                            <span class="text-13 text-body-secondary">[[${activityRatingCriteriaInfo.get(subScore.key).weight}]]% weight</span></div>
                     </div>
-                    <div class="font-display display-5 lh-1">[[${subScore.value}]]</div>
+                    <div class="font-display display-5 lh-1">[[${subScore.value.value}]]</div>
                     <div class="zone-track">
-                        <div th:if="${subScore.weatherField.toString()} == 'TEMPERATURE'" class="progress-stacked">
+                        <div th:if="${subScore.key.toString()} == 'TEMPERATURE'" class="progress-stacked">
                             <div class="progress" style="--w:20">
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
@@ -63,7 +63,7 @@
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
                         </div>
-                        <div th:if="${subScore.weatherField.toString()} != 'TEMPERATURE'" class="progress-stacked">
+                        <div th:if="${subScore.key.toString()} != 'TEMPERATURE'" class="progress-stacked">
                             <div class="progress" style="--w:33.3">
                                 <div class="progress-bar zone-fill-good"></div>
                             </div>
@@ -74,11 +74,11 @@
                                 <div class="progress-bar zone-fill-poor"></div>
                             </div>
                         </div>
-                        <div class="marker" th:style="'--pos: '+${activityRatingCriteriaInfo.get(subScore.weatherField).markerPosition()}+';'"></div>
+                        <div class="marker" th:style="'--pos: '+${activityRatingCriteriaInfo.get(subScore.key).markerPosition()}+';'"></div>
                     </div>
                     <div class="d-flex justify-content-between align-items-baseline text-13 text-body-secondary">
-                        <span>[[${activityRatingCriteriaInfo.get(subScore.weatherField).idealDescription}]]</span>
-                        <span>sub-score <b class="font-display fs-3 text-body">[[${subScore.value}]]</b></span>
+                        <span>[[${activityRatingCriteriaInfo.get(subScore.key).idealDescription}]]</span>
+                        <span>sub-score <b class="font-display fs-3 text-body">[[${subScore.value.value}]]</b></span>
                     </div>
                 </div></div>
             </div>
@@ -92,7 +92,7 @@
                 </div>
             </div>
             <div th:if="${currentHourScore.score != 0}" class="text-end fs-5 text-body-secondary">
-                0.40 × ${r.sT} + 0.35 × ${r.sR} + 0.25 × ${r.sW} =
+                [[${hourlyScoreCalculationEquation}]]
                 <b class="font-display fs-1 align-middle" th:classappend="'zone-text-'+${currentHourScore.evaluation}">[[${currentHourScore.score}]]</b>
             </div>
         </div>
