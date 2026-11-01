@@ -39,7 +39,7 @@ public class WeatherCalculationService {
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
         getAllDailyWeatherFromStorerAndCalculate();
         currentSelection = new CurrentSelection(citiesFiveDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
-        calculateCurrentSelectionHourlyWeatherScores();
+        calculateHourlyWeatherScores();
     }
 
     public Set<WeatherField> getCurrentActivityWeatherFields() {
@@ -97,7 +97,16 @@ public class WeatherCalculationService {
         return 0;
     }
 
-    public void calculateCurrentSelectionHourlyWeatherScores() {
+    public void calculateHourlyWeatherScores() {
+        List<HourlyWeatherDTO> hourlyWeatherDTOS = getHourlyWeatherData();
+        assert hourlyWeatherDTOS != null;
+
+        for (var hourlyWeather : hourlyWeatherDTOS) {
+            calculateHourlyWeatherScore(hourlyWeather);
+        }
+    }
+
+    private List<HourlyWeatherDTO> getHourlyWeatherData() {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
         headers.set("city", currentSelection.getCity());
@@ -114,23 +123,20 @@ public class WeatherCalculationService {
             response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
             });
         }
-        List<HourlyWeatherDTO> hourlyWeatherDTOS = response.getBody();
-        assert hourlyWeatherDTOS != null;
-        System.out.println("hourlyWeatherDTOS: " + hourlyWeatherDTOS.size());
+        return response.getBody();
+    }
 
-        for (var hourlyWeather : hourlyWeatherDTOS) {
-            CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
-            ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
-            int score = activityScoreObject.score();
-            CurrentHourScore hourlyWeatherScore = new CurrentHourScore(hourlyWeather.hour(),
-                    score,
-                    getScoreEvaluation(score),
-                    activityScoreObject.reasons().getFirst(),
-                    activityScoreObject.subScore(),
-                    ratingSystem.getWeatherCode().get(hourlyWeather.weatherCode()));
-            hourlyWeatherScores.add(hourlyWeatherScore);
-            System.out.println("new hour score: " + score);
-        }
+    private void calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
+        CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
+        ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
+        int score = activityScoreObject.score();
+        CurrentHourScore hourlyWeatherScore = new CurrentHourScore(hourlyWeather.hour(),
+                score,
+                getScoreEvaluation(score),
+                activityScoreObject.reasons().getFirst(),
+                activityScoreObject.subScore(),
+                ratingSystem.getWeatherCode().get(hourlyWeather.weatherCode()));
+        hourlyWeatherScores.add(hourlyWeatherScore);
     }
 
     public LocalDate getCurrentLocalDate() {
@@ -138,14 +144,18 @@ public class WeatherCalculationService {
     }
 
     public void getAllDailyWeatherFromStorerAndCalculate(){
-        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<Map<String, List<DailyWeatherDTO>>> response = restTemplate.exchange("http://localhost:8081/getAllCityDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
-        });
-        Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = response.getBody();
+        Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = getDailyWeatherData();
         assert allCityDailyWeatherMap != null;
         for (var city : allCityDailyWeatherMap.keySet()) {
             calculateFiveDayScoreForOneCity(city, allCityDailyWeatherMap);
         }
+    }
+
+    private Map<String, List<DailyWeatherDTO>> getDailyWeatherData() {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        ResponseEntity<Map<String, List<DailyWeatherDTO>>> response = restTemplate.exchange("http://localhost:8081/getAllCityDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+        });
+        return response.getBody();
     }
 
     private void calculateFiveDayScoreForOneCity(String city, Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap) {
@@ -194,14 +204,12 @@ public class WeatherCalculationService {
         List<String> reasons = new ArrayList<>();
         ActivityRatingCriteria ratingCriteria = ratingSystem.getActivities().get(activity);
 
-        System.out.println("getting temperatureScore for activity: " + activity);
         double tempValue = calculationBasis.weatherFieldValueMap().get(WeatherField.TEMPERATURE);
         ScoreObject temperatureScore = findScoreObject(tempValue, ratingCriteria.getTemperature());
         reasons.add(temperatureScore.getNote());
         WeatherSubScoreValue temp = new WeatherSubScoreValue("Feels-like temperature", tempValue, "°C", temperatureScore.getScore());
         subScore.put(WeatherField.TEMPERATURE, temp);
 
-        System.out.println("getting preciScore for activity: " + activity);
         double preciValue = calculationBasis.weatherFieldValueMap().get(WeatherField.PRECIPITATION);
         ScoreObject preciScore = findScoreObject(preciValue, ratingCriteria.getPrecipitation());
         reasons.add(preciScore.getNote());
@@ -210,7 +218,6 @@ public class WeatherCalculationService {
                 : new WeatherSubScoreValue("Rain intensity", preciValue, "mm/hr", preciScore.getScore());
         subScore.put(WeatherField.PRECIPITATION, preci);
 
-        System.out.println("getting windScore for activity: " + activity);
         double windValue = calculationBasis.weatherFieldValueMap().get(WeatherField.WIND);
         ScoreObject windScore = findScoreObject(windValue, ratingCriteria.getWind());
         reasons.add(windScore.getNote());
@@ -222,7 +229,6 @@ public class WeatherCalculationService {
         finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
 
         if (activity.equals(Activity.PICNIC)) {
-            System.out.println("getting uvIndexScore for activity: " + activity);
             double uvIndexValue = calculationBasis.weatherFieldValueMap().get(WeatherField.UVINDEX);
             ScoreObject uvIndexScore = findScoreObject(uvIndexValue, ratingCriteria.getUvIndex());
             reasons.add(uvIndexScore.getNote());
@@ -275,7 +281,6 @@ public class WeatherCalculationService {
     }
 
     private ScoreObject findScoreObject(double value, List<ScoreObject> scoreObjects) {
-        System.out.println("value: "  + value);
         Optional<ScoreObject> result = scoreObjects.stream().filter(scoreObject -> value >= scoreObject.getMin() && value < scoreObject.getMax()).findFirst();
         if (result.isEmpty()) {
             System.out.println("ERROR: no corresponding score");
@@ -305,9 +310,5 @@ public class WeatherCalculationService {
 
     public List<CurrentHourScore> getCurrentHourScores() {
         return hourlyWeatherScores;
-    }
-
-    public RatingSystem getRatingSystem() {
-        return ratingSystem;
     }
 }
