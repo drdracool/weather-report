@@ -2,6 +2,8 @@ package com.example.weather_displayer.model.calculateHelper;
 
 public record WeatherFieldDisplayObject(
         String name,
-        int value
+        double value,
+        String unit,
+        int score
 ) {
 }

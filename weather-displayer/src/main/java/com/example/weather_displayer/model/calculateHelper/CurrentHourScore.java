@@ -7,7 +7,6 @@ public record CurrentHourScore(int hour,
                                int score,
                                String evaluation,
                                String reason,
-                               CalculationBasis calculationBasis,
                                Map<WeatherField, WeatherFieldDisplayObject> subScores,
                                String weatherCodeDescription) {
 }

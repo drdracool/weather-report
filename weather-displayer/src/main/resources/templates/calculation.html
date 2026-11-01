@@ -28,10 +28,11 @@
         <div th:each="subScore : ${currentHourScore.subScores().entrySet()}" class="col-md-4">
             <div class="card border-0 h-100"><div class="card-body p-4 d-flex flex-column gap-3">
                 <div>
-                    <div class="d-flex justify-content-between align-items-baseline"><span class="fw-semibold">[[${subScore.value.name}]]</span>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <span class="fw-semibold">[[${subScore.value.name}]] </span>
                         <span class="text-13 text-body-secondary">[[${activityRatingCriteriaInfo.get(subScore.key).weight}]]% weight</span></div>
                 </div>
-                <div class="font-display display-5 lh-1">[[${subScore.value.value}]]</div>
+                <div class="font-display display-5 lh-1">[[${subScore.value.value}]] [[${subScore.value.unit}]]</div>
                 <div class="zone-track">
                     <div th:if="${subScore.key.toString()} == 'TEMPERATURE'" class="progress-stacked">
                         <div class="progress" style="--w:20">
@@ -65,7 +66,7 @@
                 </div>
                 <div class="d-flex justify-content-between align-items-baseline text-13 text-body-secondary">
                     <span>[[${activityRatingCriteriaInfo.get(subScore.key).idealDescription}]]</span>
-                    <span>sub-score <b class="font-display fs-3 text-body">[[${subScore.value.value}]]</b></span>
+                    <span>sub-score <b class="font-display fs-3 text-body">[[${subScore.value.score}]]</b></span>
                 </div>
             </div></div>
         </div>
