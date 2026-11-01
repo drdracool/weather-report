@@ -1,4 +1,4 @@
-package com.example.weather_displayer.model.displayHelper;
+package com.example.weather_displayer.model.calculateHelper;
 
 import com.example.weather_displayer.model.Activity;
 

@@ -24,22 +24,22 @@ public class WeatherDisplayService {
     }
 
     public String getHourlyScoreCalculationEquation() {
-        Map<WeatherField, WeatherFieldCalculationInfo> activityRatingCriteria = getActivityRatingCriteriaInfo();
+        Map<WeatherField, WeatherSubScoreInfo> weatherSubScoreInfoMap = getWeatherSubScoreInfoMap();
         CurrentHourScore currentHourScore = getCurrentHourScore();
         StringBuilder result = new StringBuilder();
-        for (var weatherField : activityRatingCriteria.keySet()) {
+        for (var weatherField : weatherSubScoreInfoMap.keySet()) {
             if (!result.isEmpty()) {
                 result.append(" + ");
             }
-            result.append(activityRatingCriteria.get(weatherField).weight()).append("%").append(" × ").append(currentHourScore.subScores().get(weatherField).value());
+            result.append(weatherSubScoreInfoMap.get(weatherField).weight()).append("%").append(" × ").append(currentHourScore.subScores().get(weatherField).score());
         }
         return result + " = ";
     }
 
-    public Map<WeatherField, WeatherFieldCalculationInfo> getActivityRatingCriteriaInfo() {
-        Map<WeatherField, WeatherFieldCalculationInfo> result = new LinkedHashMap<>();
+    public Map<WeatherField, WeatherSubScoreInfo> getWeatherSubScoreInfoMap() {
+        Map<WeatherField, WeatherSubScoreInfo> result = new LinkedHashMap<>();
         for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
-            result.put(weatherField, weatherCalculationService.getWeatherFieldCalculationInfo(weatherField));
+            result.put(weatherField, weatherCalculationService.getWeatherSubScoreInfo(weatherField));
         }
         return result;
     }
@@ -132,7 +132,6 @@ public class WeatherDisplayService {
                                                 getCurrentDayShort(),
                                                 getCurrentCityDailyScoreReasons());
     }
-
 
     public CurrentSelection getCurrentSelection() {
         return weatherCalculationService.getCurrentSelection();
