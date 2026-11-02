@@ -16,11 +16,11 @@ public class WeatherDisplayService {
     @Autowired
     private WeatherCalculationService weatherCalculationService;
 
-    Map<String, CityFiveDayScore> citiesFiveDayScores;
+    Map<String, CityAllDaysScores> allCityAllDayScores;
 
     @PostConstruct
     private void initialize() {
-        citiesFiveDayScores = weatherCalculationService.getCitiesFiveDayScores();
+        allCityAllDayScores = weatherCalculationService.getAllCityAllDayScores();
     }
 
     public void setSelection(String city, String activity, Integer currentDay, Integer currentHour) {
@@ -28,6 +28,7 @@ public class WeatherDisplayService {
         if (activity != null) weatherCalculationService.getCurrentSelection().setActivity(Activity.valueOf(activity));
         if (currentDay != null) weatherCalculationService.getCurrentSelection().setCurrentDay(currentDay);
         if (currentHour != null) weatherCalculationService.getCurrentSelection().setCurrentHour(currentHour);
+        weatherCalculationService.recalculateHourlyScores();
     }
 
     public String getHourlyScoreCalculationEquation() {
@@ -45,10 +46,13 @@ public class WeatherDisplayService {
 
     public Map<WeatherField, WeatherSubScoreInfo> getWeatherSubScoreInfoMap() {
         Map<WeatherField, WeatherSubScoreInfo> result = new LinkedHashMap<>();
-        for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
-            result.put(weatherField, weatherCalculationService.getWeatherSubScoreInfo(weatherField));
+        if (getCurrentHourScore().score() != 0) {
+            for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
+                result.put(weatherField, weatherCalculationService.getWeatherSubScoreInfo(weatherField));
+            }
+            return result;
         }
-        return result;
+        return new HashMap<>();
     }
 
     public List<CurrentHourScore> getCurrentHourScores() {
@@ -61,7 +65,7 @@ public class WeatherDisplayService {
 
     public List<CurrentDayAndActivityCityScore> getCurrentDayAndActivityCityScores() {
         List<CurrentDayAndActivityCityScore> result = new ArrayList<>();
-        for (var c : citiesFiveDayScores.keySet()) {
+        for (var c : allCityAllDayScores.keySet()) {
             String city = c.substring(0, 1).toUpperCase() + c.substring(1).toLowerCase();
             Integer score = getCurrentDayAndActivityScoreObjectForOneCity(c).score();
             String evaluation = weatherCalculationService.getScoreEvaluation(score);
@@ -72,11 +76,11 @@ public class WeatherDisplayService {
 
     public List<CurrentCityAndActivityDailyScore> getCurrentCityAndActivityFiveDayScores() {
         List<CurrentCityAndActivityDailyScore> result = new ArrayList<>();
-        for (var dailyActivitiesScore : citiesFiveDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores()) {
+        for (var dailyActivitiesScore : allCityAllDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores()) {
             String date = getShortFromLocalDate(dailyActivitiesScore.getDate());
             Integer score = dailyActivitiesScore.getActivitiesScore().get(weatherCalculationService.getCurrentSelection().getActivity()).score();
             String evaluation = weatherCalculationService.getScoreEvaluation(score);
-            int index = citiesFiveDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores().indexOf(dailyActivitiesScore);
+            int index = allCityAllDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores().indexOf(dailyActivitiesScore);
             result.add(new CurrentCityAndActivityDailyScore(index, date, score, evaluation, index == weatherCalculationService.getCurrentSelection().getCurrentDay()));
         }
         return result;
@@ -84,7 +88,7 @@ public class WeatherDisplayService {
 
     public List<CurrentCityAndDayActivityScore> getCurrentCityAndDayActivityScores() {
         List<CurrentCityAndDayActivityScore> result = new ArrayList<>();
-        Map<Activity, ActivityScoreObject> activitiesScore = citiesFiveDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores().get(weatherCalculationService.getCurrentSelection().getCurrentDay()).getActivitiesScore();
+        Map<Activity, ActivityScoreObject> activitiesScore = allCityAllDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores().get(weatherCalculationService.getCurrentSelection().getCurrentDay()).getActivitiesScore();
         for (var activity : activitiesScore.keySet()) {
             result.add(new CurrentCityAndDayActivityScore(activity.toString(), activitiesScore.get(activity).score(), weatherCalculationService.getScoreEvaluation(activitiesScore.get(activity).score()), activity.equals(weatherCalculationService.getCurrentSelection().getActivity())));
         }
@@ -92,7 +96,7 @@ public class WeatherDisplayService {
     }
 
     public Set<String> getAllCities() {
-        return citiesFiveDayScores.keySet();
+        return allCityAllDayScores.keySet();
     }
 
     private int getCurrentCityAndActivityDailyScore() {
@@ -104,11 +108,13 @@ public class WeatherDisplayService {
     }
 
     private ActivityScoreObject getCurrentDayAndActivityScoreObjectForOneCity(String city) {
-        return citiesFiveDayScores.get(city).getDailyActivitiesScores().get(weatherCalculationService.getCurrentSelection().getCurrentDay()).getActivitiesScore().get(weatherCalculationService.getCurrentSelection().getActivity());
+        System.out.println("city: " + city);
+        System.out.println("citiesFiveDayScores.get(city).getDailyActivitiesScores(): " + allCityAllDayScores.get(city).getDailyActivitiesScores().size());
+        return allCityAllDayScores.get(city).getDailyActivitiesScores().get(weatherCalculationService.getCurrentSelection().getCurrentDay()).getActivitiesScore().get(weatherCalculationService.getCurrentSelection().getActivity());
     }
 
     private String getCurrentSelectionCityName() {
-        return citiesFiveDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getName();
+        return allCityAllDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getName();
     }
 
     private String getCurrentDayLong() {

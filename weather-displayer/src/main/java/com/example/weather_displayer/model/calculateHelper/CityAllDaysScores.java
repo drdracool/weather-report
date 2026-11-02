@@ -2,12 +2,12 @@ package com.example.weather_displayer.model.calculateHelper;
 
 import java.util.List;
 
-public class CityFiveDayScore {
+public class CityAllDaysScores {
     String city;
     String name;
     List<DailyActivitiesScore> dailyActivitiesScores;
 
-    public CityFiveDayScore(String city, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
+    public CityAllDaysScores(String city, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
         this.city = city;
         this.name = name;
         this.dailyActivitiesScores = dailyActivitiesScores;
