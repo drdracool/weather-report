@@ -29,7 +29,7 @@ public class WeatherCalculationService {
     CurrentSelection currentSelection;
     RatingSystem ratingSystem;
     Map<String, CityFiveDayScore> citiesFiveDayScores = new LinkedHashMap<>();
-    List<CurrentHourScore> hourlyWeatherScores = new ArrayList<>();
+
 
     String BAD_WEATHER_REASON = "Severe weather conditions such as heavy rain, snow, ice pellets, or thunderstorms are forecasted, creating hazardous environments and absolute loss of traction for all outdoor activities.";
     String RAINY_WEATHER_REASON = "Reduced visibility from fog or active precipitation has developed, restricting high-speed vehicles and open-air setups while remaining manageable only for slow-paced walking.";
@@ -97,13 +97,16 @@ public class WeatherCalculationService {
         return 0;
     }
 
-    public void calculateHourlyWeatherScores() {
+    public List<CurrentHourScore> calculateHourlyWeatherScores() {
+        List<CurrentHourScore> hourlyWeatherScores = new ArrayList<>();
+
         List<HourlyWeatherDTO> hourlyWeatherDTOS = getHourlyWeatherData();
         assert hourlyWeatherDTOS != null;
 
         for (var hourlyWeather : hourlyWeatherDTOS) {
-            calculateHourlyWeatherScore(hourlyWeather);
+            hourlyWeatherScores.add(calculateHourlyWeatherScore(hourlyWeather));
         }
+        return hourlyWeatherScores;
     }
 
     private List<HourlyWeatherDTO> getHourlyWeatherData() {
@@ -126,17 +129,16 @@ public class WeatherCalculationService {
         return response.getBody();
     }
 
-    private void calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
+    private CurrentHourScore calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
         CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
         ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
         int score = activityScoreObject.score();
-        CurrentHourScore hourlyWeatherScore = new CurrentHourScore(hourlyWeather.hour(),
+        return new CurrentHourScore(hourlyWeather.hour(),
                 score,
                 getScoreEvaluation(score),
                 activityScoreObject.reasons().getFirst(),
                 activityScoreObject.subScore(),
                 ratingSystem.getWeatherCode().get(hourlyWeather.weatherCode()));
-        hourlyWeatherScores.add(hourlyWeatherScore);
     }
 
     public LocalDate getCurrentLocalDate() {
@@ -309,6 +311,6 @@ public class WeatherCalculationService {
     }
 
     public List<CurrentHourScore> getCurrentHourScores() {
-        return hourlyWeatherScores;
+        return calculateHourlyWeatherScores();
     }
 }
