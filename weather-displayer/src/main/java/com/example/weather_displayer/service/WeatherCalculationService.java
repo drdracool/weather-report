@@ -78,18 +78,21 @@ public class WeatherCalculationService {
     }
 
     public double calculateMarkerPosition(WeatherField weatherField) {
-        System.out.println("weatherField: " + weatherField);
-        System.out.println("getCurrentHourScore().subScores(): " + getCurrentHourScore().subScores().entrySet());
-        System.out.println("getCurrentHourScore().subScores(): " + getCurrentHourScore().subScores().size());
         double weatherFieldValue = hourlyScore.subScores().get(weatherField).value();
         List<Range> ranges = ratingSystem.getActivities().get(currentSelection.getActivity()).getZones().get(weatherField);
         return calculateMarkerPosition(weatherFieldValue, ranges);
     }
 
     public CurrentHourScore calculateCurrentHourScore() {
-        return Objects.requireNonNull(getCurrentHourScores().stream()
-                .filter(currentHourScore -> currentHourScore.hour() == getCurrentSelection().getCurrentHour())
-                .findFirst().orElse(null));
+        Optional<CurrentHourScore> currentHourScore = hourlyScores.stream()
+                .filter(s -> s.hour() == getCurrentSelection().getCurrentHour())
+                .findFirst();
+        if (currentHourScore.isPresent()) {
+            return currentHourScore.get();
+        } else {
+            currentSelection.setCurrentHour(hourlyScores.getFirst().hour());
+            return hourlyScores.getFirst();
+        }
     }
 
     private double calculateMarkerPosition(double value, List<Range> ranges) {
@@ -112,7 +115,6 @@ public class WeatherCalculationService {
 
         List<HourlyWeatherDTO> hourlyWeatherDTOS = getHourlyWeatherData();
         assert hourlyWeatherDTOS != null;
-        System.out.println("hourly weather dtos: " + hourlyWeatherDTOS.size() + " hour: " + hourlyWeatherDTOS.getFirst().hour());
 
 
         for (var hourlyWeather : hourlyWeatherDTOS) {
@@ -146,13 +148,7 @@ public class WeatherCalculationService {
 
     private CurrentHourScore calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
         CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
-        if (hourlyWeather.hour() == 22) {
-            System.out.println("calculationBasis: " + calculationBasis);
-        }
         ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
-        if (hourlyWeather.hour() == 22) {
-            System.out.println("activityScoreObject: " + activityScoreObject);
-        }
 
         int score = activityScoreObject.score();
         return new CurrentHourScore(hourlyWeather.hour(),
@@ -173,6 +169,7 @@ public class WeatherCalculationService {
         for (var cityDailyWeather : allCityDailyWeatherMap.entrySet()) {
             calculateAllDaysScoreForOneCity(cityDailyWeather.getKey(), cityDailyWeather.getValue());
         }
+        System.out.println("vienna daily weather size: " + allCityAllDayScores.get("vienna").getDailyActivitiesScores().size());
     }
 
     private Map<String, List<DailyWeatherDTO>> getDailyWeatherData() {

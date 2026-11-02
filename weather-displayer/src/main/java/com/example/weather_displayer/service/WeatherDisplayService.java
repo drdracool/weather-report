@@ -110,6 +110,10 @@ public class WeatherDisplayService {
     private ActivityScoreObject getCurrentDayAndActivityScoreObjectForOneCity(String city) {
         System.out.println("city: " + city);
         System.out.println("citiesFiveDayScores.get(city).getDailyActivitiesScores(): " + allCityAllDayScores.get(city).getDailyActivitiesScores().size());
+        System.out.println("weatherCalculationService.getCurrentSelection().getCurrentDay(): " + weatherCalculationService.getCurrentSelection().getCurrentDay());
+        if (weatherCalculationService.getCurrentSelection().getCurrentDay() >= allCityAllDayScores.get(city).getDailyActivitiesScores().size()) {
+            return new ActivityScoreObject(-1, new HashMap<>(), new ArrayList<>());
+        }
         return allCityAllDayScores.get(city).getDailyActivitiesScores().get(weatherCalculationService.getCurrentSelection().getCurrentDay()).getActivitiesScore().get(weatherCalculationService.getCurrentSelection().getActivity());
     }
 
