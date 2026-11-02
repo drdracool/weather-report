@@ -46,13 +46,10 @@ public class WeatherDisplayService {
 
     public Map<WeatherField, WeatherSubScoreInfo> getWeatherSubScoreInfoMap() {
         Map<WeatherField, WeatherSubScoreInfo> result = new LinkedHashMap<>();
-        if (getCurrentHourScore().score() != 0) {
-            for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
-                result.put(weatherField, weatherCalculationService.getWeatherSubScoreInfo(weatherField));
-            }
-            return result;
+        for (var weatherField : weatherCalculationService.getCurrentActivityWeatherFields()) {
+            result.put(weatherField, weatherCalculationService.getWeatherSubScoreInfo(weatherField));
         }
-        return new HashMap<>();
+        return result;
     }
 
     public List<CurrentHourScore> getCurrentHourScores() {

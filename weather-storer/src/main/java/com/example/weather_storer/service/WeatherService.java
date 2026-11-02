@@ -140,10 +140,10 @@ public class WeatherService {
                 entity.getLocalDate(),
                 entity.getHour(),
                 entity.getTemperatureApparent(),
-                entity.getWindSpeed(),
-                entity.getWindGust(),
                 entity.getPrecipitationProbability(),
+                entity.getWindSpeed(),
                 entity.getRainIntensity(),
+                entity.getWindGust(),
                 entity.getUvIndex(),
                 entity.getWeatherCode());
     }

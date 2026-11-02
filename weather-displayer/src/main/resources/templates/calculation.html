@@ -18,12 +18,12 @@
                 <div class="label-caps text-body-secondary">Step 1 · Weather check</div>
                 <div class="font-display display-5 lh-1">[[${currentHourScore.weatherCodeDescription}]]</div>
             </div>
-            <div class="text-body-secondary">[[${currentHourScore.score == 0 ? 'The weather is too bad, so the factors below are not used.' : 'The weather is fine, so the factors below decide the score.'}]]</div>
+            <div class="text-body-secondary">[[${currentHourScore.score == 0 ? 'The weather is too bad, so the overall score is 0.' : 'The weather is fine, so the factors below decide the final score.'}]]</div>
             <span th:classappend="${currentHourScore.score == 0 ? 'check-fail' : 'check-pass'}" class="check-badge">[[${currentHourScore.score == 0 ? '✗ Too bad' : '✓ Passed'}]]</span>
         </div>
     </div>
 
-    <div th:if="${currentHourScore.score != 0}" id="tiles" class="row g-3">
+    <div id="tiles" class="row g-3">
         <div class="col-12 label-caps text-body-secondary">Step 2 · Weighted factors</div>
         <div th:each="subScore : ${currentHourScore.subScores().entrySet()}"
              th:classappend="${currentHourScore.subScores().size == 3 ? 'col-md-4' : 'col-md-3'}">

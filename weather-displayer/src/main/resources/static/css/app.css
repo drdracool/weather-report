@@ -9,6 +9,7 @@
     --page:  #E3E8ED;  --panel: #FFFFFF;
     --ink:   #11151B;  --muted: #556270;
     --accent: #2453D8;                         /* the single highlight color */
+    --disabled: #5b677240;
     --good: #3FA52B;  --good-text: #2A7A1A;    /* fill  /  text on white */
     --fair: #F0A92A;  --fair-text: #8F5B00;
     --poor: #E5533F;  --poor-text: #C23A28;
@@ -36,6 +37,7 @@
 .label-caps { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .measure   { max-width: 50rem; }
 
+
 /* ---------- 4. LAYOUT ---------- */
 @media (min-width: 992px) { .sidebar { width: 288px; } }   /* Bootstrap's lg breakpoint */
 
@@ -46,6 +48,7 @@
 .tap-bare { background: none; min-height: 48px; }
 a.tap, a.tap-bare { text-decoration: none; }
 .nav-btn  { width: 52px; height: 52px; font-size: 22px; align-items: center; display: flex; justify-content: center; }
+a.disabled { pointer-events: none; cursor: default; background: var(--disabled) }
 
 /* Selected state: cities, days, activities. Numbers inside turn white. */
 .is-selected { background: var(--accent); color: #fff; }

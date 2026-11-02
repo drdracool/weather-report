@@ -115,6 +115,7 @@ public class WeatherCalculationService {
         List<CurrentHourScore> hourlyWeatherScores = new ArrayList<>();
 
         List<HourlyWeatherDTO> hourlyWeatherDTOS = getHourlyWeatherData();
+        System.out.println("hourlyWeatherDTOS: " + hourlyWeatherDTOS);
         assert hourlyWeatherDTOS != null;
 
 
@@ -149,7 +150,9 @@ public class WeatherCalculationService {
 
     private CurrentHourScore calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
         CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
-        ActivityScoreObject activityScoreObject = checkWeatherCodeAndCalculateActivityScore(currentSelection.getActivity(), calculationBasis);
+        System.out.println("hourlyWeather.hour(): " + hourlyWeather.hour());
+        System.out.println("preci value: " + calculationBasis.weatherFieldValueMap().get(WeatherField.PRECIPITATION));
+        ActivityScoreObject activityScoreObject = calculateActivityScore(currentSelection.getActivity(), calculationBasis);
 
         int score = activityScoreObject.score();
         return new CurrentHourScore(hourlyWeather.hour(),
@@ -198,31 +201,14 @@ public class WeatherCalculationService {
         Map<Activity, ActivityScoreObject> result = new LinkedHashMap<>();
         for (var activity: Activity.values()) {
             CalculationBasis calculationBasis = getCalculationBasisForDaily(activity, weather);
-            result.put(activity, checkWeatherCodeAndCalculateActivityScore(activity, calculationBasis));
+            result.put(activity, calculateActivityScore(activity, calculationBasis));
         }
 
         return result;
     }
 
-    private ActivityScoreObject checkWeatherCodeAndCalculateActivityScore(Activity activity, CalculationBasis calculationBasis) {
-        ActivityScoreObject score;
-        if (calculationBasis.weatherCode() > 4200) {
-            // Anything more than light rain
-            score = new ActivityScoreObject(0, new HashMap<>(), List.of(BAD_WEATHER_REASON));
-
-        } else if (calculationBasis.weatherCode() > 2100) {
-            // Anything more than light fog
-            score = activity.equals(Activity.WALKING)
-                    ? calculateActivityScore(activity, calculationBasis)
-                    : new ActivityScoreObject(0, new HashMap<>(), List.of(RAINY_WEATHER_REASON));
-        } else {
-            score = calculateActivityScore(activity, calculationBasis);
-        }
-        return score;
-    }
-
     private ActivityScoreObject calculateActivityScore(Activity activity, CalculationBasis calculationBasis) {
-        int finalScore;
+        int finalScore = 0;
         Map<WeatherField, WeatherSubScoreValue> subScore = new LinkedHashMap<>();
         List<String> reasons = new ArrayList<>();
         ActivityRatingCriteria ratingCriteria = ratingSystem.getActivities().get(activity);
@@ -249,8 +235,6 @@ public class WeatherCalculationService {
                 : new WeatherSubScoreValue("Wind speed", windValue, "m/s", windScore.getScore());
         subScore.put(WeatherField.WIND, wind);
 
-        finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
-
         if (activity.equals(Activity.PICNIC)) {
             double uvIndexValue = calculationBasis.weatherFieldValueMap().get(WeatherField.UVINDEX);
             ScoreObject uvIndexScore = findScoreObject(uvIndexValue, ratingCriteria.getUvIndex());
@@ -260,7 +244,22 @@ public class WeatherCalculationService {
 
             finalScore += (int) (uvIndexScore.getScore() * ratingCriteria.getWeightMap().get(WeatherField.UVINDEX));
         }
-        if (finalScore > 100) finalScore = 100;
+
+        if (calculationBasis.weatherCode() > 4200) {
+            // Anything more than light rain
+            finalScore = 0;
+            reasons = List.of(BAD_WEATHER_REASON);
+        } else if (calculationBasis.weatherCode() > 2100) {
+            // Anything more than light fog
+            if (!activity.equals(Activity.WALKING)) {
+                finalScore = 0;
+                reasons = List.of(RAINY_WEATHER_REASON);
+            }
+        } else {
+            finalScore = calculateFinalScore(temperatureScore, preciScore, windScore, ratingCriteria.getWeightMap());
+            if (finalScore > 100) finalScore = 100;
+        }
+
 //        System.out.println("activity: " + activity + " finalScore: " + finalScore);
         return new ActivityScoreObject(finalScore, subScore, reasons);
     }
@@ -289,6 +288,19 @@ public class WeatherCalculationService {
         double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
                 ? weather.precipitationProbability()
                 : weather.rainIntensity();
+        System.out.println("city: " + weather.city());
+        System.out.println("activity: " + activity);
+        System.out.println("weather.precipitationProbability(): " + weather.precipitationProbability());
+        System.out.println("weather.rainIntensity(): " + weather.rainIntensity());
+        System.out.println("preciValue: " + preciValue);
+        System.out.println("weather.city().equals(\"tokyo\"): " + weather.city().equals("tokyo"));
+        System.out.println("activity.equals(Activity.MOTORCYCLING): " + activity.equals(Activity.MOTORCYCLING));
+        System.out.println("(activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC)): " + (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC)));
+        if (weather.city().equals("tokyo") && activity.equals(Activity.MOTORCYCLING)) {
+
+            System.out.println("time: " + weather.localDate() + " " + weather.hour());
+            System.out.println("tokyo preci value for motor: " + preciValue);
+        }
         weatherFieldDoubleMap.put(WeatherField.PRECIPITATION, preciValue);
         double windValue = activity.equals(Activity.MOTORCYCLING)
                 ? weather.windGust()
