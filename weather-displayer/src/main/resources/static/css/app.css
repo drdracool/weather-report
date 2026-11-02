@@ -45,7 +45,7 @@
 .tap      { background: var(--panel); border-radius: var(--bs-border-radius); }
 .tap-bare { background: none; min-height: 48px; }
 a.tap, a.tap-bare { text-decoration: none; }
-.nav-btn  { width: 52px; height: 52px; font-size: 22px; }
+.nav-btn  { width: 52px; height: 52px; font-size: 22px; align-items: center; display: flex; justify-content: center; }
 
 /* Selected state: cities, days, activities. Numbers inside turn white. */
 .is-selected { background: var(--accent); color: #fff; }

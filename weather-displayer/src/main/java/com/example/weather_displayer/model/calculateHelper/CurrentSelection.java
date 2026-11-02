@@ -1,6 +1,7 @@
 package com.example.weather_displayer.model.calculateHelper;
 
 import com.example.weather_displayer.model.Activity;
+import org.springframework.web.util.UriComponentsBuilder;
 
 public class CurrentSelection {
     String city;
@@ -16,6 +17,24 @@ public class CurrentSelection {
         this.activity = activity;
         this.currentDay = currentDay;
         this.currentHour = currentHour;
+    }
+
+    public String plus1DayUrl(CurrentSelection currentSelection) {
+        return UriComponentsBuilder.fromPath("/")
+                .queryParam("city", currentSelection.getCity())
+                .queryParam("activity", currentSelection.getActivity())
+                .queryParam("currentDay", currentDay + 1)
+                .queryParam("currentHour", currentSelection.getCurrentHour())
+                .build().toUriString();
+    }
+
+    public String minus1DayUrl(CurrentSelection currentSelection) {
+        return UriComponentsBuilder.fromPath("/")
+                .queryParam("city", currentSelection.getCity())
+                .queryParam("activity", currentSelection.getActivity())
+                .queryParam("currentDay", currentDay - 1)
+                .queryParam("currentHour", currentSelection.getCurrentHour())
+                .build().toUriString();
     }
 
     public String getCity() {
