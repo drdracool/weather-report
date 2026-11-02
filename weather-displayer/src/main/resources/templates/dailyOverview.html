@@ -31,7 +31,9 @@
             </span>
             </div>
             <div id="bars" class="chart" th:style="'--cols: '+${currentHourScores.size()}+';'">
-                <button th:each="currentHourScore : ${currentHourScores}" class="hour-col">
+                <a th:each="currentHourScore : ${currentHourScores}"
+                   th:href="@{${currentHourScore.url(currentSelection)}}"
+                   class="hour-col link-underline link-underline-opacity-0">
                     <span class="small fw-semibold ${currentHourScore.score == 0 ? 'text-body-secondary' : ''}">[[${currentHourScore.score}]]</span>
                     <div class="bar"
                          th:classappend="${currentHourScore.score} == 0
@@ -39,7 +41,7 @@
                                 : 'zone-fill-'+${currentHourScore.evaluation}"
                          th:style="'--score:'+${currentHourScore.score}+';'"></div>
                     <span th:classappend="${currentHourScore.hour == currentSelection.currentHour ? 'hour-now' : 'text-body-secondary'}" class="text-13">[[${currentHourScore.hour}]]</span>
-                </button>
+                </a>
             </div>
         </div>
     </section>

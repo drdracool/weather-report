@@ -80,6 +80,7 @@ public class WeatherCalculationService {
     public double calculateMarkerPosition(WeatherField weatherField) {
         double weatherFieldValue = hourlyScore.subScores().get(weatherField).value();
         List<Range> ranges = ratingSystem.getActivities().get(currentSelection.getActivity()).getZones().get(weatherField);
+
         return calculateMarkerPosition(weatherFieldValue, ranges);
     }
 
@@ -97,7 +98,7 @@ public class WeatherCalculationService {
 
     private double calculateMarkerPosition(double value, List<Range> ranges) {
         if (value < ranges.getFirst().min()) return 0;
-        if (value >= ranges.getLast().min()) return 100;
+        if (value >= ranges.getLast().max()) return 100;
         for (var i = 0; i < ranges.size(); i++) {
             Range range = ranges.get(i);
             if (range.contains(value)) {

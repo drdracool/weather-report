@@ -57,7 +57,7 @@ public class WeatherService {
         DailyWeatherValues actualWeatherData = weatherObject.getValues();
         DailyWeatherEntity weather = new DailyWeatherEntity(
                 city,
-                name,
+                stripName(name),
                 weatherObject.getTime(),
                 actualWeatherData.getTemperatureApparentAvg(),
                 actualWeatherData.getWindSpeedMax(),
@@ -77,7 +77,7 @@ public class WeatherService {
 
         HourlyWeatherEntity weather = new HourlyWeatherEntity(
                 city,
-                name,
+                stripName(name),
                 localDate,
                 hour,
                 actualWeatherData.getTemperatureApparent(),
@@ -89,6 +89,11 @@ public class WeatherService {
                 actualWeatherData.getWeatherCode()
         );
         hourlyWeatherRepository.save(weather);
+    }
+
+    private String stripName(String name) {
+        String[] parts = name.split(",");
+        return parts[0] + ", " + parts[parts.length - 1];
     }
 
     public List<DailyWeatherDTO> getCityDailyWeather(String city) {
