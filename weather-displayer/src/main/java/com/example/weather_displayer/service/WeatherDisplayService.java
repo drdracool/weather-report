@@ -77,7 +77,7 @@ public class WeatherDisplayService {
             Integer score = dailyActivitiesScore.getActivitiesScore().get(weatherCalculationService.getCurrentSelection().getActivity()).score();
             String evaluation = weatherCalculationService.getScoreEvaluation(score);
             int index = citiesFiveDayScores.get(weatherCalculationService.getCurrentSelection().getCity()).getDailyActivitiesScores().indexOf(dailyActivitiesScore);
-            result.add(new CurrentCityAndActivityDailyScore(date, score, evaluation, index == weatherCalculationService.getCurrentSelection().getCurrentDay()));
+            result.add(new CurrentCityAndActivityDailyScore(index, date, score, evaluation, index == weatherCalculationService.getCurrentSelection().getCurrentDay()));
         }
         return result;
     }

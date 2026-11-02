@@ -14,8 +14,10 @@
 
                  class="d-flex align-items-center rounded-2"
                  th:classappend="${currentDayAndActivityCityScore.isSelected} ? 'is-selected'">
-                <a th:href="@{${currentDayAndActivityCityScore.url(currentSelection)}}"
-                   class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1">
+                <a class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1"
+                   th:href="@{${currentDayAndActivityCityScore.url(currentSelection)}}">
+<!--                        th:href="@{${currentDayAndActivityCityScore.url(currentSelection)}}"-->
+
                     <span>[[${currentDayAndActivityCityScore.city}]]</span>
                     <span class="font-display score-sm" th:classappend="'zone-text-'+${currentDayAndActivityCityScore.evaluation}">[[${currentDayAndActivityCityScore.score}]]</span>
                 </a>
