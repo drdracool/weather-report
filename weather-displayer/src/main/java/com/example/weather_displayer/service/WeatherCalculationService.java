@@ -150,8 +150,6 @@ public class WeatherCalculationService {
 
     private CurrentHourScore calculateHourlyWeatherScore(HourlyWeatherDTO hourlyWeather) {
         CalculationBasis calculationBasis = getCalculationBasisForHourly(currentSelection.getActivity(), hourlyWeather);
-        System.out.println("hourlyWeather.hour(): " + hourlyWeather.hour());
-        System.out.println("preci value: " + calculationBasis.weatherFieldValueMap().get(WeatherField.PRECIPITATION));
         ActivityScoreObject activityScoreObject = calculateActivityScore(currentSelection.getActivity(), calculationBasis);
 
         int score = activityScoreObject.score();
@@ -288,19 +286,7 @@ public class WeatherCalculationService {
         double preciValue = (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC))
                 ? weather.precipitationProbability()
                 : weather.rainIntensity();
-        System.out.println("city: " + weather.city());
-        System.out.println("activity: " + activity);
-        System.out.println("weather.precipitationProbability(): " + weather.precipitationProbability());
-        System.out.println("weather.rainIntensity(): " + weather.rainIntensity());
-        System.out.println("preciValue: " + preciValue);
-        System.out.println("weather.city().equals(\"tokyo\"): " + weather.city().equals("tokyo"));
-        System.out.println("activity.equals(Activity.MOTORCYCLING): " + activity.equals(Activity.MOTORCYCLING));
-        System.out.println("(activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC)): " + (activity.equals(Activity.WALKING) || activity.equals(Activity.PICNIC)));
-        if (weather.city().equals("tokyo") && activity.equals(Activity.MOTORCYCLING)) {
 
-            System.out.println("time: " + weather.localDate() + " " + weather.hour());
-            System.out.println("tokyo preci value for motor: " + preciValue);
-        }
         weatherFieldDoubleMap.put(WeatherField.PRECIPITATION, preciValue);
         double windValue = activity.equals(Activity.MOTORCYCLING)
                 ? weather.windGust()

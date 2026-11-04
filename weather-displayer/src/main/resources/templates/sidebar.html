@@ -9,21 +9,15 @@
     <aside class="sidebar flex-shrink-0 bg-white p-3 p-lg-4 d-flex flex-column gap-2" th:fragment="sidebar">
         <div class="font-display fs-2 lh-1 mb-4 ms-3">Is it a day<br>for…?</div>
         <div class="label-caps text-body-secondary ms-3 mb-1">CITIES · [[${currentCityAndActivityFiveDayScores.get(currentSelection.currentDay).dateShort}]] · [[${currentSelection.activity}]] </div>
-        <div id="cities" class="d-flex flex-column gap-2">
-            <div th:each="currentDayAndActivityCityScore : ${currentDayAndActivityCityScores}"
-                 class="d-flex align-items-center rounded-2"
-                 th:classappend="${currentDayAndActivityCityScore.isSelected} ? 'is-selected'">
-                <a class="tap-bare d-flex flex-grow-1 justify-content-between align-items-center fw-semibold fs-5 ps-3 pe-1"
-                   th:href="${currentDayAndActivityCityScore.score} == -1 ? '' : @{${currentDayAndActivityCityScore.url(currentSelection)}}">
-                    <span>[[${currentDayAndActivityCityScore.city}]]</span>
-                    <span class="font-display score-sm"
-                          th:classappend="'zone-text-'+${currentDayAndActivityCityScore.evaluation}"
-                          th:text="${currentDayAndActivityCityScore.score} == -1 ? 'No data' : ${currentDayAndActivityCityScore.score}">
-                        score
-                    </span>
-                </a>
-                <button class="tap-bare px-3 ${on ? '' : 'text-body-secondary'}" aria-label="Remove ${n}">×</button>
-            </div>
+        <div th:replace="~{cityList::cityList}" />
+        <div class="input-group mt-3">
+            <form id="cityForm" method="post">
+                <label for="cityName" class="visually-hidden">Add a city</label>
+                <input id="cityName" name="name" class="form-control border-0 bg-body mh-48" placeholder="Add a city…" required>
+                <button id="formButton" type="submit" class="btn btn-dark border-0 fw-bold px-3">Add</button>
+                <div id="cityError" class="text-danger small w-100"></div>
+            </form>
+
         </div>
     </aside>
 </body>

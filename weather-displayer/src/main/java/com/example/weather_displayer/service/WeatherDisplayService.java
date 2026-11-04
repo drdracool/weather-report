@@ -28,6 +28,7 @@ public class WeatherDisplayService {
         if (activity != null) weatherCalculationService.getCurrentSelection().setActivity(Activity.valueOf(activity));
         if (currentDay != null) weatherCalculationService.getCurrentSelection().setCurrentDay(currentDay);
         if (currentHour != null) weatherCalculationService.getCurrentSelection().setCurrentHour(currentHour);
+        System.out.println("new selected city: " + weatherCalculationService.getCurrentSelection().getCity());
         weatherCalculationService.recalculateHourlyScores();
     }
 
