@@ -1,26 +1,22 @@
-async function send(url, options) {
-    const res = await fetch(url, options);
-    if (!res.ok) throw new Error(await res.text());
-
-    const redirect = res.headers.get("X-Redirect");
-    if (redirect) {
-        window.location.href = redirect;
-        return null;
-    }
-    return await res.text();
-}
-
 document.getElementById("cityForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("cityName").value.trim();
     if (!name) return;
 
     try {
-        await send("/cities",
+         const res = await fetch("/cities",
             {
                 method: "POST",
                 body: new URLSearchParams({name})
             });
+
+        const redirect = res.headers.get("X-Redirect");
+        if (redirect) {
+            window.location.href = redirect;
+            return null;
+        }
+
+        return await res.text();
     } catch (e) {
         document.getElementById("cityError").textContent = e.message;
     }

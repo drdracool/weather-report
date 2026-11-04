@@ -39,7 +39,7 @@
 
 
 /* ---------- 4. LAYOUT ---------- */
-@media (min-width: 992px) { .sidebar { width: 288px; } }   /* Bootstrap's lg breakpoint */
+@media (min-width: 992px) { .sidebar { width: 296px; } }   /* Bootstrap's lg breakpoint */
 
 /* ---------- 5. COMPONENTS ---------- */
 /* Clickable surfaces. Works on <button> and <a>. */

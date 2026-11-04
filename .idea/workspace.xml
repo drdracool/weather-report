@@ -5,15 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/CityForm.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/js/editCity.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/cityList.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaConsumerConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/CityWeatherForcast.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/CityWeatherForcast.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/DailyWeatherObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/DailyWeatherObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/DailyWeatherValues.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/DailyWeatherValues.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/HourlyWeatherObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/HourlyWeatherObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/HourlyWeatherValues.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/HourlyWeatherValues.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/Location.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/WeatherAPIModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/apiModels/WeatherAPIModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/css/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/css/app.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/js/editCity.js" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/static/js/editCity.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/resources/templates/sidebar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherApiService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherApiService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/DailyKafkaConsumerConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherMessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherMessageConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,6 +93,65 @@
     &quot;accountId&quot;: &quot;8e6a6e46-ff1b-4d07-8255-66e37b085bf6&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000140576094" />
+      <entry key="S10" value="1.0006041278843543" />
+      <entry key="S30" value="1.1719319586888217" />
+      <entry key="S60" value="1.7182058461887721" />
+      <entry key="M2" value="2.6439285975905493" />
+      <entry key="M5" value="5.783661179165784" />
+      <entry key="M10" value="9.752886351333839" />
+      <entry key="M15" value="12.00555944536614" />
+      <entry key="M30" value="15.00208749045589" />
+      <entry key="H1" value="16.856579118802713" />
+      <entry key="H2" value="17.88943352761905" />
+      <entry key="H4" value="18.434637351690682" />
+      <entry key="D1" value="18.904340830007126" />
+      <entry key="W1" value="18.986298906407246" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="7.196437123153074E-76" />
+      <entry key="S2" value="3.033755853237151E-19" />
+      <entry key="S5" value="9.623161390694741E-8" />
+      <entry key="S10" value="8.35605910790766E-4" />
+      <entry key="S30" value="0.4228669204042624" />
+      <entry key="S60" value="2.1371569886255446" />
+      <entry key="M2" value="5.537560760247088" />
+      <entry key="M5" value="13.97111072540535" />
+      <entry key="M10" value="21.63709097061423" />
+      <entry key="M15" value="25.44247276987329" />
+      <entry key="M30" value="30.151601475620303" />
+      <entry key="H1" value="32.916392744184" />
+      <entry key="H2" value="34.41599280997511" />
+      <entry key="H4" value="35.19713610481507" />
+      <entry key="D1" value="35.86465396132993" />
+      <entry key="W1" value="35.98062689279299" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1873229338528871E-4" />
+      <entry key="MS500" value="0.16402640682399508" />
+      <entry key="S2" value="0.6363974676379714" />
+      <entry key="S5" value="0.8346251794874745" />
+      <entry key="S10" value="0.9148918568703647" />
+      <entry key="S30" value="1.546776613478704" />
+      <entry key="S60" value="3.7971553479577858" />
+      <entry key="M2" value="8.123401280822494" />
+      <entry key="M5" value="19.70835484039381" />
+      <entry key="M10" value="31.356698817213903" />
+      <entry key="M15" value="37.422490068171754" />
+      <entry key="M30" value="45.1388219628207" />
+      <entry key="H1" value="49.764917766491074" />
+      <entry key="H2" value="52.30123014807578" />
+      <entry key="H4" value="53.62963119195307" />
+      <entry key="D1" value="54.76863144588727" />
+      <entry key="W1" value="54.96687373616847" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -98,46 +165,46 @@
     <option name="showExcludedFiles" value="false" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Unnamed.executor": "Run",
-    "Compound.All.executor": "Run",
-    "Docker.docker-compose.yml.db: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml.postgres: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
-    "Gradle.Build weather-report.executor": "Run",
-    "Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
-    "Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
-    "Gradle.weather-report [:weather-storer:com.example.weather_storer.WeatherStorerApplication.main()].executor": "Run",
-    "Gradle.weather-report [build].executor": "Run",
-    "Gradle.weather-report [clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.WeatherDisplayerAndAll.executor": "Run",
-    "Spring Boot.WeatherDisplayerApplication.executor": "Run",
-    "Spring Boot.WeatherProducerApplication.executor": "Run",
-    "Spring Boot.WeatherStorerApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/yim/Downloads/Is it a day for…_ (Bootstrap 5.3.8 preview).html",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.stylelint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.stylelint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "npm.build.executor": "Run",
-    "onboarding.tips.debug.path": "/home/yim/projects/weather-report/weather-displayer/src/main/frontend/style.css/src/Main.java",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "com.intellij.repository"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Compound.All.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.db: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.postgres: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build weather-report.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-storer:com.example.weather_storer.WeatherStorerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.WeatherDisplayerAndAll.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherDisplayerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherProducerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherStorerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;update-class-to-record&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/yim/Downloads/Is it a day for…_ (Bootstrap 5.3.8 preview).html&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.stylelint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.stylelint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.build.executor&quot;: &quot;Run&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;/home/yim/projects/weather-report/weather-displayer/src/main/frontend/style.css/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.repository&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/weather-displayer/src/main/resources" />
@@ -149,7 +216,7 @@
       <recent name="com.example.weather_displayer.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.WeatherDisplayerApplication">
+  <component name="RunManager" selected="Spring Boot.WeatherStorerApplication">
     <configuration name="All" type="CompoundRunConfigurationType">
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
@@ -330,8 +397,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-2df11533d9fe-intellij.indexing.shared.core-IU-262.11879.100" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.11879.100" />
       </set>
     </attachedChunks>
   </component>

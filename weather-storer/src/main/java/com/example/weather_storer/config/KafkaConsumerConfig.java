@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Configuration
-public class DailyKafkaConsumerConfig {
+public class KafkaConsumerConfig {
     @Value("${spring.kafka.bootstrap-servers}")
     private String brokerServer;
 
