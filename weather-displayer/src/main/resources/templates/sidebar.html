@@ -11,11 +11,9 @@
         <div class="label-caps text-body-secondary ms-3 mb-1">LOCATION · [[${currentLocationAndActivityFiveDayScores.get(currentSelection.currentDay).dateShort}]] · [[${currentSelection.activity}]] </div>
         <div th:replace="~{locationList::locationList}" />
         <div class="input-group mt-3">
-            <form id="searchForm" method="post">
-                <label for="locationName" class="visually-hidden">Add a location</label>
-                <input id="locationName" name="name" class="form-control border-0 bg-body mh-48" placeholder="Search a location…" required>
-                <button id="searchbtn" type="submit" class="btn btn-dark border-0 fw-bold px-3">Search</button>
-            </form>
+            <label for="locationName" class="visually-hidden">Add a location</label>
+            <input id="locationName" name="name" class="form-control border-0 bg-body mh-48" placeholder="Search a location…" required>
+            <button id="searchbtn" type="button" class="btn btn-dark border-0 fw-bold px-3">Search</button>
         </div>
     </aside>
 
