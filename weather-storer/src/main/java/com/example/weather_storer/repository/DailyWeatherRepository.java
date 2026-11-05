@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface DailyWeatherRepository extends JpaRepository<DailyWeatherEntity, Long> {
-    List<DailyWeatherEntity> findByCityOrderByTimeAsc(String city);
+    List<DailyWeatherEntity> findByLocationOrderByTimeAsc(String location);
 
-    long deleteByCity(String city);
+    long deleteByLocation(String location);
 }

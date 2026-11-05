@@ -1,5 +1,6 @@
 package com.example.weather_storer;
 
+import com.example.core.model.apiModels.WeatherAPIModel;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.weather_storer.service.WeatherService;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Controller
 @RestController
@@ -19,19 +21,24 @@ public class WeatherStorerController {
     @Autowired
     private WeatherService weatherService;
 
-    @GetMapping("/cities")
+    @GetMapping("/locations")
     public List<String> getCities() {
-        return weatherService.getTargetCityList();
+        return weatherService.getTargetLocationList();
     }
 
-    @GetMapping("/getAllCityDailyWeather")
-    public Map<String, List<DailyWeatherDTO>> getAllCityDailyWeather(){
-        return weatherService.getAllCityWeather();
+    @GetMapping("/getAllLocationDailyWeather")
+    public Map<String, List<DailyWeatherDTO>> getAllLocationDailyWeather(){
+        return weatherService.getAllLocationWeather();
     }
 
-    @GetMapping("/getHourlyWeatherByCityAndDate")
-    public List<HourlyWeatherDTO> getHourlyWeatherByCityAndDate(@RequestHeader("city") String city,
+    @GetMapping("/getHourlyWeatherByLocationAndDate")
+    public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(@RequestHeader("location") String location,
                                                                 @RequestHeader("date") String date){
-        return weatherService.getHourlyWeatherByCityAndDate(city, date);
+        return weatherService.getHourlyWeatherByLocationAndDate(location, date);
+    }
+
+    @GetMapping("/searchLocation")
+    public Optional<WeatherAPIModel> searchLocation (@RequestHeader("location") String location) {
+        return weatherService.searchLocation(location);
     }
 }

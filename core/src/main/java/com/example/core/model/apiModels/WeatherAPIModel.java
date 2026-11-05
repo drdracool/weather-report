@@ -13,15 +13,15 @@ public class WeatherAPIModel {
         this.location = location;
     }
 
-    public CityWeatherForcast getTimelines() {
+    public LocationWeatherForcast getTimelines() {
         return timelines;
     }
 
-    public void setTimelines(CityWeatherForcast timelines) {
+    public void setTimelines(LocationWeatherForcast timelines) {
         this.timelines = timelines;
     }
 
-    private CityWeatherForcast timelines;
+    private LocationWeatherForcast timelines;
     private Location location;
 }
 

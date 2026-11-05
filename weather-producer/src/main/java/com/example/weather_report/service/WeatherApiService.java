@@ -9,7 +9,10 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
+
+import java.util.Optional;
 
 @Service
 public class WeatherApiService {
@@ -19,12 +22,16 @@ public class WeatherApiService {
     @Value("${tomorrow.forecast.api.url}")
     private String forecastApiUrl;
 
-    public WeatherAPIModel getDailyWeather(String city) {
+    public Optional<WeatherAPIModel> getDailyWeather(String location) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<WeatherAPIModel> response = restTemplate.exchange(forecastApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
-        }, city, apiKey);
-        assert response.getBody() != null;
-        return response.getBody();
+        try {
+            ResponseEntity<WeatherAPIModel> response = restTemplate.exchange(forecastApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
+            }, location, apiKey);
+            assert response.getBody() != null;
+            return Optional.ofNullable(response.getBody());
+        } catch (HttpStatusCodeException e) {
+            return Optional.empty();
+        }
     }
 
     private HttpHeaders createGetRequestHeader() {

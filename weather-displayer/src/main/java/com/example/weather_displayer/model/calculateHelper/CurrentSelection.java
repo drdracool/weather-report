@@ -4,7 +4,7 @@ import com.example.weather_displayer.model.Activity;
 import org.springframework.web.util.UriComponentsBuilder;
 
 public class CurrentSelection {
-    String city;
+    String location;
     Activity activity;
     Integer currentDay;
     Integer currentHour;
@@ -12,8 +12,8 @@ public class CurrentSelection {
     public CurrentSelection() {
     }
 
-    public CurrentSelection(String city, Activity activity, Integer currentDay, Integer currentHour) {
-        this.city = city;
+    public CurrentSelection(String location, Activity activity, Integer currentDay, Integer currentHour) {
+        this.location = location;
         this.activity = activity;
         this.currentDay = currentDay;
         this.currentHour = currentHour;
@@ -21,7 +21,7 @@ public class CurrentSelection {
 
     public String plus1DayUrl(CurrentSelection currentSelection) {
         return UriComponentsBuilder.fromPath("/")
-                .queryParam("city", currentSelection.getCity())
+                .queryParam("location", currentSelection.getLocation())
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentDay + 1)
                 .queryParam("currentHour", currentSelection.getCurrentHour())
@@ -30,19 +30,19 @@ public class CurrentSelection {
 
     public String minus1DayUrl(CurrentSelection currentSelection) {
         return UriComponentsBuilder.fromPath("/")
-                .queryParam("city", currentSelection.getCity())
+                .queryParam("location", currentSelection.getLocation())
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentDay - 1)
                 .queryParam("currentHour", currentSelection.getCurrentHour())
                 .build().toUriString();
     }
 
-    public String getCity() {
-        return city;
+    public String getLocation() {
+        return location;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     public Activity getActivity() {

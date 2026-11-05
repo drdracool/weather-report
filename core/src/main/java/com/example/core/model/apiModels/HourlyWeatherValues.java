@@ -1,6 +1,7 @@
 package com.example.core.model.apiModels;
 
 public class HourlyWeatherValues {
+    private double temperature;
     private double temperatureApparent;
     private double precipitationProbability;
     private double windSpeed;
@@ -8,6 +9,15 @@ public class HourlyWeatherValues {
     private double windGust;
     private int uvIndex;
     private int weatherCode;
+    private int humidity;
+
+    public double getTemperature() {
+        return temperature;
+    }
+
+    public void setTemperature(double temperature) {
+        this.temperature = temperature;
+    }
 
     public int getWeatherCode() {
         return weatherCode;
@@ -63,5 +73,13 @@ public class HourlyWeatherValues {
 
     public void setTemperatureApparent(double temperatureApparent) {
         this.temperatureApparent = temperatureApparent;
+    }
+
+    public int getHumidity() {
+        return humidity;
+    }
+
+    public void setHumidity(int humidity) {
+        this.humidity = humidity;
     }
 }

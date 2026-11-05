@@ -17,10 +17,10 @@ public class WeatherMessageProducer {
     private WeatherApiService weatherApiService;
 
     // cron = "0 */30 * * * *"
-    public void sendWeatherMessage(List<String> cities) {
-        for (var city : cities) {
-            WeatherAPIModel weather = weatherApiService.getDailyWeather(city);
-            kafkaTemplate.send("city-weather", city + "|" + UUID.randomUUID(), weather);
+    public void sendWeatherMessage(List<String> locations) {
+        for (var location : locations) {
+            WeatherAPIModel weather = weatherApiService.getDailyWeather(location).orElse(new WeatherAPIModel());
+            kafkaTemplate.send("location-weather", location + "|" + UUID.randomUUID(), weather);
         }
     }
 }

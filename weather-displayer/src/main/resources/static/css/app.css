@@ -50,7 +50,7 @@ a.tap, a.tap-bare { text-decoration: none; }
 .nav-btn  { width: 52px; height: 52px; font-size: 22px; align-items: center; display: flex; justify-content: center; }
 a.disabled { pointer-events: none; cursor: default; background: var(--disabled) }
 
-/* Selected state: cities, days, activities. Numbers inside turn white. */
+/* Selected state: locations, days, activities. Numbers inside turn white. */
 .is-selected { background: var(--accent); color: #fff; }
 .is-selected [class*="zone-text-"] { color: inherit; }
 

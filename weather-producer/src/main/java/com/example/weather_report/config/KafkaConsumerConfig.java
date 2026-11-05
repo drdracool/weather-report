@@ -1,6 +1,6 @@
 package com.example.weather_report.config;
 
-import com.example.core.model.CityList;
+import com.example.core.model.LocationList;
 import com.example.core.model.SubscriptionKafkaMessage;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -27,7 +27,7 @@ public class KafkaConsumerConfig {
     private String groupId;
 
     @Bean
-    public ConsumerFactory<String, CityList> subscriptionConsumerFactory() {
+    public ConsumerFactory<String, LocationList> subscriptionConsumerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
@@ -43,19 +43,19 @@ public class KafkaConsumerConfig {
 
         // Configure JsonDeserializer trusted packages so it can map to your record
         configs.put(JacksonJsonDeserializer.TRUSTED_PACKAGES, "*");
-        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, CityList.class.getName());
+        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, LocationList.class.getName());
         configs.put(JacksonJsonDeserializer.USE_TYPE_INFO_HEADERS, false);
 
         return new DefaultKafkaConsumerFactory<>(
                 configs,
                 new StringDeserializer(),
-                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(CityList.class, false))
+                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(LocationList.class, false))
         );
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, CityList> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, CityList> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, LocationList> kafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, LocationList> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(subscriptionConsumerFactory());
         return factory;

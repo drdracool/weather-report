@@ -11,11 +11,11 @@ public class WeatherService {
     @Autowired
     public WeatherMessageProducer weatherMessageProducer;
 
-    private List<String> targetCityList = new ArrayList<>();
+    private List<String> targetLocationList = new ArrayList<>();
 
-    public void handleNewCityList(List<String> newCityList) {
-        targetCityList = newCityList;
-        weatherMessageProducer.sendWeatherMessage(targetCityList);
-        System.out.println("new target city list: " + targetCityList);
+    public void handleNewLocationList(List<String> newLocationList) {
+        targetLocationList = newLocationList;
+        weatherMessageProducer.sendWeatherMessage(targetLocationList);
+        System.out.println("new target location list: " + targetLocationList);
     }
 }

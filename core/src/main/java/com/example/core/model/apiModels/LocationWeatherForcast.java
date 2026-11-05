@@ -2,7 +2,7 @@ package com.example.core.model.apiModels;
 
 import java.util.List;
 
-public class CityWeatherForcast {
+public class LocationWeatherForcast {
     List<DailyWeatherObject> daily;
     List<HourlyWeatherObject> hourly;
 

@@ -11,11 +11,16 @@ import com.example.weather_storer.repository.HourlyWeatherRepository;
 import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.*;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -29,34 +34,43 @@ public class WeatherService {
     @Autowired
     private SubscriptionKafkaProducer subscriptionKafkaProducer;
 
-    private final List<String> targetCityList = List.of("vienna", "shanghai", "tokyo");
+    private final List<String> targetLocationList = List.of("vienna", "shanghai", "tokyo");
 
     @PostConstruct
     private void initialize() {
-        CityList list = new CityList(targetCityList);
+        LocationList list = new LocationList(targetLocationList);
         subscriptionKafkaProducer.sendMessage(list);
     }
 
     public void upsertWeather(String key, WeatherAPIModel message) {
         String[] keyList = key.split("\\|");
-        String city = keyList[0];
+        String location = keyList[0];
         String name = message.getLocation().getName();
 
-        dailyWeatherRepository.deleteByCity(city);
+        dailyWeatherRepository.deleteByLocation(location);
         for (var dailyWeather : message.getTimelines().getDaily()) {
-            saveDailyWeatherData(dailyWeather, city, name);
+            saveDailyWeatherData(dailyWeather, location, name);
         }
 
-        hourlyWeatherRepository.deleteByCity(city);
+        hourlyWeatherRepository.deleteByLocation(location);
         for (var hourlyWeather : message.getTimelines().getHourly()) {
-            saveHourlyWeatherData(hourlyWeather, city, name);
+            saveHourlyWeatherData(hourlyWeather, location, name);
         }
     }
 
-    private void saveDailyWeatherData(DailyWeatherObject weatherObject, String city, String name) {
+    public Optional<WeatherAPIModel> searchLocation(String location) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("location", location);
+        ResponseEntity<Optional<WeatherAPIModel>> response = restTemplate.exchange("http://localhost:8080/searchLocation", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+        });
+        return response.getBody();
+    }
+
+    private void saveDailyWeatherData(DailyWeatherObject weatherObject, String location, String name) {
         DailyWeatherValues actualWeatherData = weatherObject.getValues();
         DailyWeatherEntity weather = new DailyWeatherEntity(
-                city,
+                location,
                 stripName(name),
                 weatherObject.getTime(),
                 actualWeatherData.getTemperatureApparentAvg(),
@@ -70,13 +84,13 @@ public class WeatherService {
         dailyWeatherRepository.save(weather);
     }
 
-    private void saveHourlyWeatherData(HourlyWeatherObject weatherObject, String city, String name) {
+    private void saveHourlyWeatherData(HourlyWeatherObject weatherObject, String location, String name) {
         String localDate = weatherObject.getTime().substring(0, 10);
         int hour = Integer.parseInt(weatherObject.getTime().substring(11, 13));
         HourlyWeatherValues actualWeatherData = weatherObject.getValues();
 
         HourlyWeatherEntity weather = new HourlyWeatherEntity(
-                city,
+                location,
                 stripName(name),
                 localDate,
                 hour,
@@ -96,32 +110,32 @@ public class WeatherService {
         return parts[0] + ", " + parts[parts.length - 1];
     }
 
-    public List<DailyWeatherDTO> getCityDailyWeather(String city) {
-        List<DailyWeatherEntity> weatherEntityList = dailyWeatherRepository.findByCityOrderByTimeAsc(city);
+    public List<DailyWeatherDTO> getLocationDailyWeather(String location) {
+        List<DailyWeatherEntity> weatherEntityList = dailyWeatherRepository.findByLocationOrderByTimeAsc(location);
         return weatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList();
     }
 
-    public List<HourlyWeatherDTO> getHourlyWeatherByCityAndDate(String city, String date) {
-        List<HourlyWeatherEntity> weatherEntities = hourlyWeatherRepository.findByCityAndLocalDate(city, date);
+    public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(String location, String date) {
+        List<HourlyWeatherEntity> weatherEntities = hourlyWeatherRepository.findByLocationAndLocalDate(location, date);
         return weatherEntities.stream().filter(hourlyWeatherEntity -> hourlyWeatherEntity.getHour() >= 6 && hourlyWeatherEntity.getHour() <= 23).map(this::convertWeatherEntityToWeather).toList();
     }
 
-    public List<String> getTargetCityList() {
-        return targetCityList;
+    public List<String> getTargetLocationList() {
+        return targetLocationList;
     }
 
-    public Map<String, List<DailyWeatherDTO>> getAllCityWeather() {
+    public Map<String, List<DailyWeatherDTO>> getAllLocationWeather() {
         Map<String, List<DailyWeatherDTO>> result = new HashMap<>();
-        for (var city : targetCityList) {
-            List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByCityOrderByTimeAsc(city);
-            result.put(city, dailyWeatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList());
+        for (var location : targetLocationList) {
+            List<DailyWeatherEntity> dailyWeatherEntityList = dailyWeatherRepository.findByLocationOrderByTimeAsc(location);
+            result.put(location, dailyWeatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList());
         }
         return result;
     }
 
     private DailyWeatherDTO convertWeatherEntityToWeather(DailyWeatherEntity entity) {
         return new DailyWeatherDTO(
-                entity.getCity(),
+                entity.getLocation(),
                 entity.getName(),
                 entity.getTime(),
                 entity.getTemperatureApparentAvg(),
@@ -135,7 +149,7 @@ public class WeatherService {
 
     private HourlyWeatherDTO convertWeatherEntityToWeather(HourlyWeatherEntity entity) {
         return new HourlyWeatherDTO(
-                entity.getCity(),
+                entity.getLocation(),
                 entity.getName(),
                 entity.getLocalDate(),
                 entity.getHour(),

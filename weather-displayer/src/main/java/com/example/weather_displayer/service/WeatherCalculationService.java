@@ -1,5 +1,6 @@
 package com.example.weather_displayer.service;
 
+import com.example.core.model.apiModels.WeatherAPIModel;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.weather_displayer.model.*;
@@ -28,7 +29,7 @@ import java.util.*;
 public class WeatherCalculationService {
     CurrentSelection currentSelection;
     RatingSystem ratingSystem;
-    Map<String, CityAllDaysScores> allCityAllDayScores = new LinkedHashMap<>();
+    Map<String, LocationAllDaysScores> allLocationAllDayScores = new LinkedHashMap<>();
     List<CurrentHourScore> hourlyScores;
     CurrentHourScore hourlyScore;
 
@@ -39,8 +40,17 @@ public class WeatherCalculationService {
         ObjectMapper objectMapper = new ObjectMapper();
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
         getAllDailyWeatherFromStorerAndCalculate();
-        currentSelection = new CurrentSelection(allCityAllDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
+        currentSelection = new CurrentSelection(allLocationAllDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
         recalculateHourlyScores();
+    }
+
+    public Optional<WeatherAPIModel> searchLocation(String location) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("location", location);
+        ResponseEntity<Optional<WeatherAPIModel>> response = restTemplate.exchange("http://localhost:8080/searchLocation", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+        });
+        return response.getBody();
     }
 
     public void recalculateHourlyScores() {
@@ -115,7 +125,6 @@ public class WeatherCalculationService {
         List<CurrentHourScore> hourlyWeatherScores = new ArrayList<>();
 
         List<HourlyWeatherDTO> hourlyWeatherDTOS = getHourlyWeatherData();
-        System.out.println("hourlyWeatherDTOS: " + hourlyWeatherDTOS);
         assert hourlyWeatherDTOS != null;
 
 
@@ -128,21 +137,19 @@ public class WeatherCalculationService {
     private List<HourlyWeatherDTO> getHourlyWeatherData() {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
-        headers.set("city", currentSelection.getCity());
+        headers.set("location", currentSelection.getLocation());
         headers.set("date", getCurrentLocalDate().toString());
         ResponseEntity<List<HourlyWeatherDTO>> response;
-        System.out.println("city: " + currentSelection.getCity());
-        System.out.println("first try date: " + getCurrentLocalDate().toString());
-        response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+        response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByLocationAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
         });
         assert response.getBody() != null;
         if (response.getBody().isEmpty()) {
-            allCityAllDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().removeFirst();
+            allLocationAllDayScores.get(currentSelection.getLocation()).getDailyActivitiesScores().removeFirst();
             headers.remove("date");
             headers.set("date", getCurrentLocalDate().toString());
             System.out.println("second try date: " + getCurrentLocalDate().toString());
             System.out.println("new date: " + getCurrentLocalDate().toString());
-            response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByCityAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+            response = restTemplate.exchange("http://localhost:8081/getHourlyWeatherByLocationAndDate", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
             });
         }
         return response.getBody();
@@ -162,37 +169,35 @@ public class WeatherCalculationService {
     }
 
     public LocalDate getCurrentLocalDate() {
-        return allCityAllDayScores.get(currentSelection.getCity()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
+        return allLocationAllDayScores.get(currentSelection.getLocation()).getDailyActivitiesScores().get(currentSelection.getCurrentDay()).getDate();
     }
 
     public void getAllDailyWeatherFromStorerAndCalculate(){
-        Map<String, List<DailyWeatherDTO>> allCityDailyWeatherMap = getDailyWeatherData();
-        assert allCityDailyWeatherMap != null;
-        for (var cityDailyWeather : allCityDailyWeatherMap.entrySet()) {
-            calculateAllDaysScoreForOneCity(cityDailyWeather.getKey(), cityDailyWeather.getValue());
+        Map<String, List<DailyWeatherDTO>> allLocationDailyWeatherMap = getDailyWeatherData();
+        assert allLocationDailyWeatherMap != null;
+        for (var locationDailyWeather : allLocationDailyWeatherMap.entrySet()) {
+            calculateAllDaysScoreForOneLocation(locationDailyWeather.getKey(), locationDailyWeather.getValue());
         }
-        System.out.println("vienna daily weather size: " + allCityAllDayScores.get("vienna").getDailyActivitiesScores().size());
+        System.out.println("vienna daily weather size: " + allLocationAllDayScores.get("vienna").getDailyActivitiesScores().size());
     }
 
     private Map<String, List<DailyWeatherDTO>> getDailyWeatherData() {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        ResponseEntity<Map<String, List<DailyWeatherDTO>>> response = restTemplate.exchange("http://localhost:8081/getAllCityDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+        ResponseEntity<Map<String, List<DailyWeatherDTO>>> response = restTemplate.exchange("http://localhost:8081/getAllLocationDailyWeather", HttpMethod.GET, null, new ParameterizedTypeReference<>() {
         });
         return response.getBody();
     }
 
-    private void calculateAllDaysScoreForOneCity(String city, List<DailyWeatherDTO> cityAllDaysWeather) {
+    private void calculateAllDaysScoreForOneLocation(String location, List<DailyWeatherDTO> locationAllDaysWeather) {
         List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
-        System.out.println("city name: " + city);
-        System.out.println("cityAllDaysWeather: " + cityAllDaysWeather.size());
-        for (var dailyWeather : cityAllDaysWeather) {
+        for (var dailyWeather : locationAllDaysWeather) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
             Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
             dailyActivitiesScoreList.add(new DailyActivitiesScore(date, dailyScore));
         }
-        CityAllDaysScores onecityAllDaysScores = new CityAllDaysScores(city, cityAllDaysWeather.getFirst().name(), dailyActivitiesScoreList);
-        allCityAllDayScores.put(city, onecityAllDaysScores);
+        LocationAllDaysScores onelocationAllDaysScores = new LocationAllDaysScores(location, locationAllDaysWeather.getFirst().name(), dailyActivitiesScoreList);
+        allLocationAllDayScores.put(location, onelocationAllDaysScores);
     }
 
     private Map<Activity, ActivityScoreObject> calculateAllActivityScores(DailyWeatherDTO weather) {
@@ -321,8 +326,8 @@ public class WeatherCalculationService {
         }
     }
 
-    public Map<String, CityAllDaysScores> getAllCityAllDayScores() {
-        return allCityAllDayScores;
+    public Map<String, LocationAllDaysScores> getAllLocationAllDayScores() {
+        return allLocationAllDayScores;
     }
 
     public CurrentSelection getCurrentSelection() {

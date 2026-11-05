@@ -13,7 +13,7 @@ public record CurrentHourScore(int hour,
                                String weatherCodeDescription) {
     public String url(CurrentSelection currentSelection) {
         return UriComponentsBuilder.fromPath("/")
-                .queryParam("city", currentSelection.getCity())
+                .queryParam("location", currentSelection.getLocation())
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentSelection.getCurrentDay())
                 .queryParam("currentHour", hour)

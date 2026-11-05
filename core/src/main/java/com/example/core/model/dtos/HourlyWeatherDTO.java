@@ -1,6 +1,6 @@
 package com.example.core.model.dtos;
 
-public record HourlyWeatherDTO (String city,
+public record HourlyWeatherDTO (String location,
                                 String name,
                                 String localDate,
                                 int hour,

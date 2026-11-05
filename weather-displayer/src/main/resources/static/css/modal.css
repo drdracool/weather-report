@@ -1,0 +1,93 @@
+/*
+ * weather-modal.css: popup that expands out of the clicked button.
+ * Uses the page's existing variables (--page, --panel, --accent) with fallbacks.
+ */
+
+:root {
+    --sidebar-width: 296px;       /* width of your sidebar at the lg breakpoint */
+    --modal-in: .45s;
+    --modal-out: .28s;            /* keep equal to CLOSE_MS in weather.js */
+}
+
+/* ---- layer: sits above the page, but leaves the sidebar uncovered ---- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+}
+@media (min-width: 992px) {
+    .overlay { left: var(--sidebar-width); }
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 21, 27, .45);
+    animation: modal-fade-in .3s ease-out both;
+}
+
+/* ---- panel: --ox / --oy (set by weather.js) = clicked button, relative to the panel ---- */
+.sheet {
+    position: absolute;
+    inset: 16px;
+    overflow-y: auto;
+    background: var(--page, #f4f1ea);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(17, 21, 27, .35);
+    outline: 0;
+    transform-origin: var(--ox, 0) var(--oy, 50%);
+    animation: modal-grow var(--modal-in) cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.overlay.is-closing .modal-backdrop { animation: modal-fade-out var(--modal-out) ease-in both; }
+.sheet.is-closing                   { animation: modal-shrink   var(--modal-out) ease-in both; }
+
+@keyframes modal-grow {
+    from { clip-path: circle(0 at var(--ox) var(--oy));       transform: scale(.85); opacity: .6; }
+    to   { clip-path: circle(150vmax at var(--ox) var(--oy)); transform: none;       opacity: 1; }
+}
+@keyframes modal-shrink {
+    from { clip-path: circle(150vmax at var(--ox) var(--oy)); transform: none;       opacity: 1; }
+    to   { clip-path: circle(0 at var(--ox) var(--oy));       transform: scale(.85); opacity: 0; }
+}
+@keyframes modal-fade-in  { from { opacity: 0; } }
+@keyframes modal-fade-out { to   { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sheet, .modal-backdrop { animation: none !important; }
+}
+
+/* ---- loading ---- */
+.modal-loading { display: flex; justify-content: center; padding: 64px 0; }
+
+.spinner-ring {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--panel, #fff);
+    border-top-color: var(--accent, #2f6fed);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- weather content (modal.html) ---- */
+.stat-tile {
+    background: var(--panel, #fff);
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.hr-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+.hr-card {
+    flex: 0 0 88px;
+    background: var(--page, #f4f1ea);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 13px;
+}

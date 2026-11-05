@@ -12,7 +12,7 @@
            class="tap nav-btn"
            aria-label="Previous day">‹</a>
         <a th:href="@{${currentSelection.plus1DayUrl(currentSelection)}}"
-           th:classappend="${currentSelection.currentDay == currentCityAndActivityFiveDayScores.size - 1} ? 'disabled'"
+           th:classappend="${currentSelection.currentDay == currentLocationAndActivityFiveDayScores.size - 1} ? 'disabled'"
            class="tap nav-btn" aria-label="Next day">›</a>
         <div class="ms-2">
             <div class="small text-body-secondary">[[${currentSelectionDetailedInfo.name}]]</div>

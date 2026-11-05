@@ -1,6 +1,6 @@
 package com.example.weather_displayer.model;
 
-public class CityForm {
+public class LocationForm {
     private String name;
 
 

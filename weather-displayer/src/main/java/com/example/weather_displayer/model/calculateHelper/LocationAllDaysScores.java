@@ -2,23 +2,23 @@ package com.example.weather_displayer.model.calculateHelper;
 
 import java.util.List;
 
-public class CityAllDaysScores {
-    String city;
+public class LocationAllDaysScores {
+    String location;
     String name;
     List<DailyActivitiesScore> dailyActivitiesScores;
 
-    public CityAllDaysScores(String city, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
-        this.city = city;
+    public LocationAllDaysScores(String location, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
+        this.location = location;
         this.name = name;
         this.dailyActivitiesScores = dailyActivitiesScores;
     }
 
-    public String getCity() {
-        return city;
+    public String getLocation() {
+        return location;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     public String getName() {

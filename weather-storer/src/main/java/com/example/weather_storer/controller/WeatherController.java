@@ -14,7 +14,7 @@ public class WeatherController {
     private WeatherService weatherService;
 
     @GetMapping
-    public List<DailyWeatherDTO> getDailyWeather(String city) {
-        return weatherService.getCityDailyWeather(city);
+    public List<DailyWeatherDTO> getDailyWeather(String location) {
+        return weatherService.getLocationDailyWeather(location);
     }
 }

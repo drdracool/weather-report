@@ -9,7 +9,7 @@ public class HourlyWeatherEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String city;
+    private String location;
 
     private String name;
 
@@ -28,8 +28,8 @@ public class HourlyWeatherEntity {
     public HourlyWeatherEntity() {
     }
 
-    public HourlyWeatherEntity(String city, String name, String localDate, int hour, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
-        this.city = city;
+    public HourlyWeatherEntity(String location, String name, String localDate, int hour, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
+        this.location = location;
         this.name = name;
         this.localDate = localDate;
         this.hour = hour;
@@ -122,12 +122,12 @@ public class HourlyWeatherEntity {
         this.name = name;
     }
 
-    public String getCity() {
-        return city;
+    public String getLocation() {
+        return location;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     public Long getId() {

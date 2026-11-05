@@ -15,7 +15,7 @@
                 [[${currentSelectionDetailedInfo.evaluation}]] day for [[${#strings.toLowerCase(currentSelection.activity)}]]
             </div>
             <div th:each="reason : ${currentSelectionDetailedInfo.reasons}">
-                <div class="opacity-90">[[${reason}]]</div>
+                <div class="opalocation-90">[[${reason}]]</div>
             </div>
         </div>
     </section>
@@ -33,7 +33,7 @@
             <div id="bars" class="chart" th:style="'--cols: '+${currentHourScores.size()}+';'">
                 <a th:each="currentHourScore : ${currentHourScores}"
                    th:href="@{${currentHourScore.url(currentSelection)}}"
-                   class="hour-col link-underline link-underline-opacity-0">
+                   class="hour-col link-underline link-underline-opalocation-0">
                     <span class="small fw-semibold ${currentHourScore.score == 0 ? 'text-body-secondary' : ''}">[[${currentHourScore.score}]]</span>
                     <div class="bar"
                          th:classappend="${currentHourScore.score} == 0

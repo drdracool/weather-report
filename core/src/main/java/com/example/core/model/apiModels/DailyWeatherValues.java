@@ -1,6 +1,8 @@
 package com.example.core.model.apiModels;
 
 public class DailyWeatherValues {
+    private double temperatureMax;
+    private double temperatureMin;
     private double temperatureApparentAvg;
     private double windSpeedMax;
     private double windGustMax;
@@ -8,6 +10,22 @@ public class DailyWeatherValues {
     private double rainIntensityMax;
     private int uvIndexMax;
     private int weatherCodeMax;
+
+    public double getTemperatureMax() {
+        return temperatureMax;
+    }
+
+    public void setTemperatureMax(double temperatureMax) {
+        this.temperatureMax = temperatureMax;
+    }
+
+    public double getTemperatureMin() {
+        return temperatureMin;
+    }
+
+    public void setTemperatureMin(double temperatureMin) {
+        this.temperatureMin = temperatureMin;
+    }
 
     public int getWeatherCodeMax() {
         return weatherCodeMax;
