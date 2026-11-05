@@ -7,10 +7,22 @@
 </head>
 <body>
 <div th:fragment="modal" class="p-3 p-lg-4 d-flex flex-column gap-4">
-    <div th:if="${error != null}" role="alert">
-        <h2>Location not found</h2>
-        <p>We couldn't find [[${query}]]. Check the spelling or add the country.</p>
-        <button class="btn btn-dark" data-close>Try another search</button>
+    <div th:if="${error != null}" role="alert" class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+            <div>
+                <div class="font-display display-4 lh-1">No weather to show</div>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-light bg-white fw-bold mh-48 px-4" data-close>Close</button>
+            </div>
+        </div>
+        <div class="bg-white rounded-3 p-4 p-lg-5 d-flex flex-column gap-2" role="alert" style="border-left:6px solid var(--poor)">
+            <div class="font-display fs-1 zone-text-poor">Location not found</div>
+            <div class="fs-5 measure">We couldn’t find a place called "[[${query}]]". Check the spelling, or add the country, e.g. “Springfield, US”.</div>
+            <div class="mt-2">
+                <button class="btn btn-dark fw-bold mh-48 px-4" data-close>Try another search</button>
+            </div>
+        </div>
     </div>
 
     <div th:if="${error == null}">
