@@ -47,6 +47,7 @@ public class TemplateController {
 
         try {
             Optional<WeatherAPIModel> response = weatherDisplayService.searchLocation(name);
+            response.get().getTimelines().getHourly().get(0).getValues().getWindSpeed()
             if (response.isEmpty()) {
                 model.addAttribute("error", "NOT_FOUND");
             } else {
