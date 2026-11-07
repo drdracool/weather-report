@@ -1,4 +1,4 @@
-package com.example.core.model.apiModels;
+package com.example.weather_report.model.forcastApiModels;
 
 public class HourlyWeatherValues {
     private double temperature;
@@ -9,7 +9,6 @@ public class HourlyWeatherValues {
     private double windGust;
     private int uvIndex;
     private int weatherCode;
-    private int humidity;
 
     public double getTemperature() {
         return temperature;
@@ -73,13 +72,5 @@ public class HourlyWeatherValues {
 
     public void setTemperatureApparent(double temperatureApparent) {
         this.temperatureApparent = temperatureApparent;
-    }
-
-    public int getHumidity() {
-        return humidity;
-    }
-
-    public void setHumidity(int humidity) {
-        this.humidity = humidity;
     }
 }

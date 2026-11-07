@@ -1,4 +1,4 @@
-package com.example.core.model.apiModels;
+package com.example.weather_report.model.forcastApiModels;
 
 public class DailyWeatherObject {
     public String getTime() {

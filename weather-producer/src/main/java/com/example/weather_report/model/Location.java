@@ -1,4 +1,4 @@
-package com.example.core.model.apiModels;
+package com.example.weather_report.model;
 
 
 public class Location {

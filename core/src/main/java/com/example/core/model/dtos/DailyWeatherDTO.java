@@ -1,13 +1,20 @@
 package com.example.core.model.dtos;
 
+import java.time.LocalDate;
+
 public record DailyWeatherDTO(String location,
                               String name,
-                              String time,
+                              LocalDate day,
+                              String sunriseTime,
+                              String sunsetTime,
+                              double temperatureMax,
+                              double temperatureMin,
                               double temperatureApparentAvg,
                               double windSpeedMax,
                               double windGustMax,
                               double precipitationProbabilityMax,
                               double rainIntensityMax,
                               int uvIndexMax,
-                              int weatherCodeMax) {
+                              int weatherCodeMax,
+                              String weatherCodeDescription) {
 }

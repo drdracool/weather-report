@@ -1,6 +1,8 @@
-package com.example.core.model.apiModels;
+package com.example.weather_report.model.forcastApiModels;
 
 public class DailyWeatherValues {
+    private String sunriseTime;
+    private String sunsetTime;
     private double temperatureMax;
     private double temperatureMin;
     private double temperatureApparentAvg;
@@ -10,6 +12,22 @@ public class DailyWeatherValues {
     private double rainIntensityMax;
     private int uvIndexMax;
     private int weatherCodeMax;
+
+    public String getSunriseTime() {
+        return sunriseTime;
+    }
+
+    public void setSunriseTime(String sunriseTime) {
+        this.sunriseTime = sunriseTime;
+    }
+
+    public String getSunsetTime() {
+        return sunsetTime;
+    }
+
+    public void setSunsetTime(String sunsetTime) {
+        this.sunsetTime = sunsetTime;
+    }
 
     public double getTemperatureMax() {
         return temperatureMax;

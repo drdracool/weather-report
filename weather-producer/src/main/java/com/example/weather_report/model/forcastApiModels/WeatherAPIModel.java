@@ -1,5 +1,6 @@
-package com.example.core.model.apiModels;
+package com.example.weather_report.model.forcastApiModels;
 
+import com.example.weather_report.model.Location;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)

@@ -16,3 +16,6 @@ tomorrow:
   forecast:
     api:
       url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"
+  realtime:
+    api:
+      url: "https://api.tomorrow.io/v4/weather/realtime?location={location}&apikey={apikey}"
