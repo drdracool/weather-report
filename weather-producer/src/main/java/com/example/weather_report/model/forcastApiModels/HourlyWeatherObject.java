@@ -1,5 +1,7 @@
 package com.example.weather_report.model.forcastApiModels;
 
+import java.time.LocalDateTime;
+
 public class HourlyWeatherObject {
     public String getTime() {
         return time;

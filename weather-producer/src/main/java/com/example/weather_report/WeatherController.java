@@ -1,7 +1,9 @@
 package com.example.weather_report;
 
+import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.weather_report.model.forcastApiModels.WeatherAPIModel;
 import com.example.weather_report.service.WeatherApiService;
+import com.example.weather_report.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -12,10 +14,15 @@ import java.util.Optional;
 @RestController
 public class WeatherController {
     @Autowired
-    private WeatherApiService weatherApiService;
+    private WeatherService weatherService;
 
     @GetMapping("/getWeatherForecast")
     public WeatherAPIModel getWeatherForecast(@RequestHeader("location") String location) {
-        return weatherApiService.getDailyAndHourlyWeather(location);
+        return weatherService.getDailyAndHourlyWeather(location);
+    }
+
+    @GetMapping("/getPreviewWeatherData")
+    public PreviewWeatherData getPreviewWeatherData(@RequestHeader("location") String location) {
+        return weatherService.getPreviewWeatherData(location);
     }
 }

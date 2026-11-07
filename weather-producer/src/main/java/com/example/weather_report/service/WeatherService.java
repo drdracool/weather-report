@@ -1,24 +1,17 @@
 package com.example.weather_report.service;
 
-import com.example.core.model.dtos.DailyWeatherDTO;
-import com.example.core.model.dtos.HourlyWeatherDTO;
-import com.example.core.model.dtos.PreviewWeatherData;
-import com.example.core.model.dtos.WeatherKafkaMessage;
-import com.example.weather_report.model.forcastApiModels.DailyWeatherValues;
-import com.example.weather_report.model.forcastApiModels.HourlyWeatherValues;
-import com.example.weather_report.model.forcastApiModels.WeatherAPIModel;
+import com.example.core.model.dtos.*;
+import com.example.weather_report.model.forcastApiModels.*;
+import com.example.weather_report.model.realtimeApiModels.RealTimeValue;
 import com.example.weather_report.model.realtimeApiModels.RealtimeWeatherApiModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
 public class WeatherService {
@@ -28,7 +21,6 @@ public class WeatherService {
     @Autowired
     private KafkaTemplate<String, WeatherKafkaMessage> kafkaTemplate;
 
-
     private List<String> targetLocationList = new ArrayList<>();
 
     public void handleNewLocationList(List<String> newLocationList) {
@@ -37,27 +29,55 @@ public class WeatherService {
         System.out.println("new target location list: " + targetLocationList);
     }
 
-//    public PreviewWeatherData getPreviewWeatherData(String location) {
-//        try {
-//            WeatherAPIModel data = weatherApiService.getDailyAndHourlyWeather(location);
-//        } catch (ResponseStatusException e) {
-//            throw new ResponseStatusException(NOT_FOUND, "Location not found");
-//        }
-//
-//
-//
-//        RealtimeWeatherApiModel realTimeData = weatherApiService.getRealtimeWeather(location).orElse(new RealtimeWeatherApiModel());
-//
-//    }
-//
-//    private PreviewWeatherData convertWeatherDataToPreview(WeatherAPIModel forecastData, RealtimeWeatherApiModel realtimeData) {
-//        if (forecastData == null) {
-//            return new PreviewWeatherData();
-//        }
-//    }
+    public PreviewWeatherData getPreviewWeatherData(String location) {
+        WeatherAPIModel forecastData = weatherApiService.getDailyAndHourlyWeather(location);
+        RealtimeWeatherApiModel realTimeData = weatherApiService.getRealtimeWeather(location);
+        return convertWeatherDataToPreview(location, forecastData, realTimeData);
+    }
 
-    public WeatherAPIModel getDailyAndHourlyWeather(String location) {
-        return weatherApiService.getDailyAndHourlyWeather(location);
+    private PreviewWeatherData convertWeatherDataToPreview(String location, WeatherAPIModel forecastData, RealtimeWeatherApiModel realtimeData) {
+        String name = forecastData.getLocation().getName();
+        List<DailyWeatherObject> dailyWeatherObjects = forecastData.getTimelines().getDaily();
+        List<HourlyWeatherObject> hourlyWeatherObjects = forecastData.getTimelines().getHourly();
+        return new PreviewWeatherData(location,
+                name,
+                convertRealtimeWeatherToPreview(realtimeData),
+                hourlyWeatherObjects.stream().limit(24).map(this::convertHourlyWeatherToPreview).toList(),
+                dailyWeatherObjects.stream().map(this::convertDailyWeatherToPreview).toList());
+    }
+
+    private RealtimePreview convertRealtimeWeatherToPreview(RealtimeWeatherApiModel weather) {
+        RealTimeValue value = weather.getData().getValues();
+        return new RealtimePreview(value.getTemperature(),
+                                value.getTemperatureApparent(),
+                                value.getPrecipitationProbability(),
+                                value.getWindSpeed(),
+                                value.getHumidity(),
+                                value.getUvIndex(),
+                                value.getVisibility(),
+                                value.getPressureSeaLevel(),
+                                getWeatherCodeDescription(value.getWeatherCode()));
+    }
+
+    private HourlyPreview convertHourlyWeatherToPreview(HourlyWeatherObject weather) {
+        HourlyWeatherValues value = weather.getValues();
+        return new HourlyPreview(weather.getTime(),
+                value.getTemperature(),
+                value.getPrecipitationProbability(),
+                value.getWindSpeed(),
+                getWeatherCodeDescription(value.getWeatherCode()));
+    }
+
+    private DailyPreview convertDailyWeatherToPreview(DailyWeatherObject weather) {
+        DailyWeatherValues value = weather.getValues();
+        return new DailyPreview(weather.getTime(),
+                value.getTemperatureMax(),
+                value.getTemperatureMin(),
+                value.getPrecipitationProbabilityMax(),
+                value.getUvIndexMax(),
+                value.getSunriseTime(),
+                value.getSunsetTime(),
+                getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
     public void sendWeatherMessage(List<String> locations) {
@@ -145,5 +165,9 @@ public class WeatherService {
             case 8000 -> "Thunderstorm";
             default -> "Unknown";
         };
+    }
+
+    public WeatherAPIModel getDailyAndHourlyWeather(String location) {
+        return weatherApiService.getDailyAndHourlyWeather(location);
     }
 }

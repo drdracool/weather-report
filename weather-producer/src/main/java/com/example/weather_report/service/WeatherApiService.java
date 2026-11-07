@@ -41,15 +41,15 @@ public class WeatherApiService {
         }
     }
 
-    public Optional<RealtimeWeatherApiModel> getRealtimeWeather(String location) {
+    public RealtimeWeatherApiModel getRealtimeWeather(String location) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         try {
             ResponseEntity<RealtimeWeatherApiModel> response = restTemplate.exchange(realtimeApiUrl, HttpMethod.GET, new HttpEntity<>(createGetRequestHeader()), new ParameterizedTypeReference<>() {
             }, location, apiKey);
             assert response.getBody() != null;
-            return Optional.ofNullable(response.getBody());
+            return response.getBody();
         } catch (HttpStatusCodeException e) {
-            return Optional.empty();
+            throw new ResponseStatusException(NOT_FOUND, "Location not found");
         }
     }
 
