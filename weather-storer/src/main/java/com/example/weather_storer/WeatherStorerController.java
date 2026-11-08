@@ -1,8 +1,8 @@
 package com.example.weather_storer;
 
-import com.example.core.model.apiModels.WeatherAPIModel;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
+import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.weather_storer.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -33,12 +34,12 @@ public class WeatherStorerController {
 
     @GetMapping("/getHourlyWeatherByLocationAndDate")
     public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(@RequestHeader("location") String location,
-                                                                @RequestHeader("date") String date){
+                                                                @RequestHeader("date") Date date){
         return weatherService.getHourlyWeatherByLocationAndDate(location, date);
     }
 
-    @GetMapping("/searchLocation")
-    public Optional<WeatherAPIModel> searchLocation (@RequestHeader("location") String location) {
-        return weatherService.searchLocation(location);
+    @GetMapping("/getWeatherPreview")
+    public PreviewWeatherData getWeatherPreview (@RequestHeader("location") String location) {
+        return weatherService.getWeatherPreview(location);
     }
 }

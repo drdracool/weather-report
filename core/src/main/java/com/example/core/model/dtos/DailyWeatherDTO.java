@@ -5,9 +5,7 @@ import java.time.ZonedDateTime;
 
 public record DailyWeatherDTO(String location,
                               String name,
-                              ZonedDateTime time,
-                              String sunriseTime,
-                              String sunsetTime,
+                              LocalDate time,
                               double temperatureMax,
                               double temperatureMin,
                               double temperatureApparentAvg,

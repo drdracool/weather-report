@@ -1,11 +1,11 @@
 package com.example.core.model.dtos;
 
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
 
 public record HourlyWeatherDTO (String location,
                                 String name,
-                                ZonedDateTime time,
+                                LocalDate date,
+                                int hour,
                                 double temperature,
                                 double temperatureApparent,
                                 double precipitationProbability,

@@ -1,10 +1,10 @@
 package com.example.core.model.dtos;
 
-import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
+import java.util.Date;
 
 public record HourlyPreview(
-        ZonedDateTime time,
+        Date date,
+        int hour,
         double temperature,
         double precipitationProbability,
         double windSpeed,
