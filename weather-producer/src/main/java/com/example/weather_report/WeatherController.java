@@ -21,8 +21,8 @@ public class WeatherController {
         return weatherService.getDailyAndHourlyWeather(location);
     }
 
-    @GetMapping("/getPreviewWeatherData")
-    public PreviewWeatherData getPreviewWeatherData(@RequestHeader("location") String location) {
-        return weatherService.getPreviewWeatherData(location);
+    @GetMapping("/getWeatherPreview")
+    public PreviewWeatherData getWeatherPreview(@RequestHeader("location") String location) {
+        return weatherService.getWeatherPreview(location);
     }
 }

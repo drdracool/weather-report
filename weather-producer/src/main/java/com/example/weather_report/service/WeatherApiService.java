@@ -1,5 +1,6 @@
 package com.example.weather_report.service;
 
+import com.example.weather_report.model.geoApiModels.GeoApiResponse;
 import com.example.weather_report.model.forcastApiModels.WeatherAPIModel;
 import com.example.weather_report.model.realtimeApiModels.RealtimeWeatherApiModel;
 import org.springframework.beans.factory.annotation.Value;
@@ -14,8 +15,7 @@ import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Optional;
-
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
@@ -28,6 +28,25 @@ public class WeatherApiService {
 
     @Value("${tomorrow.realtime.api.url}")
     private String realtimeApiUrl;
+
+    @Value("${geoapify.api.key}")
+    private String geoApiKey;
+
+    @Value("${geoapify.timezone.api.url}")
+    private String geoApiUrl;
+
+    public String getTimeZone(double lat, double lon) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        try {
+    ;
+            ResponseEntity<GeoApiResponse> response = restTemplate.exchange(geoApiUrl, HttpMethod.GET, null, new ParameterizedTypeReference<>() {
+            }, lat, lon, geoApiKey);
+            assert response.getBody() != null;
+            return response.getBody().getTimezones().getFirst().getName();
+        } catch (HttpStatusCodeException e) {
+            throw new ResponseStatusException(BAD_REQUEST, "Can't find zone id");
+        }
+    }
 
     public WeatherAPIModel getDailyAndHourlyWeather(String location) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());

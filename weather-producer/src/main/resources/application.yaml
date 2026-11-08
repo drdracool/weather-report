@@ -19,3 +19,10 @@ tomorrow:
   realtime:
     api:
       url: "https://api.tomorrow.io/v4/weather/realtime?location={location}&apikey={apikey}"
+
+geoapify:
+  api:
+    key: ${GEOAPIFY_API_KEY}
+  timezone:
+    api:
+      url: "https://api.geoapify.com/v1/timezone?lat={lat}&lon={lon}&apiKey={apikey}"

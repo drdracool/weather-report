@@ -1,10 +1,11 @@
 package com.example.core.model.dtos;
 
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 
 public record DailyWeatherDTO(String location,
                               String name,
-                              LocalDate day,
+                              ZonedDateTime time,
                               String sunriseTime,
                               String sunsetTime,
                               double temperatureMax,

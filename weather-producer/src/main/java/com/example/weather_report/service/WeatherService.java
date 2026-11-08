@@ -1,6 +1,7 @@
 package com.example.weather_report.service;
 
 import com.example.core.model.dtos.*;
+import com.example.weather_report.model.TargetLocationObject;
 import com.example.weather_report.model.forcastApiModels.*;
 import com.example.weather_report.model.realtimeApiModels.RealTimeValue;
 import com.example.weather_report.model.realtimeApiModels.RealtimeWeatherApiModel;
@@ -8,7 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -21,29 +24,33 @@ public class WeatherService {
     @Autowired
     private KafkaTemplate<String, WeatherKafkaMessage> kafkaTemplate;
 
-    private List<String> targetLocationList = new ArrayList<>();
+    private List<TargetLocationObject> targetLocationList = new ArrayList<>();
 
     public void handleNewLocationList(List<String> newLocationList) {
-        targetLocationList = newLocationList;
+        for (String location : newLocationList) {
+            TargetLocationObject locationObject = new TargetLocationObject(location);
+            targetLocationList.add(locationObject);
+        }
         sendWeatherMessage(targetLocationList);
         System.out.println("new target location list: " + targetLocationList);
     }
 
-    public PreviewWeatherData getPreviewWeatherData(String location) {
+    public PreviewWeatherData getWeatherPreview(String location) {
         WeatherAPIModel forecastData = weatherApiService.getDailyAndHourlyWeather(location);
+        String zoneId = weatherApiService.getTimeZone(forecastData.getLocation().getLat(), forecastData.getLocation().getLon());
         RealtimeWeatherApiModel realTimeData = weatherApiService.getRealtimeWeather(location);
-        return convertWeatherDataToPreview(location, forecastData, realTimeData);
+        return convertWeatherDataToPreview(location, zoneId, forecastData, realTimeData);
     }
 
-    private PreviewWeatherData convertWeatherDataToPreview(String location, WeatherAPIModel forecastData, RealtimeWeatherApiModel realtimeData) {
+    private PreviewWeatherData convertWeatherDataToPreview(String location, String zoneId, WeatherAPIModel forecastData, RealtimeWeatherApiModel realtimeData) {
         String name = forecastData.getLocation().getName();
         List<DailyWeatherObject> dailyWeatherObjects = forecastData.getTimelines().getDaily();
         List<HourlyWeatherObject> hourlyWeatherObjects = forecastData.getTimelines().getHourly();
         return new PreviewWeatherData(location,
                 name,
                 convertRealtimeWeatherToPreview(realtimeData),
-                hourlyWeatherObjects.stream().limit(24).map(this::convertHourlyWeatherToPreview).toList(),
-                dailyWeatherObjects.stream().map(this::convertDailyWeatherToPreview).toList());
+                hourlyWeatherObjects.stream().limit(24).map(hourlyWeatherObject -> convertHourlyWeatherToPreview(hourlyWeatherObject, zoneId)).toList(),
+                dailyWeatherObjects.stream().map(dailyWeatherObject -> convertDailyWeatherToPreview(dailyWeatherObject, zoneId)).toList());
     }
 
     private RealtimePreview convertRealtimeWeatherToPreview(RealtimeWeatherApiModel weather) {
@@ -59,55 +66,64 @@ public class WeatherService {
                                 getWeatherCodeDescription(value.getWeatherCode()));
     }
 
-    private HourlyPreview convertHourlyWeatherToPreview(HourlyWeatherObject weather) {
+    private HourlyPreview convertHourlyWeatherToPreview(HourlyWeatherObject weather, String zoneId) {
         HourlyWeatherValues value = weather.getValues();
-        return new HourlyPreview(weather.getTime(),
+        return new HourlyPreview(convertUTCTimeToLocalTime(weather.getTime(), zoneId),
                 value.getTemperature(),
                 value.getPrecipitationProbability(),
                 value.getWindSpeed(),
                 getWeatherCodeDescription(value.getWeatherCode()));
     }
 
-    private DailyPreview convertDailyWeatherToPreview(DailyWeatherObject weather) {
+    private DailyPreview convertDailyWeatherToPreview(DailyWeatherObject weather, String zoneId) {
         DailyWeatherValues value = weather.getValues();
-        return new DailyPreview(weather.getTime(),
+        return new DailyPreview(
+                convertUTCTimeToLocalTime(weather.getTime(), zoneId),
                 value.getTemperatureMax(),
                 value.getTemperatureMin(),
                 value.getPrecipitationProbabilityMax(),
                 value.getUvIndexMax(),
-                value.getSunriseTime(),
-                value.getSunsetTime(),
+                convertUTCTimeToLocalTime(value.getSunriseTime(), zoneId),
+                convertUTCTimeToLocalTime(value.getSunsetTime(), zoneId),
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
-    public void sendWeatherMessage(List<String> locations) {
+    public void sendWeatherMessage(List<TargetLocationObject> locations) {
         for (var location : locations) {
             kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), buildWeatherKafkaMessage(location));
         }
     }
 
-    public WeatherKafkaMessage buildWeatherKafkaMessage(String location) {
-        WeatherAPIModel data = weatherApiService.getDailyAndHourlyWeather(location);
+    public WeatherKafkaMessage buildWeatherKafkaMessage(TargetLocationObject location) {
+        WeatherAPIModel data = weatherApiService.getDailyAndHourlyWeather(location.getLocation());
         String name = data.getLocation().getName();
         List<DailyWeatherDTO> daily = new ArrayList<>();
         List<HourlyWeatherDTO> hourly = new ArrayList<>();
+
+        if (location.getZoneId().isEmpty()) {
+            location.setZoneId(weatherApiService.getTimeZone(data.getLocation().getLat(), data.getLocation().getLon()));
+        }
+
         for (var dailyData : data.getTimelines().getDaily()) {
-            LocalDate localDate = LocalDate.parse(dailyData.getTime().substring(0, 10));
-            daily.add(convertApiModelToDailyDTO(location, name, localDate, dailyData.getValues()));
+//            LocalDate localDate = LocalDate.parse(dailyData.getTime().substring(0, 10));
+            daily.add(convertApiModelToDailyDTO(location, name, dailyData.getTime(), dailyData.getValues()));
         }
         for (var hourlyData : data.getTimelines().getHourly()) {
-            LocalDate localDate = LocalDate.parse(hourlyData.getTime().substring(0, 10));
-            int hour = Integer.parseInt(hourlyData.getTime().substring(11, 13));
-            hourly.add(convertApiModelToHourlyDTO(location, name, localDate, hour, hourlyData.getValues()));
+//            LocalDate localDate = LocalDate.parse(hourlyData.getTime().substring(0, 10));
+//            int hour = Integer.parseInt(hourlyData.getTime().substring(11, 13));
+            hourly.add(convertApiModelToHourlyDTO(location, name, hourlyData.getTime(), hourlyData.getValues()));
         }
-        return new WeatherKafkaMessage(location, daily, hourly);
+        return new WeatherKafkaMessage(location.getLocation(), daily, hourly);
     }
 
-    private HourlyWeatherDTO convertApiModelToHourlyDTO(String location, String name, LocalDate day, int hour, HourlyWeatherValues data) {
-        return new HourlyWeatherDTO(location,
+    private ZonedDateTime convertUTCTimeToLocalTime(String time, String zoneId) {
+        return ZonedDateTime.ofInstant(Instant.parse(time), ZoneId.of(zoneId));
+    }
+
+    private HourlyWeatherDTO convertApiModelToHourlyDTO(TargetLocationObject locationObject, String name, String time, HourlyWeatherValues data) {
+        return new HourlyWeatherDTO(locationObject.getLocation(),
                 name,
-                day,
-                hour,
+                convertUTCTimeToLocalTime(time, locationObject.getZoneId()),
                 data.getTemperature(),
                 data.getTemperatureApparent(),
                 data.getPrecipitationProbability(),
@@ -119,10 +135,10 @@ public class WeatherService {
                 getWeatherCodeDescription(data.getWeatherCode()));
     }
 
-    private DailyWeatherDTO convertApiModelToDailyDTO(String location, String name, LocalDate day, DailyWeatherValues data) {
-        return new DailyWeatherDTO(location,
+    private DailyWeatherDTO convertApiModelToDailyDTO(TargetLocationObject locationObject, String name, String time, DailyWeatherValues data) {
+        return new DailyWeatherDTO(locationObject.getLocation(),
                 name,
-                day,
+                convertUTCTimeToLocalTime(time, locationObject.getZoneId()),
                 data.getSunriseTime(),
                 data.getSunsetTime(),
                 data.getTemperatureMax(),
