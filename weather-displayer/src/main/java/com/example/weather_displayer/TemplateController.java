@@ -1,12 +1,11 @@
 package com.example.weather_displayer;
 
 
-import com.example.core.model.apiModels.WeatherAPIModel;
+import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.weather_displayer.model.LocationForm;
 import com.example.weather_displayer.model.calculateHelper.CurrentSelection;
 import com.example.weather_displayer.service.WeatherDisplayService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,7 +15,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
 @Controller
 @RequestMapping("/")
@@ -46,41 +44,37 @@ public class TemplateController {
         model.addAttribute("query", name);
 
         try {
-            Optional<WeatherAPIModel> response = weatherDisplayService.searchLocation(name);
-            response.get().getTimelines().getHourly().get(0).getValues().getWindSpeed()
-            if (response.isEmpty()) {
-                model.addAttribute("error", "NOT_FOUND");
-            } else {
-                model.addAttribute("weather", response.get());
-                model.addAttribute("alreadyAdded", weatherDisplayService.alreadyAdded(name));
-            }
+            PreviewWeatherData response = weatherDisplayService.getWeatherPreview(name);
+            model.addAttribute("weather", response);
+            model.addAttribute("alreadyAdded", weatherDisplayService.alreadyAdded(name));
         } catch (Exception e) {
             System.out.println("weather lookup failed for " + name);
             model.addAttribute("error", "NOT_FOUND");
+            return "modal :: modal-error";
         }
         return "modal :: modal";
     }
 
-    @DeleteMapping("/locations")
-    public ResponseEntity<Void> deleteLocation(@RequestParam String name) {
-        System.out.println("received delete request: " + name);
-        name = normalize(name);
-        List<String> before = new ArrayList<>(weatherDisplayService.getAllCities());
-        String next = nextLocationAfterDelete(before, name);
-        System.out.println("next: " + next);
-
-        boolean wasSelected = name.equals(weatherDisplayService.getCurrentSelection().getLocation());
-        System.out.println("weatherDisplayService.getCurrentSelection().getLocation(): " + weatherDisplayService.getCurrentSelection().getLocation());
-        System.out.println("wasSelected: " + wasSelected);
-//        delete
-
-        if (wasSelected) {
-            String url = "/?location=tokyo&activity=WALKING&currentDay=0&currentHour=11";
-            return ResponseEntity.ok().header("X-Redirect", url).build();
-        }
-
-        return ResponseEntity.ok().build();
-    }
+//    @DeleteMapping("/locations")
+//    public ResponseEntity<Void> deleteLocation(@RequestParam String name) {
+//        System.out.println("received delete request: " + name);
+//        name = normalize(name);
+//        List<String> before = new ArrayList<>(weatherDisplayService.getAllCities());
+//        String next = nextLocationAfterDelete(before, name);
+//        System.out.println("next: " + next);
+//
+//        boolean wasSelected = name.equals(weatherDisplayService.getCurrentSelection().getLocation());
+//        System.out.println("weatherDisplayService.getCurrentSelection().getLocation(): " + weatherDisplayService.getCurrentSelection().getLocation());
+//        System.out.println("wasSelected: " + wasSelected);
+////        delete
+//
+//        if (wasSelected) {
+//            String url = "/?location=tokyo&activity=WALKING&currentDay=0&currentHour=11";
+//            return ResponseEntity.ok().header("X-Redirect", url).build();
+//        }
+//
+//        return ResponseEntity.ok().build();
+//    }
 
     private String nextLocationAfterDelete(List<String> before, String deleted) {
         int index = before.indexOf(deleted);

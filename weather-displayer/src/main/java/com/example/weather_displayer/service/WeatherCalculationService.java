@@ -1,8 +1,8 @@
 package com.example.weather_displayer.service;
 
-import com.example.core.model.apiModels.WeatherAPIModel;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
+import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.weather_displayer.model.*;
 import com.example.weather_displayer.model.calculateHelper.*;
 import com.example.weather_displayer.model.calculateHelper.CurrentSelection;
@@ -16,14 +16,17 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
+
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
 public class WeatherCalculationService {
@@ -44,13 +47,17 @@ public class WeatherCalculationService {
         recalculateHourlyScores();
     }
 
-    public Optional<WeatherAPIModel> searchLocation(String location) {
+    public PreviewWeatherData getWeatherPreview(String location) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
         headers.set("location", location);
-        ResponseEntity<Optional<WeatherAPIModel>> response = restTemplate.exchange("http://localhost:8080/searchLocation", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
-        });
-        return response.getBody();
+        try {
+            ResponseEntity<PreviewWeatherData> response = restTemplate.exchange("http://localhost:8081/getWeatherPreview", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+            });
+            return response.getBody();
+        } catch (HttpStatusCodeException e) {
+            throw new ResponseStatusException(NOT_FOUND, "Location not found");
+        }
     }
 
     public void recalculateHourlyScores() {
@@ -178,7 +185,6 @@ public class WeatherCalculationService {
         for (var locationDailyWeather : allLocationDailyWeatherMap.entrySet()) {
             calculateAllDaysScoreForOneLocation(locationDailyWeather.getKey(), locationDailyWeather.getValue());
         }
-        System.out.println("vienna daily weather size: " + allLocationAllDayScores.get("vienna").getDailyActivitiesScores().size());
     }
 
     private Map<String, List<DailyWeatherDTO>> getDailyWeatherData() {
@@ -191,10 +197,8 @@ public class WeatherCalculationService {
     private void calculateAllDaysScoreForOneLocation(String location, List<DailyWeatherDTO> locationAllDaysWeather) {
         List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
         for (var dailyWeather : locationAllDaysWeather) {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-            LocalDate date = LocalDate.parse(dailyWeather.time().substring(0, 10), formatter);
             Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
-            dailyActivitiesScoreList.add(new DailyActivitiesScore(date, dailyScore));
+            dailyActivitiesScoreList.add(new DailyActivitiesScore(dailyWeather.time(), dailyScore));
         }
         LocationAllDaysScores onelocationAllDaysScores = new LocationAllDaysScores(location, locationAllDaysWeather.getFirst().name(), dailyActivitiesScoreList);
         allLocationAllDayScores.put(location, onelocationAllDaysScores);

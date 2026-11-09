@@ -1,6 +1,6 @@
 package com.example.weather_displayer.service;
 
-import com.example.core.model.apiModels.WeatherAPIModel;
+import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.weather_displayer.model.Activity;
 import com.example.weather_displayer.model.calculateHelper.*;
 import com.example.weather_displayer.model.displayHelper.*;
@@ -33,8 +33,8 @@ public class WeatherDisplayService {
         return false;
     }
 
-    public Optional<WeatherAPIModel> searchLocation(String location) {
-         return weatherCalculationService.searchLocation(location);
+    public PreviewWeatherData getWeatherPreview(String location) {
+         return weatherCalculationService.getWeatherPreview(location);
     }
 
     public void setSelection(String location, String activity, Integer currentDay, Integer currentHour) {

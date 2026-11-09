@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +35,7 @@ public class WeatherStorerController {
 
     @GetMapping("/getHourlyWeatherByLocationAndDate")
     public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(@RequestHeader("location") String location,
-                                                                @RequestHeader("date") Date date){
+                                                                @RequestHeader("date") String date){
         return weatherService.getHourlyWeatherByLocationAndDate(location, date);
     }
 

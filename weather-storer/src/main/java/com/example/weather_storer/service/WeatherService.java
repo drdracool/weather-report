@@ -20,6 +20,7 @@ import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -122,8 +123,9 @@ public class WeatherService {
         return weatherEntityList.stream().map(this::convertWeatherEntityToWeather).toList();
     }
 
-    public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(String location, Date date) {
-        List<HourlyWeatherEntity> weatherEntities = hourlyWeatherRepository.findByLocationAndDate(location, date);
+    public List<HourlyWeatherDTO> getHourlyWeatherByLocationAndDate(String location, String date) {
+        LocalDate localDate = LocalDate.parse(date);
+        List<HourlyWeatherEntity> weatherEntities = hourlyWeatherRepository.findByLocationAndDate(location, localDate);
         return weatherEntities.stream().map(this::convertWeatherEntityToWeather).toList();
     }
 

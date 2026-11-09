@@ -69,7 +69,7 @@ a.disabled { pointer-events: none; cursor: default; background: var(--disabled) 
 .score-sm   { font-size: 26px; line-height: 1; }
 .hero-score { font-size: 170px; line-height: .95; }
 
-/* Hourly chart: one grid column per hour. Set --cols on .chart, --score on each .bar */
+/* Hourly chart: one grid column per hourly. Set --cols on .chart, --score on each .bar */
 .chart { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; align-items: end; height: 230px; }
 .hour-col { background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }

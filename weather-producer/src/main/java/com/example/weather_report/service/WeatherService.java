@@ -114,12 +114,9 @@ public class WeatherService {
         }
 
         for (var dailyData : data.getTimelines().getDaily()) {
-//            LocalDate localDate = LocalDate.parse(dailyData.getTime().substring(0, 10));
             daily.add(convertApiModelToDailyDTO(location, name, dailyData.getTime(), dailyData.getValues()));
         }
         for (var hourlyData : data.getTimelines().getHourly()) {
-//            LocalDate localDate = LocalDate.parse(hourlyData.getTime().substring(0, 10));
-//            int hour = Integer.parseInt(hourlyData.getTime().substring(11, 13));
             hourly.add(convertApiModelToHourlyDTO(location, name, hourlyData.getTime(), hourlyData.getValues()));
         }
         return new WeatherKafkaMessage(location.getLocation(), daily, hourly);

@@ -27,6 +27,7 @@ dependencies {
 	implementation(project(":core"))
 	implementation("org.postgresql:postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	implementation("org.apache.httpcomponents.client5:httpclient5")
 }
 
 tasks.withType<Test> {

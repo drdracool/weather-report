@@ -6,53 +6,77 @@
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
-<div th:fragment="modal" class="p-3 p-lg-4 d-flex flex-column gap-4">
-    <div th:if="${error != null}" role="alert" class="d-flex flex-column gap-4">
-        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
-            <div>
-                <div class="font-display display-4 lh-1">No weather to show</div>
-            </div>
-            <div class="d-flex gap-2">
-                <button class="btn btn-light bg-white fw-bold mh-48 px-4" data-close>Close</button>
-            </div>
+
+<div th:fragment="modal-error" role="alert" class="p-3 p-lg-4 d-flex flex-column gap-4">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+        <div>
+            <div class="font-display display-4 lh-1">No weather to show</div>
         </div>
-        <div class="bg-white rounded-3 p-4 p-lg-5 d-flex flex-column gap-2" role="alert" style="border-left:6px solid var(--poor)">
-            <div class="font-display fs-1 zone-text-poor">Location not found</div>
-            <div class="fs-5 measure">We couldn’t find a place called "[[${query}]]". Check the spelling, or add the country, e.g. “Springfield, US”.</div>
-            <div class="mt-2">
-                <button class="btn btn-dark fw-bold mh-48 px-4" data-close>Try another search</button>
+        <div class="d-flex gap-2">
+            <button class="btn btn-light bg-white fw-bold mh-48 px-4" data-close>Close</button>
+        </div>
+    </div>
+    <div class="bg-white rounded-3 p-4 p-lg-5 d-flex flex-column gap-2" role="alert" style="border-left:6px solid var(--poor)">
+        <div class="font-display fs-1 zone-text-poor">Location not found</div>
+        <div class="fs-5 measure">We couldn’t find a place called "[[${query}]]". Check the spelling, or add the country, e.g. “Springfield, US”.</div>
+        <div class="mt-2">
+            <button class="btn btn-dark fw-bold mh-48 px-4" data-close>Try another search</button>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="modal" class="p-3 p-lg-4 d-flex flex-column gap-4">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+        <div>
+            <div class="label-caps text-body-secondary">[[${weather.name}]]</div>
+            <div class="font-display display-4 lh-1">[[${#strings.capitalize(query)}]]</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button th:if="${!alreadyAdded}" data-add class="btn btn-primary"
+                    th:data-name="${weather.name}">
+                ＋ Add to my list
+            </button>
+            <button class="btn btn-light" data-close>Close</button>
+        </div>
+    </div>
+    <div class="bg-primary text-white rounded-3 p-4 d-flex flex-wrap align-items-center gap-4">
+        <div class="font-display hero-score" style="font-size:96px">[[${weather.realTimePreview.temperature}]]°</div>
+        <div>
+            <div class="fs-3 fw-bold">[[${weather.realTimePreview.weatherCodeDescription}]]</div>
+            <div class="opacity-90">
+                Feels like
+                [[${weather.realTimePreview.temperatureApparent}]] °C
+                · [[${weather.realTimePreview.precipitationProbability}]] %
+                chance of rain
+                · wind [[${weather.realTimePreview.windSpeed}]] m/s
             </div>
         </div>
     </div>
-
-    <div th:if="${error == null}">
-        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
-            <div>
-                <div class="font-display display-4 lh-1">[[${#strings.capitalize(query)}]]</div>
-            </div>
-            <div class="d-flex gap-2">
-                <button th:if="${!alreadyAdded}" data-add class="btn btn-primary"
-                        th:data-name="${weather.name}">
-                    ＋ Add to my list
-                </button>
-                <button class="btn btn-light" data-close>Close</button>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="stat-tile h-100">
+                <div class="label-caps text-body-secondary">Humidity</div>
+                <div class="font-display fs-2 lh-1 mt-1">[[${weather.realTimePreview.humidity}]] %</div>
             </div>
         </div>
-
-        <div class="bg-primary text-white rounded-3 p-4 d-flex flex-wrap align-items-center gap-4">
-            <div class="font-display hero-score" style="font-size:96px">[[${weather.getTimelines().getHourly().get(0).getValues().getTemperature()}]]°</div>
-            <div><div class="fs-3 fw-bold">${CODE[n.code]}</div><div class="opacity-90">
-                Feels like
-                [[${weather.getTimelines().getHourly().get(0).getValues().getTemperatureApparent()}]] °C
-                · [[${weather.getTimelines().getHourly().get(0).getValues().getPrecipitationProbability()}]] %
-                chance of rain
-                · wind [[${weather.getTimelines().getHourly().get(0).getValues().getWindSpeed()}]] m/s
-            </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-tile h-100">
+                <div class="label-caps text-body-secondary">UV index</div>
+                <div class="font-display fs-2 lh-1 mt-1">[[${weather.realTimePreview.uvIndex}]]</div>
             </div>
         </div>
-        <div class="row g-3">${stat('Humidity', n.hum + ' %')}${stat('UV index', n.uv)}${stat('Visibility', n.vis + ' km')}${stat('Pressure', n.press + ' hPa')}</div>
-
-
+        <div class="col-6 col-md-3">
+            <div class="stat-tile h-100">
+                <div class="label-caps text-body-secondary">Visibility</div>
+                <div class="font-display fs-2 lh-1 mt-1">[[${weather.realTimePreview.visibility}]] km</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-tile h-100">
+                <div class="label-caps text-body-secondary">Pressure</div>
+                <div class="font-display fs-2 lh-1 mt-1">[[${weather.realTimePreview.pressureSeaLevel}]] hPa</div>
+            </div>
+        </div>
     </div>
 </div>
 </body>
