@@ -8,7 +8,7 @@
 <body>
     <aside class="sidebar flex-shrink-0 bg-white p-3 p-lg-4 d-flex flex-column gap-2" th:fragment="sidebar">
         <div class="font-display fs-2 lh-1 mb-4 ms-3">Is it a day<br>for…?</div>
-        <div class="label-caps text-body-secondary ms-3 mb-1">LOCATION · [[${currentLocationAndActivityFiveDayScores.get(currentSelection.currentDay).dateShort}]] · [[${currentSelection.activity}]] </div>
+        <div class="label-caps text-body-secondary ms-3 mb-1">LOCATION · [[${currentSelection.activity}]] </div>
         <div th:replace="~{locationList::locationList}" />
         <div class="input-group mt-3">
             <label for="locationName" class="visually-hidden">Add a location</label>
