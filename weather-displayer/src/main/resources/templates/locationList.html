@@ -18,10 +18,9 @@
                         [[${currentDayAndActivityLocationScore.score} == -1 ? 'No data' : ${currentDayAndActivityLocationScore.score}]]
                     </span>
             </a>
-            <button class="tap-bare px-3 js-delete-location"
+            <button class="tap-bare px-3"
                     type="button"
                     th:classappend="${#strings.toLowerCase(currentDayAndActivityLocationScore.location).equals(#strings.toLowerCase(currentSelection.location)) ? '' : 'text-body-secondary'}"
-                    th:attr="data-location=${currentDayAndActivityLocationScore.location}"
                     th:data-view="${currentDayAndActivityLocationScore.location}"
                     th:aria-label="'View weather data for ' + ${currentDayAndActivityLocationScore.location}"
                     title = "View weather data">
@@ -30,7 +29,6 @@
             <button class="tap-bare px-3 js-delete-location"
                     type="button"
                     th:classappend="${#strings.toLowerCase(currentDayAndActivityLocationScore.location).equals(#strings.toLowerCase(currentSelection.location)) ? '' : 'text-body-secondary'}"
-                    th:attr="data-location=${currentDayAndActivityLocationScore.location}"
                     th:data-delete="${currentDayAndActivityLocationScore.location}"
                     th:aria-label="'Remove ' + ${currentDayAndActivityLocationScore.location}">
                 ×
