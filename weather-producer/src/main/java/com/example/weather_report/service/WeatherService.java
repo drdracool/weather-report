@@ -13,10 +13,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.UUID;
+import java.time.format.TextStyle;
+import java.util.*;
 
 @Service
 public class WeatherService {
@@ -73,10 +71,8 @@ public class WeatherService {
     private HourlyPreview convertHourlyWeatherToPreview(HourlyWeatherObject weather, String zoneId) {
         HourlyWeatherValues value = weather.getValues();
         ZonedDateTime zonedDateTime = convertUTCTimeToLocalTime(weather.getTime(), zoneId);
-        Date date = Date.from(zonedDateTime.toInstant());
         int hour = zonedDateTime.getHour();
         return new HourlyPreview(
-                date,
                 hour,
                 value.getTemperature(),
                 value.getPrecipitationProbability(),
@@ -86,14 +82,20 @@ public class WeatherService {
 
     private DailyPreview convertDailyWeatherToPreview(DailyWeatherObject weather, String zoneId) {
         DailyWeatherValues value = weather.getValues();
+        ZonedDateTime zonedDateTime = convertUTCTimeToLocalTime(weather.getTime(), zoneId);
+        String day = zonedDateTime.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+        String date = String.valueOf(zonedDateTime.getDayOfMonth());
+        ZonedDateTime sunrise = convertUTCTimeToLocalTime(value.getSunriseTime(), zoneId);
+        ZonedDateTime sunset = convertUTCTimeToLocalTime(value.getSunsetTime(), zoneId);
+        System.out.println("sunrise.getHour() + \":\" + sunrise.getMinute(): " + sunrise.getHour() + ":" + sunrise.getMinute());
         return new DailyPreview(
-                convertUTCTimeToLocalTime(weather.getTime(), zoneId),
+                date + " " + day,
                 value.getTemperatureMax(),
                 value.getTemperatureMin(),
                 value.getPrecipitationProbabilityMax(),
                 value.getUvIndexMax(),
-                convertUTCTimeToLocalTime(value.getSunriseTime(), zoneId),
-                convertUTCTimeToLocalTime(value.getSunsetTime(), zoneId),
+                sunrise.getHour() + ":" + sunrise.getMinute(),
+                sunset.getHour() + ":" + sunset.getMinute(),
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 

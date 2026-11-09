@@ -84,10 +84,11 @@
     padding-bottom: 6px;
 }
 .hr-card {
-    flex: 0 0 88px;
+    flex: 0 0 100px;
     background: var(--page, #f4f1ea);
     border-radius: 8px;
     padding: 10px 6px;
     text-align: center;
     font-size: 13px;
+    height: 140px;
 }

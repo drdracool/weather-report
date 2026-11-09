@@ -1,14 +1,12 @@
 package com.example.core.model.dtos;
 
-import java.time.ZonedDateTime;
-
 public record DailyPreview(
-        ZonedDateTime time,
+        String timeLabel,
         double temperatureMax,
         double temperatureMin,
         double precipitationProbabilityMax,
         int uvIndexMax,
-        ZonedDateTime sunriseTime,
-        ZonedDateTime sunsetTime,
+        String sunriseTime,
+        String sunsetTime,
         String weatherCodeDescription
 ) {}

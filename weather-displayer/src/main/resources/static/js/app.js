@@ -32,13 +32,14 @@
     }
 
     async function openModal(name, from) {
+        console.log("open model called");
         const id = ++requestId;
         mount(from);
         sheet.innerHTML = LOADING_HTML;
         sheet.focus();
 
         try {
-            const res = await fetch(`/weather?name=${encodeURIComponent(name)}`);
+            const res = await fetch(`/getWeatherPreview?name=${encodeURIComponent(name)}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const html = await res.text();
             if (id !== requestId) return;

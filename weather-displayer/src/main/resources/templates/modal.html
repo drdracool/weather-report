@@ -40,7 +40,7 @@
         </div>
     </div>
     <div class="bg-primary text-white rounded-3 p-4 d-flex flex-wrap align-items-center gap-4">
-        <div class="font-display hero-score" style="font-size:96px">[[${weather.realTimePreview.temperature}]]°</div>
+        <div class="font-display hero-score" style="font-size:96px">[[${#numbers.formatDecimal(weather.realTimePreview.temperature, 1, 1)}]]°</div>
         <div>
             <div class="fs-3 fw-bold">[[${weather.realTimePreview.weatherCodeDescription}]]</div>
             <div class="opacity-90">
@@ -78,6 +78,34 @@
             </div>
         </div>
     </div>
+    <section class="bg-white rounded-3 p-4">
+        <div class="label-caps text-body-secondary mb-3">Next 24 hours</div>
+        <div class="hr-scroll">
+            <div class="hr-card" th:each="h : ${weather.hourlyPreview}">
+                <div class="text-body-secondary">[[${h.hour} < 10 ? 0]][[${h.hour}]] : 00</div>
+                <div class="my-1" style="min-height:34px">[[${h.weatherCodeDescription}]]</div>
+                <div class="font-display fs-3 lh-1">[[${#numbers.formatInteger(h.temperature, 1)}]]°</div>
+                <div class="text-body-secondary mt-1">[[${#numbers.formatInteger(h.precipitationProbability, 1)}]] % · [[${h.windSpeed}]] m/s</div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="label-caps text-body-secondary mb-2">Next 6 days</div>
+        <div class="row g-2">
+            <div th:each="d : ${weather.dailyPreview}" class="col-6 col-md-4 col-xl-2">
+                <div class="stat-tile h-100 text-13">
+                    <div class="fw-bold fs-6">[[${d.timeLabel}]]</div>
+                    <div>[[${d.weatherCodeDescription}]]</div>
+                    <div class="font-display fs-2 lh-1 my-1">[[${#numbers.formatInteger(d.temperatureMax, 1)}]]° <span
+                            class="text-body-secondary fs-4">[[${#numbers.formatInteger(d.temperatureMin, 1)}]]°</span></div>
+                    <div class="text-body-secondary">
+                        [[${#numbers.formatInteger(d.precipitationProbabilityMax, 1)}]] % rain · UV [[${d.uvIndexMax}]]
+                        <br>☀ [[${d.sunriseTime}]] – [[${d.sunsetTime}]]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 </body>
 </html>

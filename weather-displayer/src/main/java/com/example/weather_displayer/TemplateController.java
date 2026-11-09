@@ -37,9 +37,9 @@ public class TemplateController {
         return "index";
     }
 
-    @GetMapping("/weather")
-    public String searchLocation(@RequestParam String name, Model model) {
-        System.out.println("/locations called: " + name);
+    @GetMapping("/getWeatherPreview")
+    public String getWeatherPreview(@RequestParam String name, Model model) {
+        System.out.println("/getWeatherPreview called: " + name);
         name = normalize(name);
         model.addAttribute("query", name);
 
@@ -49,6 +49,7 @@ public class TemplateController {
             model.addAttribute("alreadyAdded", weatherDisplayService.alreadyAdded(name));
         } catch (Exception e) {
             System.out.println("weather lookup failed for " + name);
+            System.out.println(e);
             model.addAttribute("error", "NOT_FOUND");
             return "modal :: modal-error";
         }

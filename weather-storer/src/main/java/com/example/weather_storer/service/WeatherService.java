@@ -70,6 +70,7 @@ public class WeatherService {
             ResponseEntity<PreviewWeatherData> response = restTemplate.exchange("http://localhost:8080/getWeatherPreview", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {});
             return response.getBody();
         } catch (HttpStatusCodeException e) {
+            System.out.println(e);
             throw new ResponseStatusException(NOT_FOUND, "Location not found");
         }
     }

@@ -56,6 +56,7 @@ public class WeatherApiService {
             assert response.getBody() != null;
             return response.getBody();
         } catch (HttpStatusCodeException e) {
+            System.out.println(e);
            throw new ResponseStatusException(NOT_FOUND, "Location not found");
         }
     }
@@ -68,6 +69,7 @@ public class WeatherApiService {
             assert response.getBody() != null;
             return response.getBody();
         } catch (HttpStatusCodeException e) {
+            System.out.println(e);
             throw new ResponseStatusException(NOT_FOUND, "Location not found");
         }
     }
