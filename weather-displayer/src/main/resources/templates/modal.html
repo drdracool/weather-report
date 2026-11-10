@@ -32,7 +32,8 @@
         </div>
         <div class="d-flex gap-2">
             <button th:if="${!alreadyAdded}" data-add class="btn btn-primary"
-                    th:data-name="${weather.name}">
+                    th:data-name="${query}"
+                    th:data-zoneid="${weather.zoneId}">
                 ＋ Add to my list
             </button>
             <button class="btn btn-light" data-close>Close</button>

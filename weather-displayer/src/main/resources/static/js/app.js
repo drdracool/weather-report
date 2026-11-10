@@ -67,10 +67,10 @@
         if (name) openModal(name, searchBtn);
     }
 
-    async function addLocation(name) {
+    async function addLocation(name, zoneId) {
         const res = await fetch('/locations', {
             method: 'POST',
-            body: new URLSearchParams({ name }),
+            body: new URLSearchParams({ name, zoneId }),
         });
         if (res.ok) redirectOrReload(res);
         else closeModal();
@@ -102,7 +102,7 @@
 
     root.addEventListener("click", (e) => {
         const add = e.target.closest("[data-add]");
-        if (add) return addLocation(add.dataset.name);
+        if (add) return addLocation(add.dataset.name, add.dataset.zoneid);
         if (e.target.closest("[data-close]")) {
             const wasError = Boolean(root.querySelector('[role="alert"]'));
             closeModal();

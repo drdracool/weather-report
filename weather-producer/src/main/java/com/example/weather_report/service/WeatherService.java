@@ -27,13 +27,14 @@ public class WeatherService {
     private List<TargetLocationObject> targetLocationList = new ArrayList<>();
 
     public void handleNewLocationList(List<String> newLocationList) {
+        System.out.println("received new locations: " + newLocationList);
         for (String location : newLocationList) {
             if (targetLocationList.stream().noneMatch(targetLocationObject -> targetLocationObject.getLocation().equals(location))) {
                 TargetLocationObject locationObject = new TargetLocationObject(location);
                 targetLocationList.add(locationObject);
             }
         }
-        sendWeatherMessage(targetLocationList);
+
         System.out.println("new target location list: " + targetLocationList);
     }
 
@@ -49,6 +50,7 @@ public class WeatherService {
         List<DailyWeatherObject> dailyWeatherObjects = forecastData.getTimelines().getDaily();
         List<HourlyWeatherObject> hourlyWeatherObjects = forecastData.getTimelines().getHourly();
         return new PreviewWeatherData(location,
+                zoneId,
                 name,
                 convertRealtimeWeatherToPreview(realtimeData),
                 hourlyWeatherObjects.stream().limit(24).map(hourlyWeatherObject -> convertHourlyWeatherToPreview(hourlyWeatherObject, zoneId)).toList(),
@@ -87,7 +89,6 @@ public class WeatherService {
         String date = String.valueOf(zonedDateTime.getDayOfMonth());
         ZonedDateTime sunrise = convertUTCTimeToLocalTime(value.getSunriseTime(), zoneId);
         ZonedDateTime sunset = convertUTCTimeToLocalTime(value.getSunsetTime(), zoneId);
-        System.out.println("sunrise.getHour() + \":\" + sunrise.getMinute(): " + sunrise.getHour() + ":" + sunrise.getMinute());
         return new DailyPreview(
                 date + " " + day,
                 value.getTemperatureMax(),
@@ -99,10 +100,12 @@ public class WeatherService {
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
-    public void sendWeatherMessage(List<TargetLocationObject> locations) {
-        for (var location : locations) {
-            kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), buildWeatherKafkaMessage(location));
-        }
+    public void sendWeatherMessage(TargetLocationObject location) {
+        kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), buildWeatherKafkaMessage(location));
+    }
+
+    public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
+        return buildWeatherKafkaMessage(new TargetLocationObject(location, zoneId));
     }
 
     public WeatherKafkaMessage buildWeatherKafkaMessage(TargetLocationObject location) {
@@ -129,6 +132,7 @@ public class WeatherService {
     }
 
     private LocalDate convertUTCTimeToLocalDate(String time, String zoneId) {
+        System.out.println("zoneId: " + zoneId);
         return LocalDate.ofInstant(Instant.parse(time), ZoneId.of(zoneId));
     }
 
@@ -137,7 +141,7 @@ public class WeatherService {
         int hour = zonedDateTime.getHour();
 
         return new HourlyWeatherDTO(locationObject.getLocation(),
-                name,
+                stripName(name),
                 convertUTCTimeToLocalDate(time, locationObject.getZoneId()),
                 hour,
                 data.getTemperature(),
@@ -153,7 +157,7 @@ public class WeatherService {
 
     private DailyWeatherDTO convertApiModelToDailyDTO(TargetLocationObject locationObject, String name, String time, DailyWeatherValues data) {
         return new DailyWeatherDTO(locationObject.getLocation(),
-                name,
+                stripName(name),
                 convertUTCTimeToLocalDate(time, locationObject.getZoneId()),
                 data.getTemperatureMax(),
                 data.getTemperatureMin(),
@@ -165,6 +169,11 @@ public class WeatherService {
                 data.getUvIndexMax(),
                 data.getWeatherCodeMax(),
                 getWeatherCodeDescription(data.getWeatherCodeMax()));
+    }
+
+    private String stripName(String name) {
+        String[] parts = name.split(",");
+        return parts[0] + ", " + parts[parts.length - 1];
     }
 
     private String getWeatherCodeDescription(Integer code) {

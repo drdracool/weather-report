@@ -1,6 +1,7 @@
 package com.example.weather_report;
 
 import com.example.core.model.dtos.PreviewWeatherData;
+import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_report.model.forcastApiModels.WeatherAPIModel;
 import com.example.weather_report.service.WeatherApiService;
 import com.example.weather_report.service.WeatherService;
@@ -24,5 +25,11 @@ public class WeatherController {
     @GetMapping("/getWeatherPreview")
     public PreviewWeatherData getWeatherPreview(@RequestHeader("location") String location) {
         return weatherService.getWeatherPreview(location);
+    }
+
+    @GetMapping("/getInitialWeatherData")
+    public WeatherKafkaMessage getInitialWeatherData(@RequestHeader("location") String location, @RequestHeader("zoneId") String zoneId) {
+        System.out.println("controller zoneId: " + zoneId);
+        return weatherService.getInitialWeatherData(location, zoneId);
     }
 }

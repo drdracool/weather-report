@@ -2,10 +2,13 @@ package com.example.weather_displayer;
 
 
 import com.example.core.model.dtos.PreviewWeatherData;
+import com.example.weather_displayer.model.Activity;
 import com.example.weather_displayer.model.LocationForm;
 import com.example.weather_displayer.model.calculateHelper.CurrentSelection;
+import com.example.weather_displayer.service.WeatherCalculationService;
 import com.example.weather_displayer.service.WeatherDisplayService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,6 +25,9 @@ public class TemplateController {
     @Autowired
     WeatherDisplayService weatherDisplayService;
 
+    @Autowired
+    WeatherCalculationService weatherCalculationService;
+
     private static final String REDIRECT_HEADER = "X-Redirect";
     private static final String NOT_FOUND = "NOT_FOUND";
 
@@ -32,7 +38,7 @@ public class TemplateController {
                         @RequestParam(required = false) Integer currentHour,
                         Model model) {
         System.out.println("index called");
-        weatherDisplayService.setSelection(location, activity, currentDay, currentHour);
+        weatherCalculationService.setSelection(location, activity, currentDay, currentHour);
         populateModel(model);
         return "index";
     }
@@ -54,6 +60,14 @@ public class TemplateController {
             return "modal :: modal-error";
         }
         return "modal :: modal";
+    }
+
+    @PostMapping("/locations")
+    public ResponseEntity<Void> addLocation(@RequestParam String name, @RequestParam String zoneId, Model model) {
+        System.out.println("zoneId in template controller: " + zoneId);
+        String location = normalize(name);
+        weatherCalculationService.addNewLocation(location, zoneId);
+        return ResponseEntity.ok().header(REDIRECT_HEADER, url(weatherCalculationService.getCurrentSelection(), location)).build();
     }
 
 //    @DeleteMapping("/locations")

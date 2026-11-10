@@ -37,15 +37,6 @@ public class WeatherDisplayService {
          return weatherCalculationService.getWeatherPreview(location);
     }
 
-    public void setSelection(String location, String activity, Integer currentDay, Integer currentHour) {
-        if (location != null) weatherCalculationService.getCurrentSelection().setLocation(location);
-        if (activity != null) weatherCalculationService.getCurrentSelection().setActivity(Activity.valueOf(activity));
-        if (currentDay != null) weatherCalculationService.getCurrentSelection().setCurrentDay(currentDay);
-        if (currentHour != null) weatherCalculationService.getCurrentSelection().setCurrentHour(currentHour);
-        System.out.println("new selected location: " + weatherCalculationService.getCurrentSelection().getLocation());
-        weatherCalculationService.recalculateHourlyScores();
-    }
-
     public String getHourlyScoreCalculationEquation() {
         Map<WeatherField, WeatherSubScoreInfo> weatherSubScoreInfoMap = getWeatherSubScoreInfoMap();
         CurrentHourScore currentHourScore = getCurrentHourScore();

@@ -3,6 +3,7 @@ package com.example.weather_storer;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.core.model.dtos.PreviewWeatherData;
+import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_storer.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -42,5 +43,10 @@ public class WeatherStorerController {
     @GetMapping("/getWeatherPreview")
     public PreviewWeatherData getWeatherPreview (@RequestHeader("location") String location) {
         return weatherService.getWeatherPreview(location);
+    }
+
+    @GetMapping("/addNewLocation")
+    public List<DailyWeatherDTO> addNewLocation(@RequestHeader("location") String location, @RequestHeader("zoneId") String zoneId) {
+        return weatherService.addNewLocation(location, zoneId);
     }
 }

@@ -8,6 +8,11 @@ public class TargetLocationObject {
         this.location = location;
     }
 
+    public TargetLocationObject(String location, String zoneId) {
+        this.location = location;
+        this.zoneId = zoneId;
+    }
+
     public String getLocation() {
         return location;
     }

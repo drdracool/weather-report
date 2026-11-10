@@ -21,12 +21,9 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static org.springframework.http.HttpStatus.*;
 
 @Service
 @Transactional
@@ -40,14 +37,30 @@ public class WeatherService {
     @Autowired
     private SubscriptionKafkaProducer subscriptionKafkaProducer;
 
-    private final List<String> targetLocationList = List.of("tokyo");
-//    private final List<String> targetLocationList = List.of("vienna", "shanghai", "tokyo");
+    private final List<String> targetLocationList = new ArrayList<>();
+//    private List<String> targetLocationList = List.of("vienna", "shanghai", "tokyo");
 
     @PostConstruct
     private void initialize() {
+        targetLocationList.add("tokyo");
         LocationList list = new LocationList(targetLocationList);
         System.out.println("sending target location list: " + targetLocationList);
         subscriptionKafkaProducer.sendMessage(list);
+    }
+
+    public List<DailyWeatherDTO> addNewLocation(String location, String zoneId) {
+        String normalized = location.trim().toLowerCase(Locale.ROOT);
+        if (targetLocationList.stream().anyMatch(t -> {return t.equals(normalized);})) {
+            throw new ResponseStatusException(CONFLICT, "This location already exists");
+        }
+
+        subscriptionKafkaProducer.sendMessage(new LocationList(List.of(location)));
+
+        WeatherKafkaMessage weatherKafkaMessage = getInitialWeatherData(location, zoneId);
+        upsertWeather(weatherKafkaMessage);
+
+        targetLocationList.add(location);
+        return getLocationDailyWeather(location);
     }
 
     public void upsertWeather(WeatherKafkaMessage message) {
@@ -59,6 +72,20 @@ public class WeatherService {
         hourlyWeatherRepository.deleteByLocation(message.location());
         for (var hourlyWeather : message.hourly()) {
             saveHourlyWeatherData(hourlyWeather);
+        }
+    }
+
+    public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("location", location);
+        headers.set("zoneId", zoneId);
+        try {
+            ResponseEntity<WeatherKafkaMessage> response = restTemplate.exchange("http://localhost:8080/getInitialWeatherData", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {});
+            return response.getBody();
+        } catch (HttpStatusCodeException e) {
+            System.out.println(e);
+            throw new ResponseStatusException(INTERNAL_SERVER_ERROR, "Failed to get initial data");
         }
     }
 
@@ -112,11 +139,6 @@ public class WeatherService {
 
         );
         hourlyWeatherRepository.save(entity);
-    }
-
-    private String stripName(String name) {
-        String[] parts = name.split(",");
-        return parts[0] + ", " + parts[parts.length - 1];
     }
 
     public List<DailyWeatherDTO> getLocationDailyWeather(String location) {

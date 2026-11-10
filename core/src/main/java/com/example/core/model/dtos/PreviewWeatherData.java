@@ -4,6 +4,7 @@ import java.util.List;
 
 public record PreviewWeatherData (
         String location,
+        String zoneId,
         String name,
         RealtimePreview realTimePreview,
         List<HourlyPreview> hourlyPreview,

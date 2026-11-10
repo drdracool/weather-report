@@ -26,6 +26,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
+import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
@@ -42,9 +43,37 @@ public class WeatherCalculationService {
     public WeatherCalculationService(ResourceLoader resourceLoader) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         ratingSystem = objectMapper.readValue(resourceLoader.getResource("classpath:weather-rating-system.json").getFile(), RatingSystem.class);
+
         getAllDailyWeatherFromStorerAndCalculate();
-        currentSelection = new CurrentSelection(allLocationAllDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, LocalDateTime.now().getHour());
+        currentSelection = new CurrentSelection(allLocationAllDayScores.keySet().stream().findFirst().orElse(null), Activity.WALKING, 0, -1);
         recalculateHourlyScores();
+    }
+
+    public void setSelection(String location, String activity, Integer currentDay, Integer currentHour) {
+        System.out.println("setting selections");
+        if (location != null) currentSelection.setLocation(location);
+        if (activity != null) currentSelection.setActivity(Activity.valueOf(activity));
+        if (currentDay != null) currentSelection.setCurrentDay(currentDay);
+        if (currentHour != null) currentSelection.setCurrentHour(currentHour);
+        recalculateHourlyScores();
+    }
+
+    public void addNewLocation(String location, String zoneId) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("location", location);
+        headers.set("zoneId", zoneId);
+        try {
+            ResponseEntity<List<DailyWeatherDTO>> response = restTemplate.exchange("http://localhost:8081/addNewLocation", HttpMethod.GET, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+            });
+            assert response.getBody() != null;
+            calculateAllDaysScoreForOneLocation(location, response.getBody());
+        } catch (HttpStatusCodeException e) {
+            System.out.println(e);
+            throw new ResponseStatusException(INTERNAL_SERVER_ERROR, "Cannot add new location");
+        }
+        setSelection(location, String.valueOf(Activity.WALKING), 0, -1);
+        System.out.println("set new selected location: " + location);
     }
 
     public PreviewWeatherData getWeatherPreview(String location) {
@@ -61,8 +90,8 @@ public class WeatherCalculationService {
     }
 
     public void recalculateHourlyScores() {
-        System.out.println("recalculateHourlyScores");
         hourlyScores = calculateHourlyWeatherScores();
+        if (currentSelection.getCurrentHour() == -1) currentSelection.setCurrentHour(hourlyScores.getFirst().hour());
         hourlyScore = calculateCurrentHourScore();
     }
 
@@ -181,6 +210,7 @@ public class WeatherCalculationService {
 
     public void getAllDailyWeatherFromStorerAndCalculate(){
         Map<String, List<DailyWeatherDTO>> allLocationDailyWeatherMap = getDailyWeatherData();
+        System.out.println("allLocationDailyWeatherMap: " + allLocationDailyWeatherMap.size());
         assert allLocationDailyWeatherMap != null;
         for (var locationDailyWeather : allLocationDailyWeatherMap.entrySet()) {
             calculateAllDaysScoreForOneLocation(locationDailyWeather.getKey(), locationDailyWeather.getValue());
@@ -195,6 +225,8 @@ public class WeatherCalculationService {
     }
 
     private void calculateAllDaysScoreForOneLocation(String location, List<DailyWeatherDTO> locationAllDaysWeather) {
+        System.out.println("location: " + location);
+        System.out.println("locationAllDaysWeather: " + locationAllDaysWeather.size());
         List<DailyActivitiesScore> dailyActivitiesScoreList = new ArrayList<>();
         for (var dailyWeather : locationAllDaysWeather) {
             Map<Activity, ActivityScoreObject> dailyScore = calculateAllActivityScores(dailyWeather);
