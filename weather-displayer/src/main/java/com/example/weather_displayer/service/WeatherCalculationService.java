@@ -58,6 +58,22 @@ public class WeatherCalculationService {
         recalculateHourlyScores();
     }
 
+    public void deleteLocation(String location) {
+        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("location", location);
+        try {
+            restTemplate.exchange("http://localhost:8081/deleteLocation", HttpMethod.DELETE, new HttpEntity<>(headers), new ParameterizedTypeReference<>() {
+            });
+            System.out.println("before deleting: " + allLocationAllDayScores.size());
+            allLocationAllDayScores.remove(location);
+            System.out.println("after deleting: " + allLocationAllDayScores.size());
+        } catch (HttpStatusCodeException e) {
+            System.out.println(e);
+            throw new ResponseStatusException(INTERNAL_SERVER_ERROR, "Cannot delete location");
+        }
+    }
+
     public void addNewLocation(String location, String zoneId) {
         RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
@@ -211,7 +227,6 @@ public class WeatherCalculationService {
     public void getAllDailyWeatherFromStorerAndCalculate(){
         Map<String, List<DailyWeatherDTO>> allLocationDailyWeatherMap = getDailyWeatherData();
         System.out.println("allLocationDailyWeatherMap: " + allLocationDailyWeatherMap.size());
-        assert allLocationDailyWeatherMap != null;
         for (var locationDailyWeather : allLocationDailyWeatherMap.entrySet()) {
             calculateAllDaysScoreForOneLocation(locationDailyWeather.getKey(), locationDailyWeather.getValue());
         }

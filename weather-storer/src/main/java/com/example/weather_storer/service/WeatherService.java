@@ -43,9 +43,17 @@ public class WeatherService {
     @PostConstruct
     private void initialize() {
         targetLocationList.add("tokyo");
+        targetLocationList.add("vienna");
+        targetLocationList.add("shanghai");
         LocationList list = new LocationList(targetLocationList);
         System.out.println("sending target location list: " + targetLocationList);
         subscriptionKafkaProducer.sendMessage(list);
+    }
+
+    public void deleteLocation(String location) {
+        targetLocationList.removeIf(l -> {return l.equals(location);});
+        hourlyWeatherRepository.deleteByLocation(location);
+        dailyWeatherRepository.deleteByLocation(location);
     }
 
     public List<DailyWeatherDTO> addNewLocation(String location, String zoneId) {

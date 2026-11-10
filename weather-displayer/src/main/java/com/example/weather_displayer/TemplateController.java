@@ -56,7 +56,7 @@ public class TemplateController {
         } catch (Exception e) {
             System.out.println("weather lookup failed for " + name);
             System.out.println(e);
-            model.addAttribute("error", "NOT_FOUND");
+            model.addAttribute("error", NOT_FOUND);
             return "modal :: modal-error";
         }
         return "modal :: modal";
@@ -67,29 +67,32 @@ public class TemplateController {
         System.out.println("zoneId in template controller: " + zoneId);
         String location = normalize(name);
         weatherCalculationService.addNewLocation(location, zoneId);
-        return ResponseEntity.ok().header(REDIRECT_HEADER, url(weatherCalculationService.getCurrentSelection(), location)).build();
+        return redirectTo(url(weatherCalculationService.getCurrentSelection(), location));
     }
 
-//    @DeleteMapping("/locations")
-//    public ResponseEntity<Void> deleteLocation(@RequestParam String name) {
-//        System.out.println("received delete request: " + name);
-//        name = normalize(name);
-//        List<String> before = new ArrayList<>(weatherDisplayService.getAllCities());
-//        String next = nextLocationAfterDelete(before, name);
-//        System.out.println("next: " + next);
-//
-//        boolean wasSelected = name.equals(weatherDisplayService.getCurrentSelection().getLocation());
-//        System.out.println("weatherDisplayService.getCurrentSelection().getLocation(): " + weatherDisplayService.getCurrentSelection().getLocation());
-//        System.out.println("wasSelected: " + wasSelected);
-////        delete
-//
-//        if (wasSelected) {
-//            String url = "/?location=tokyo&activity=WALKING&currentDay=0&currentHour=11";
-//            return ResponseEntity.ok().header("X-Redirect", url).build();
-//        }
-//
-//        return ResponseEntity.ok().build();
-//    }
+    @DeleteMapping("/locations")
+    public ResponseEntity<Void> deleteLocation(@RequestParam String name) {
+        System.out.println("received delete request: " + name);
+        name = normalize(name);
+        List<String> before = new ArrayList<>(weatherDisplayService.getAllCities());
+        String next = nextLocationAfterDelete(before, name);
+        System.out.println("next: " + next);
+
+        boolean wasSelected = name.equals(weatherCalculationService.getCurrentSelection().getLocation());
+        System.out.println("wasSelected: " + wasSelected);
+
+        weatherCalculationService.deleteLocation(name);
+
+        if (!wasSelected) {
+            return ResponseEntity.ok().build();
+        }
+        return redirectTo(next == null ? "/" : url(weatherCalculationService.getCurrentSelection(), next));
+    }
+
+    private ResponseEntity<Void> redirectTo(String url) {
+        return ResponseEntity.ok().header(REDIRECT_HEADER, url).build();
+    }
+
 
     private String nextLocationAfterDelete(List<String> before, String deleted) {
         int index = before.indexOf(deleted);
@@ -102,7 +105,7 @@ public class TemplateController {
 
     private void populateModel(Model model) {
         model.addAttribute("allCities", weatherDisplayService.getAllCities());
-        model.addAttribute("currentSelection", weatherDisplayService.getCurrentSelection());
+        model.addAttribute("currentSelection", weatherCalculationService.getCurrentSelection());
         model.addAttribute("currentSelectionDetailedInfo", weatherDisplayService.getCurrentSelectionDetailedInfo());
 
         model.addAttribute("locationForm", new LocationForm());

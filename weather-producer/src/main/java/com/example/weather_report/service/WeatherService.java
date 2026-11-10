@@ -32,10 +32,9 @@ public class WeatherService {
             if (targetLocationList.stream().noneMatch(targetLocationObject -> targetLocationObject.getLocation().equals(location))) {
                 TargetLocationObject locationObject = new TargetLocationObject(location);
                 targetLocationList.add(locationObject);
+                sendWeatherMessage(locationObject);
             }
         }
-
-        System.out.println("new target location list: " + targetLocationList);
     }
 
     public PreviewWeatherData getWeatherPreview(String location) {
