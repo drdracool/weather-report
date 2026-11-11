@@ -131,7 +131,6 @@ public class WeatherService {
     }
 
     private LocalDate convertUTCTimeToLocalDate(String time, String zoneId) {
-        System.out.println("zoneId: " + zoneId);
         return LocalDate.ofInstant(Instant.parse(time), ZoneId.of(zoneId));
     }
 
