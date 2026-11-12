@@ -7,6 +7,7 @@ import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_storer.entity.DailyWeatherEntity;
 import com.example.weather_storer.entity.HourlyWeatherEntity;
+import com.example.weather_storer.exception.BrokenWeatherDataFromKafkaException;
 import com.example.weather_storer.repository.DailyWeatherRepository;
 import com.example.weather_storer.repository.HourlyWeatherRepository;
 import jakarta.annotation.PostConstruct;
@@ -43,7 +44,7 @@ public class WeatherService {
     @PostConstruct
     private void initialize() {
         targetLocationList.add("tokyo");
-        targetLocationList.add("vienna");
+        targetLocationList.add("viennahzarw");
         targetLocationList.add("shanghai");
         LocationList list = new LocationList(targetLocationList);
         System.out.println("sending target location list: " + targetLocationList);
@@ -111,22 +112,22 @@ public class WeatherService {
     }
 
     private void saveDailyWeatherData(DailyWeatherDTO weather) {
-        DailyWeatherEntity entity = new DailyWeatherEntity(
-                weather.location(),
-                weather.name(),
-                weather.time(),
-                weather.temperatureMax(),
-                weather.temperatureMin(),
-                weather.temperatureApparentAvg(),
-                weather.windSpeedMax(),
-                weather.windGustMax(),
-                weather.precipitationProbabilityMax(),
-                weather.rainIntensityMax(),
-                weather.uvIndexMax(),
-                weather.weatherCodeMax(),
-                weather.weatherCodeDescription()
-        );
-        dailyWeatherRepository.save(entity);
+            DailyWeatherEntity entity = new DailyWeatherEntity(
+                    weather.location(),
+                    weather.name(),
+                    weather.time(),
+                    weather.temperatureMax(),
+                    weather.temperatureMin(),
+                    weather.temperatureApparentAvg(),
+                    weather.windSpeedMax(),
+                    weather.windGustMax(),
+                    weather.precipitationProbabilityMax(),
+                    weather.rainIntensityMax(),
+                    weather.uvIndexMax(),
+                    weather.weatherCodeMax(),
+                    weather.weatherCodeDescription()
+            );
+            dailyWeatherRepository.save(entity);
     }
 
     private void saveHourlyWeatherData(HourlyWeatherDTO weather) {

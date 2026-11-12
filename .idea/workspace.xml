@@ -5,10 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/exception/BrokenWeatherDataFromKafkaException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_report/WeatherProducerApplicationTests.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-storer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -120,61 +121,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0020080348176876" />
-      <entry key="MS500" value="1.2887714461383961" />
-      <entry key="S2" value="1.7330583785946045" />
-      <entry key="S5" value="1.8831926065014044" />
-      <entry key="S10" value="1.9397832763469482" />
-      <entry key="S30" value="1.9795108631703768" />
-      <entry key="S60" value="1.9901841135300826" />
-      <entry key="M2" value="2.0470671213069638" />
-      <entry key="M5" value="2.911138750788658" />
-      <entry key="M10" value="4.849173117226834" />
-      <entry key="M15" value="7.504078049282162" />
-      <entry key="M30" value="19.188369965170356" />
-      <entry key="H1" value="39.52442160380157" />
-      <entry key="H2" value="59.960045607690304" />
-      <entry key="H4" value="77.83250288626424" />
-      <entry key="D1" value="257.08752098992846" />
-      <entry key="W1" value="1147.8550508983371" />
+      <entry key="MS100" value="1.0000002417467784" />
+      <entry key="MS500" value="1.0474976517625474" />
+      <entry key="S2" value="1.4668399724576564" />
+      <entry key="S5" value="1.7373390389904984" />
+      <entry key="S10" value="1.8589957942117816" />
+      <entry key="S30" value="2.1252743416826103" />
+      <entry key="S60" value="3.07368449609185" />
+      <entry key="M2" value="6.295600837755367" />
+      <entry key="M5" value="14.74658873123872" />
+      <entry key="M10" value="21.085814919264426" />
+      <entry key="M15" value="24.0479810083586" />
+      <entry key="M30" value="28.58112484026351" />
+      <entry key="H1" value="34.64677856305554" />
+      <entry key="H2" value="49.51024194214805" />
+      <entry key="H4" value="77.81286538608252" />
+      <entry key="D1" value="277.6988112851637" />
+      <entry key="W1" value="1182.871199253629" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.920660155923293E-121" />
-      <entry key="S5" value="1.1516907062856716E-48" />
-      <entry key="S10" value="1.4526308970284755E-24" />
-      <entry key="S30" value="1.8335361993133155E-8" />
-      <entry key="S60" value="2.1217085871447683E-4" />
-      <entry key="M2" value="0.02533711948941893" />
-      <entry key="M5" value="0.5617304567248167" />
-      <entry key="M10" value="1.9459069227385724" />
-      <entry key="M15" value="3.6730836490658425" />
-      <entry key="M30" value="10.760740009610462" />
-      <entry key="H1" value="22.94552789139853" />
-      <entry key="H2" value="35.206083338482784" />
-      <entry key="H4" value="46.36492045642892" />
-      <entry key="D1" value="149.78159963694534" />
-      <entry key="W1" value="542.4671884350929" />
+      <entry key="MS500" value="2.3891021439618677E-216" />
+      <entry key="S2" value="1.2644725101650718E-54" />
+      <entry key="S5" value="3.5277145622887138E-22" />
+      <entry key="S10" value="2.944344410264395E-11" />
+      <entry key="S30" value="8.464398748964354E-4" />
+      <entry key="S60" value="0.07915355574644359" />
+      <entry key="M2" value="0.8225216417925606" />
+      <entry key="M5" value="3.435130667049367" />
+      <entry key="M10" value="5.578121354900993" />
+      <entry key="M15" value="6.7175914825001835" />
+      <entry key="M30" value="9.304634801114528" />
+      <entry key="H1" value="13.603584535529466" />
+      <entry key="H2" value="22.132813895310832" />
+      <entry key="H4" value="37.531003072926595" />
+      <entry key="D1" value="150.30345547455036" />
+      <entry key="W1" value="553.300228255289" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.13030822010514026" />
-      <entry key="MS500" value="0.665888592495032" />
-      <entry key="S2" value="1.0611816657099844" />
-      <entry key="S5" value="1.438167544045891" />
-      <entry key="S10" value="1.6712792280054636" />
-      <entry key="S30" value="1.8775050295747235" />
-      <entry key="S60" value="1.937658193000272" />
-      <entry key="M2" value="2.045354407393126" />
-      <entry key="M5" value="3.459990321719995" />
-      <entry key="M10" value="6.7856015969635335" />
-      <entry key="M15" value="11.16733696687189" />
-      <entry key="M30" value="29.936054906005094" />
-      <entry key="H1" value="62.45642578617807" />
-      <entry key="H2" value="95.1558878267885" />
-      <entry key="H4" value="124.19064874020923" />
-      <entry key="D1" value="406.86568357181045" />
-      <entry key="W1" value="1690.3205380399138" />
+      <entry key="MS100" value="0.8585654364415461" />
+      <entry key="MS500" value="0.9751592894084562" />
+      <entry key="S2" value="1.2609054925908496" />
+      <entry key="S5" value="1.5879425187581087" />
+      <entry key="S10" value="1.767539859545892" />
+      <entry key="S30" value="2.0901527034625844" />
+      <entry key="S60" value="3.1299052679611687" />
+      <entry key="M2" value="7.094675069454039" />
+      <entry key="M5" value="18.157780105991197" />
+      <entry key="M10" value="26.646183209793374" />
+      <entry key="M15" value="30.75146894956472" />
+      <entry key="M30" value="37.875347100327836" />
+      <entry key="H1" value="48.24201796424097" />
+      <entry key="H2" value="71.63603745189747" />
+      <entry key="H4" value="115.33796827916939" />
+      <entry key="D1" value="427.9986920924596" />
+      <entry key="W1" value="1736.1696702316349" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -199,6 +200,8 @@
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
     "Gradle.Build weather-report.executor": "Run",
     "Gradle.WeatherDisplayerApplicationTests.executor": "Run",
+    "Gradle.WeatherStorerApplicationTests.producesAndConsumes.executor": "Run",
+    "Gradle.WeatherStorerApplicationTests.publishesOrderEvent.executor": "Run",
     "Gradle.WeatherStorerApplicationTests.shouldReturnTrue.executor": "Run",
     "Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent.executor": "Run",
     "Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
@@ -250,10 +253,64 @@
       <recent name="com.example.weather_displayer.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.WeatherStorerApplicationTests.shouldReturnTrue">
+  <component name="RunManager" selected="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent">
     <configuration name="All" type="CompoundRunConfigurationType">
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
+      <method v="2" />
+    </configuration>
+    <configuration name="WeatherStorerApplicationTests.producesAndConsumes" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":weather-storer:test" />
+            <option value="--tests" />
+            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests.producesAndConsumes&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="WeatherStorerApplicationTests.publishesOrderEvent" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":weather-storer:test" />
+            <option value="--tests" />
+            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests.publishesOrderEvent&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
     <configuration name="WeatherStorerApplicationTests.shouldReturnTrue" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
@@ -283,52 +340,29 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="weather-report [:weather-producer:build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
+        <option name="scriptParameters" value="" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value=":weather-producer:build" />
+            <option value=":weather-storer:test" />
+            <option value="--tests" />
+            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="weather-report [:weather-producer:clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":weather-producer:clean" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
       <GradleProfilingDisabled>false</GradleProfilingDisabled>
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
@@ -345,31 +379,6 @@
         <option name="taskNames">
           <list>
             <option value=":weather-storer:build" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="weather-report [:weather-storer:clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":weather-storer:clean" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -454,11 +463,11 @@
     </configuration>
     <list>
       <item itemvalue="Compound.All" />
+      <item itemvalue="Gradle.WeatherStorerApplicationTests.producesAndConsumes" />
+      <item itemvalue="Gradle.WeatherStorerApplicationTests.publishesOrderEvent" />
       <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldReturnTrue" />
-      <item itemvalue="Gradle.weather-report [:weather-producer:build]" />
-      <item itemvalue="Gradle.weather-report [:weather-producer:clean]" />
       <item itemvalue="Gradle.weather-report [:weather-storer:build]" />
-      <item itemvalue="Gradle.weather-report [:weather-storer:clean]" />
+      <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent" />
       <item itemvalue="Spring Boot.WeatherStorerApplication" />
       <item itemvalue="Spring Boot.WeatherProducerApplication" />
       <item itemvalue="Spring Boot.WeatherDisplayerApplication" />
@@ -466,11 +475,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent" />
+        <item itemvalue="Gradle.WeatherStorerApplicationTests.publishesOrderEvent" />
+        <item itemvalue="Gradle.WeatherStorerApplicationTests.producesAndConsumes" />
         <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldReturnTrue" />
         <item itemvalue="Gradle.weather-report [:weather-storer:build]" />
-        <item itemvalue="Gradle.weather-report [:weather-storer:clean]" />
-        <item itemvalue="Gradle.weather-report [:weather-producer:build]" />
-        <item itemvalue="Gradle.weather-report [:weather-producer:clean]" />
       </list>
     </recent_temporary>
   </component>

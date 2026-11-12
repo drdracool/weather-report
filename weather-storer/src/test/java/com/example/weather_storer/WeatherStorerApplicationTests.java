@@ -3,12 +3,27 @@ package com.example.weather_storer;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.core.model.dtos.WeatherKafkaMessage;
+import com.example.weather_storer.repository.DailyWeatherRepository;
 import com.example.weather_storer.service.WeatherService;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.Producer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.junit.jupiter.Container;
@@ -16,73 +31,70 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.shaded.org.awaitility.Awaitility;
+import org.testcontainers.utility.DockerImageName;
 
 import java.time.Duration;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+
 
 @SpringBootTest
-//@Testcontainers
+@Testcontainers
 class WeatherStorerApplicationTests {
-//	@Container
-//    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18")
-//			.withDatabaseName("integration-tests-db")
-//			.withUsername("sa")
-//			.withPassword("sa");
-//
-//	@Container
-//	static KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.8.0");
-//
-//
-//	@DynamicPropertySource
-//	static void configureProperties(DynamicPropertyRegistry registry) {
-//		registry.add("spring.datasource.url", postgres::getJdbcUrl);
-//		registry.add("spring.datasource.username", postgres::getUsername);
-//		registry.add("spring.datasource.password", postgres::getPassword);
-//		registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
-//	}
-//
-//	@Autowired
-//	private WeatherService weatherService;
+	String NORMAL_KAFKA_MESSAGE="{\"location\":\"vienna\",\"daily\":[{\"location\":\"vienna\",\"name\":\"Wien,Österreich\",\"time\":\"2026-11-12\",\"temperatureMax\":8.85,\"temperatureMin\":5.97,\"temperatureApparentAvg\":7.5,\"windSpeedMax\":7.1,\"windGustMax\":14.6,\"precipitationProbabilityMax\":80.0,\"rainIntensityMax\":2.51,\"uvIndexMax\":1,\"weatherCodeMax\":4200,\"weatherCodeDescription\":\"LightRain\"}],\"hourly\":[{\"location\":\"vienna\",\"name\":\"Wien,Österreich\",\"date\":\"2026-11-12\",\"hour\":16,\"temperature\":7.54,\"temperatureApparent\":7.5,\"precipitationProbability\":0.0,\"windSpeed\":2.5,\"rainIntensity\":0.0,\"windGust\":5.3,\"uvIndex\":0,\"weatherCode\":1001,\"weatherCodeDescription\":\"Cloudy\"}]}";
+	String BROKEN_KAFKA_MESSAGE="{\"location\":\"vienna\",\"daily\":[{\"name\":\"Wien,Österreich\",\"time\":\"2026-11-12\",\"temperatureMax\":8.85,\"temperatureMin\":5.97,\"temperatureApparentAvg\":7.5,\"windSpeedMax\":7.1,\"windGustMax\":14.6,\"precipitationProbabilityMax\":80.0,\"rainIntensityMax\":2.51,\"uvIndexMax\":1,\"weatherCodeMax\":4200,\"weatherCodeDescription\":\"LightRain\"}],\"hourly\":[{\"location\":\"vienna\",\"name\":\"Wien,Österreich\",\"date\":\"2026-11-12\",\"hour\":16,\"temperature\":7.54,\"temperatureApparent\":7.5,\"precipitationProbability\":0.0,\"windSpeed\":2.5,\"rainIntensity\":0.0,\"windGust\":5.3,\"uvIndex\":0,\"weatherCode\":1001,\"weatherCodeDescription\":\"Cloudy\"}]}";
 
-//	@Autowired
-//	private KafkaTemplate<String, WeatherKafkaMessage> kafkaTemplate;
-//
-//	@Test
-//	void shouldSaveWeatherDataAfterConsumingKafkaEvent() throws Exception {
-//		kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), produceNormalTestMessage());
-//		Awaitility.await()
-//				.atMost(Duration.ofSeconds(10))
-//				.pollInterval(Duration.ofMillis(200))
-//				.untilAsserted(() -> {
-//					Map<String, List<DailyWeatherDTO>> allWeather = weatherService.getAllLocationWeather();
-//					assertEquals(1, allWeather.size());
-//                    assertTrue(allWeather.containsKey("vienna"));
-//				});
-//
-//	}
-//
-//
-//	private WeatherKafkaMessage produceNormalTestMessage() {
-//		String location = "vienna";
-//		DailyWeatherDTO daily = new DailyWeatherDTO("vienna", "Wien,  Österreich",
-//				LocalDate.of(2026, 11, 10), 7.93, 1.73, 4.9,
-//				4.1, 8.5, 60.0,  2.94,
-//				1, 1001, "Cloudy");
-//		HourlyWeatherDTO hourly = new HourlyWeatherDTO("vienna", "Wien,  Österreich",
-//				LocalDate.of(2026, 11, 10), 16, 7.7, 7.7, 0.0,
-//				3.1, 0.0, 6.3, 0, 1101, "Partly Cloudy");
-//		return new WeatherKafkaMessage(location, List.of(daily), List.of(hourly));
-//	}
+	@Container
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18")
+			.withDatabaseName("integration-tests-db")
+			.withUsername("sa")
+			.withPassword("sa");
+
+	@Container
+	static KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.8.0");
+
+
+	@DynamicPropertySource
+	static void configureProperties(DynamicPropertyRegistry registry) {
+		registry.add("spring.datasource.url", postgres::getJdbcUrl);
+		registry.add("spring.datasource.username", postgres::getUsername);
+		registry.add("spring.datasource.password", postgres::getPassword);
+		registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
+	}
+
+	@TestConfiguration
+	static class TestProducerConfig {
+
+		@Bean
+		KafkaTemplate<String, String> weatherTestKafkaTemplate(
+				@Value("${spring.kafka.bootstrap-servers}") String bootstrapServers) {
+			Map<String, Object> props = new HashMap<>();
+			props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+			props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+			props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+			return new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(props));
+		}
+	}
+
+	@Autowired
+	private KafkaTemplate<String, String> kafkaTemplate;
+
+	@Autowired
+	private DailyWeatherRepository dailyWeatherRepository;
 
 	@Test
-	void shouldReturnTrue() {
-		assertTrue(true);
+	void shouldSaveWeatherDataAfterConsumingKafkaEvent() throws Exception {
+		kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), NORMAL_KAFKA_MESSAGE);
+		Awaitility.await()
+				.atMost(Duration.ofSeconds(10))
+				.pollInterval(Duration.ofMillis(200))
+				.untilAsserted(() -> {
+					assertEquals(1, dailyWeatherRepository.findAll().size());
+					assertEquals("vienna", dailyWeatherRepository.findAll().getFirst().getLocation());
+				});
+
 	}
 
 }
