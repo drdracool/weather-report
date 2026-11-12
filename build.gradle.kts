@@ -1,3 +1,5 @@
+import org.springframework.boot.gradle.tasks.bundling.BootJar
+
 plugins {
     java
     id("org.springframework.boot") version "4.1.1"
@@ -27,6 +29,13 @@ tasks.jacocoTestReport {
     }
 }
 
+tasks.getByName<BootJar>("bootJar") {
+    enabled = false
+}
+
+tasks.getByName("jar") {
+    enabled = true
+}
 
 allprojects {
     group = "com.example"
@@ -44,8 +53,8 @@ allprojects {
         testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
         testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     }
-}
 
-tasks.withType<Test> {
-    useJUnitPlatform()
+    tasks.withType<Test> {
+        useJUnitPlatform()
+    }
 }
