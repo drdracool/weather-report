@@ -5,12 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/exception/BrokenWeatherDataFromKafkaException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyWeatherDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyWeatherDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaConsumerConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,61 +119,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000002417467784" />
-      <entry key="MS500" value="1.0474976517625474" />
-      <entry key="S2" value="1.4668399724576564" />
-      <entry key="S5" value="1.7373390389904984" />
-      <entry key="S10" value="1.8589957942117816" />
-      <entry key="S30" value="2.1252743416826103" />
-      <entry key="S60" value="3.07368449609185" />
-      <entry key="M2" value="6.295600837755367" />
-      <entry key="M5" value="14.74658873123872" />
-      <entry key="M10" value="21.085814919264426" />
-      <entry key="M15" value="24.0479810083586" />
-      <entry key="M30" value="28.58112484026351" />
-      <entry key="H1" value="34.64677856305554" />
-      <entry key="H2" value="49.51024194214805" />
-      <entry key="H4" value="77.81286538608252" />
-      <entry key="D1" value="277.6988112851637" />
-      <entry key="W1" value="1182.871199253629" />
+      <entry key="MS100" value="1.5575526687154911E-10" />
+      <entry key="MS500" value="0.010926688146394225" />
+      <entry key="S2" value="0.3233122329718717" />
+      <entry key="S5" value="0.6365739390726927" />
+      <entry key="S10" value="0.7978723427015759" />
+      <entry key="S30" value="0.9821903961150249" />
+      <entry key="S60" value="1.507126891518691" />
+      <entry key="M2" value="3.1707002749346214" />
+      <entry key="M5" value="8.256409299253388" />
+      <entry key="M10" value="14.890044530719514" />
+      <entry key="M15" value="20.83071378652749" />
+      <entry key="M30" value="35.66043319566984" />
+      <entry key="H1" value="55.99005208067218" />
+      <entry key="H2" value="82.52573722649213" />
+      <entry key="H4" value="119.671345335206" />
+      <entry key="D1" value="334.58964703054437" />
+      <entry key="W1" value="1248.022273698101" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.3891021439618677E-216" />
-      <entry key="S2" value="1.2644725101650718E-54" />
-      <entry key="S5" value="3.5277145622887138E-22" />
-      <entry key="S10" value="2.944344410264395E-11" />
-      <entry key="S30" value="8.464398748964354E-4" />
-      <entry key="S60" value="0.07915355574644359" />
-      <entry key="M2" value="0.8225216417925606" />
-      <entry key="M5" value="3.435130667049367" />
-      <entry key="M10" value="5.578121354900993" />
-      <entry key="M15" value="6.7175914825001835" />
-      <entry key="M30" value="9.304634801114528" />
-      <entry key="H1" value="13.603584535529466" />
-      <entry key="H2" value="22.132813895310832" />
-      <entry key="H4" value="37.531003072926595" />
-      <entry key="D1" value="150.30345547455036" />
-      <entry key="W1" value="553.300228255289" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000207570428" />
+      <entry key="S10" value="1.000145672548883" />
+      <entry key="S30" value="1.0713328843724879" />
+      <entry key="S60" value="1.5360272797650065" />
+      <entry key="M2" value="3.0042491147382617" />
+      <entry key="M5" value="7.089087545579581" />
+      <entry key="M10" value="12.130194616163998" />
+      <entry key="M15" value="16.291610217975375" />
+      <entry key="M30" value="25.38627730121222" />
+      <entry key="H1" value="36.11561049113979" />
+      <entry key="H2" value="49.39809806373798" />
+      <entry key="H4" value="68.35818780210866" />
+      <entry key="D1" value="187.4795410534122" />
+      <entry key="W1" value="595.750058844417" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8585654364415461" />
-      <entry key="MS500" value="0.9751592894084562" />
-      <entry key="S2" value="1.2609054925908496" />
-      <entry key="S5" value="1.5879425187581087" />
-      <entry key="S10" value="1.767539859545892" />
-      <entry key="S30" value="2.0901527034625844" />
-      <entry key="S60" value="3.1299052679611687" />
-      <entry key="M2" value="7.094675069454039" />
-      <entry key="M5" value="18.157780105991197" />
-      <entry key="M10" value="26.646183209793374" />
-      <entry key="M15" value="30.75146894956472" />
-      <entry key="M30" value="37.875347100327836" />
-      <entry key="H1" value="48.24201796424097" />
-      <entry key="H2" value="71.63603745189747" />
-      <entry key="H4" value="115.33796827916939" />
-      <entry key="D1" value="427.9986920924596" />
-      <entry key="W1" value="1736.1696702316349" />
+      <entry key="MS100" value="0.007340021478234465" />
+      <entry key="MS500" value="0.3742307466981728" />
+      <entry key="S2" value="0.7821406654598239" />
+      <entry key="S5" value="0.9063889119103867" />
+      <entry key="S10" value="0.953341516437959" />
+      <entry key="S30" value="1.207120947960909" />
+      <entry key="S60" value="2.3561631624821597" />
+      <entry key="M2" value="5.680089836296793" />
+      <entry key="M5" value="15.05071166076179" />
+      <entry key="M10" value="26.832633497840032" />
+      <entry key="M15" value="36.981827068109496" />
+      <entry key="M30" value="60.96322703844675" />
+      <entry key="H1" value="92.05646706929785" />
+      <entry key="H2" value="131.89453982972728" />
+      <entry key="H4" value="188.01170967075686" />
+      <entry key="D1" value="522.0633945526887" />
+      <entry key="W1" value="1843.770237724539" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -253,7 +251,7 @@
       <recent name="com.example.weather_displayer.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent">
+  <component name="RunManager" selected="Compound.All">
     <configuration name="All" type="CompoundRunConfigurationType">
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
@@ -367,7 +365,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="weather-report [:weather-storer:build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="weather-report [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -378,7 +376,7 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value=":weather-storer:build" />
+            <option value="clean" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -466,8 +464,8 @@
       <item itemvalue="Gradle.WeatherStorerApplicationTests.producesAndConsumes" />
       <item itemvalue="Gradle.WeatherStorerApplicationTests.publishesOrderEvent" />
       <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldReturnTrue" />
-      <item itemvalue="Gradle.weather-report [:weather-storer:build]" />
       <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent" />
+      <item itemvalue="Gradle.weather-report [clean]" />
       <item itemvalue="Spring Boot.WeatherStorerApplication" />
       <item itemvalue="Spring Boot.WeatherProducerApplication" />
       <item itemvalue="Spring Boot.WeatherDisplayerApplication" />
@@ -475,11 +473,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.weather-report [clean]" />
         <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent" />
         <item itemvalue="Gradle.WeatherStorerApplicationTests.publishesOrderEvent" />
         <item itemvalue="Gradle.WeatherStorerApplicationTests.producesAndConsumes" />
         <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldReturnTrue" />
-        <item itemvalue="Gradle.weather-report [:weather-storer:build]" />
       </list>
     </recent_temporary>
   </component>
