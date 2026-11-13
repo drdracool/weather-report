@@ -113,19 +113,19 @@ public class WeatherService {
 
     private void saveDailyWeatherData(DailyWeatherDTO weather) {
             DailyWeatherEntity entity = new DailyWeatherEntity(
-                    weather.getLocation(),
-                    weather.getName(),
-                    weather.getTime(),
-                    weather.getTemperatureMax(),
-                    weather.getTemperatureMin(),
-                    weather.getTemperatureApparentAvg(),
-                    weather.getWindSpeedMax(),
-                    weather.getWindGustMax(),
-                    weather.getPrecipitationProbabilityMax(),
-                    weather.getRainIntensityMax(),
-                    weather.getUvIndexMax(),
-                    weather.getWeatherCodeMax(),
-                    weather.getWeatherCodeDescription()
+                    weather.location(),
+                    weather.name(),
+                    weather.time(),
+                    weather.temperatureMax(),
+                    weather.temperatureMin(),
+                    weather.temperatureApparentAvg(),
+                    weather.windSpeedMax(),
+                    weather.windGustMax(),
+                    weather.precipitationProbabilityMax(),
+                    weather.rainIntensityMax(),
+                    weather.uvIndexMax(),
+                    weather.weatherCodeMax(),
+                    weather.weatherCodeDescription()
             );
             dailyWeatherRepository.save(entity);
     }
