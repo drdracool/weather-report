@@ -9,7 +9,6 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-kafka")
 	testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
 	implementation(project(":core"))
-	testImplementation(project(":core"))
 	implementation("org.postgresql:postgresql")
 	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
 	testImplementation("org.testcontainers:testcontainers-postgresql")

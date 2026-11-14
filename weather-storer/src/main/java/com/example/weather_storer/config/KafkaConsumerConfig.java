@@ -36,17 +36,8 @@ public class KafkaConsumerConfig {
     @Value("${spring.kafka.consumer.group-id}")
     private String groupId;
 
-
     @Bean
-    JsonMapperBuilderCustomizer strictDezerialization() {
-        return builder -> builder.enable(
-                DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES,
-                DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES
-        );
-    }
-
-    @Bean
-    public ConsumerFactory<String, WeatherKafkaMessage> subscriptionConsumerFactory(JsonMapper jsonMapper) {
+    public ConsumerFactory<String, String> subscriptionConsumerFactory(JsonMapper jsonMapper) {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
@@ -58,42 +49,25 @@ public class KafkaConsumerConfig {
 
         // Specify the actual delegates
         configs.put(ErrorHandlingDeserializer.KEY_DESERIALIZER_CLASS, StringDeserializer.class.getName());
-        configs.put(ErrorHandlingDeserializer.VALUE_DESERIALIZER_CLASS, JacksonJsonDeserializer.class.getName());
+        configs.put(ErrorHandlingDeserializer.VALUE_DESERIALIZER_CLASS, StringDeserializer.class.getName());
 
         // Configure JsonDeserializer trusted packages so it can map to your record
         configs.put(JacksonJsonDeserializer.TRUSTED_PACKAGES, "*");
-        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, WeatherKafkaMessage.class.getName());
+        configs.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, String.class.getName());
         configs.put(JacksonJsonDeserializer.USE_TYPE_INFO_HEADERS, false);
 
         return new DefaultKafkaConsumerFactory<>(
                 configs,
                 new StringDeserializer(),
-                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(WeatherKafkaMessage.class, jsonMapper))
+                new ErrorHandlingDeserializer<>(new StringDeserializer())
         );
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, WeatherKafkaMessage> kafkaListenerContainerFactory(ConsumerFactory<String, WeatherKafkaMessage> consumerFactory,
-                                                                                                              DefaultErrorHandler kafkaErrorHandler) {
-        ConcurrentKafkaListenerContainerFactory<String, WeatherKafkaMessage> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory(ConsumerFactory<String, String> consumerFactory) {
+        ConcurrentKafkaListenerContainerFactory<String, String> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory);
-        factory.setCommonErrorHandler(kafkaErrorHandler);
         return factory;
-    }
-
-    @Bean
-    public KafkaTemplate<String, byte[]> dltKafkaTemplate() {
-        Map<String, Object> props = Map.of(
-                ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
-        return new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(
-                props, new StringSerializer(), new ByteArraySerializer()));
-    }
-
-    @Bean
-    public DefaultErrorHandler kafkaErrorHandler(
-            @Qualifier("dltKafkaTemplate") KafkaTemplate<String, byte[]> dltKafkaTemplate) {
-        var recoverer = new DeadLetterPublishingRecoverer(dltKafkaTemplate);
-        return new DefaultErrorHandler(recoverer, new FixedBackOff(0L, 0L));
     }
 }
