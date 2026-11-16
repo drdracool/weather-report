@@ -1,7 +1,6 @@
 package com.example.weather_report.config;
 
 import com.example.core.model.LocationList;
-import com.example.core.model.SubscriptionKafkaMessage;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -14,7 +13,6 @@ import org.springframework.kafka.support.serializer.ErrorHandlingDeserializer;
 import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Configuration
@@ -27,7 +25,7 @@ public class KafkaConsumerConfig {
     private String groupId;
 
     @Bean
-    public ConsumerFactory<String, LocationList> subscriptionConsumerFactory() {
+    public ConsumerFactory<String, String> subscriptionConsumerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
@@ -39,7 +37,7 @@ public class KafkaConsumerConfig {
 
         // Specify the actual delegates
         configs.put(ErrorHandlingDeserializer.KEY_DESERIALIZER_CLASS, StringDeserializer.class.getName());
-        configs.put(ErrorHandlingDeserializer.VALUE_DESERIALIZER_CLASS, JacksonJsonDeserializer.class.getName());
+        configs.put(ErrorHandlingDeserializer.VALUE_DESERIALIZER_CLASS, StringDeserializer.class.getName());
 
         // Configure JsonDeserializer trusted packages so it can map to your record
         configs.put(JacksonJsonDeserializer.TRUSTED_PACKAGES, "*");
@@ -49,13 +47,13 @@ public class KafkaConsumerConfig {
         return new DefaultKafkaConsumerFactory<>(
                 configs,
                 new StringDeserializer(),
-                new ErrorHandlingDeserializer<>(new JacksonJsonDeserializer<>(LocationList.class, false))
+                new ErrorHandlingDeserializer<>(new StringDeserializer())
         );
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, LocationList> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, LocationList> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, String> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(subscriptionConsumerFactory());
         return factory;

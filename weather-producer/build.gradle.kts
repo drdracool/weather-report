@@ -10,4 +10,7 @@ dependencies {
 	implementation("org.springframework.kafka:spring-kafka")
 	testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
 	implementation(project(":core"))
+	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+	testImplementation("org.testcontainers:testcontainers-kafka")
+	implementation("org.wiremock.integrations:wiremock-spring-boot:4.0.9")
 }
