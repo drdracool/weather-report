@@ -5,11 +5,38 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="temp">
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/GeoApiClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherApiClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_producer/unitTest/WeatherApiServiceUnitTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_producer/unitTest/WeatherControllerUnitTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_producer/unitTest/WeatherServiceUnitTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherApiService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherApiService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_report/WeatherProducerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_report/WeatherProducerApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/WeatherController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/WeatherProducerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/WeatherProducerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/config/KafkaConsumerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/config/KafkaProducerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/Location.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/TargetLocationObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/TargetLocationObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/DailyWeatherObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/DailyWeatherObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/DailyWeatherValues.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/DailyWeatherValues.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/HourlyWeatherObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/HourlyWeatherObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/HourlyWeatherValues.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/HourlyWeatherValues.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/LocationWeatherForcast.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/LocationWeatherForcast.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/forcastApiModels/WeatherAPIModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/forcastApiModels/WeatherAPIModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/geoApiModels/GeoApiResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/geoApiModels/GeoApiResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/geoApiModels/TimeZone.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/geoApiModels/TimeZone.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/realtimeApiModels/RealTimeData.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/realtimeApiModels/RealTimeData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/realtimeApiModels/RealTimeValue.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/realtimeApiModels/RealTimeValue.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/model/realtimeApiModels/RealtimeWeatherApiModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/model/realtimeApiModels/RealtimeWeatherApiModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/MessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/MessageConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherApiService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_report/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_report/WeatherProducerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/test/java/com/example/weather_producer/WeatherProducerApplicationIntegrationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaProducerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/SubscriptionKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/SubscriptionKafkaProducer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,63 +93,66 @@
     &quot;accountId&quot;: &quot;8e6a6e46-ff1b-4d07-8255-66e37b085bf6&quot;
   }
 }</component>
+  <component name="JavaCoverageOptionsProvider">
+    <option name="myTestModulesCoverage" value="true" />
+  </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.4536818971726975E-153" />
-      <entry key="S2" value="8.169205077648127E-39" />
-      <entry key="S5" value="5.81931571312212E-16" />
-      <entry key="S10" value="2.4123263798610487E-8" />
-      <entry key="S30" value="0.0029181630541405415" />
-      <entry key="S60" value="0.06154486153162421" />
-      <entry key="M2" value="0.37398761050689394" />
-      <entry key="M5" value="2.1085101293625965" />
-      <entry key="M10" value="6.600760205556465" />
-      <entry key="M15" value="10.722866257354607" />
-      <entry key="M30" value="18.80241370352743" />
-      <entry key="H1" value="27.10609326479928" />
-      <entry key="H2" value="34.49415335568199" />
-      <entry key="H4" value="39.87562020513643" />
-      <entry key="D1" value="111.91063602730281" />
-      <entry key="W1" value="1077.6166917971022" />
+      <entry key="MS500" value="1.6677326880297162E-85" />
+      <entry key="S2" value="6.39045248799509E-22" />
+      <entry key="S5" value="3.32822473661156E-9" />
+      <entry key="S10" value="5.769076820963293E-5" />
+      <entry key="S30" value="0.03865218272257005" />
+      <entry key="S60" value="0.20619167175710718" />
+      <entry key="M2" value="0.7185328598648678" />
+      <entry key="M5" value="2.7964112946292907" />
+      <entry key="M10" value="4.921990832468548" />
+      <entry key="M15" value="5.996935297859606" />
+      <entry key="M30" value="7.3342934443658985" />
+      <entry key="H1" value="8.122963776519546" />
+      <entry key="H2" value="8.75311420909975" />
+      <entry key="H4" value="11.261837727937426" />
+      <entry key="D1" value="71.28984898476128" />
+      <entry key="W1" value="971.6958175278788" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000006205281522" />
-      <entry key="MS500" value="1.0576336564373687" />
-      <entry key="S2" value="1.6807221654614748" />
-      <entry key="S5" value="2.5227938694926104" />
-      <entry key="S10" value="3.105971929070534" />
-      <entry key="S30" value="3.6655885763835294" />
-      <entry key="S60" value="3.976332617752703" />
-      <entry key="M2" value="4.588437445910598" />
-      <entry key="M5" value="5.7004523557200555" />
-      <entry key="M10" value="6.614666682623963" />
-      <entry key="M15" value="7.1390558178352945" />
-      <entry key="M30" value="7.944677595513983" />
-      <entry key="H1" value="8.731278251530783" />
-      <entry key="H2" value="9.5090624871423" />
-      <entry key="H4" value="10.14423496352798" />
-      <entry key="D1" value="51.12431371212069" />
-      <entry key="W1" value="519.8143904767212" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000290565345" />
+      <entry key="S10" value="1.0003199209051288" />
+      <entry key="S30" value="1.1699062038561001" />
+      <entry key="S60" value="1.8317187326084492" />
+      <entry key="M2" value="3.057613276606315" />
+      <entry key="M5" value="5.73475131638844" />
+      <entry key="M10" value="7.980841750981914" />
+      <entry key="M15" value="9.063892367546977" />
+      <entry key="M30" value="10.384176639784062" />
+      <entry key="H1" value="11.152461879401889" />
+      <entry key="H2" value="11.763955829434122" />
+      <entry key="H4" value="14.290430939682661" />
+      <entry key="D1" value="61.20572692606387" />
+      <entry key="W1" value="527.6740899291573" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.406962321066786E-5" />
-      <entry key="MS500" value="0.14927564372994082" />
-      <entry key="S2" value="0.9734056734162538" />
-      <entry key="S5" value="1.9970444042470532" />
-      <entry key="S10" value="2.7546128748463965" />
-      <entry key="S30" value="3.522287289637848" />
-      <entry key="S60" value="3.959116643482295" />
-      <entry key="M2" value="4.919610531314416" />
-      <entry key="M5" value="7.788302551205625" />
-      <entry key="M10" value="13.201068818816012" />
-      <entry key="M15" value="17.84991944534558" />
-      <entry key="M30" value="26.738650675858565" />
-      <entry key="H1" value="35.83173572372191" />
-      <entry key="H2" value="43.99967973366633" />
-      <entry key="H4" value="50.01780326135886" />
-      <entry key="D1" value="163.03343029570487" />
-      <entry key="W1" value="1597.4292035081785" />
+      <entry key="MS100" value="0.03081977201541747" />
+      <entry key="MS500" value="0.49861562567603473" />
+      <entry key="S2" value="0.8403137522332819" />
+      <entry key="S5" value="0.932774363563997" />
+      <entry key="S10" value="0.9661506073115042" />
+      <entry key="S30" value="1.191220118420431" />
+      <entry key="S60" value="2.017484219448003" />
+      <entry key="M2" value="3.7543251145744394" />
+      <entry key="M5" value="8.511435588723547" />
+      <entry key="M10" value="12.888254723649538" />
+      <entry key="M15" value="15.049590835574445" />
+      <entry key="M30" value="17.71192652467826" />
+      <entry key="H1" value="19.271884628398034" />
+      <entry key="H2" value="20.51517437179805" />
+      <entry key="H4" value="25.550971151626996" />
+      <entry key="D1" value="132.49418077256743" />
+      <entry key="W1" value="1499.3680656484269" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,63 +168,70 @@
     <option name="showExcludedFiles" value="false" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Unnamed.executor": "Run",
-    "Compound.All.executor": "Run",
-    "Docker.docker-compose.yml.db: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml.postgres: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
-    "Gradle.Build weather-report.executor": "Run",
-    "Gradle.WeatherDisplayerApplicationTests.executor": "Run",
-    "Gradle.WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation.executor": "Run",
-    "Gradle.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist.executor": "Run",
-    "Gradle.WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.producesAndConsumes.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.publishesOrderEvent.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.shouldReturnTrue.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq.executor": "Run",
-    "Gradle.WeatherStorerApplicationTests.shouldThrowMismatchedInputExceptionWhenKafkaMessageMissingProperty.executor": "Run",
-    "Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
-    "Gradle.weather-report [:weather-producer:build].executor": "Run",
-    "Gradle.weather-report [:weather-producer:clean].executor": "Run",
-    "Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor": "Run",
-    "Gradle.weather-report [:weather-storer:build].executor": "Run",
-    "Gradle.weather-report [:weather-storer:clean].executor": "Run",
-    "Gradle.weather-report [:weather-storer:com.example.weather_storer.WeatherStorerApplication.main()].executor": "Run",
-    "Gradle.weather-report [build].executor": "Run",
-    "Gradle.weather-report [clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.WeatherDisplayerAndAll.executor": "Run",
-    "Spring Boot.WeatherDisplayerApplication.executor": "Run",
-    "Spring Boot.WeatherProducerApplication.executor": "Run",
-    "Spring Boot.WeatherStorerApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/yim/projects/weather-report",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.stylelint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.stylelint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "npm.build.executor": "Run",
-    "onboarding.tips.debug.path": "/home/yim/projects/weather-report/weather-displayer/src/main/frontend/style.css/src/Main.java",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Compound.All.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.db: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.postgres: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build weather-report.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Tests in 'com.example.weather_producer.unitTest'.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherApiServiceUnitTest.shouldReturnTimeZoneWhenGettingTimeZone.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherControllerUnitTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherControllerUnitTest.shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherDisplayerApplicationTests.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherServiceUnitTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherServiceUnitTest.shouldReturnPreviewWhenTGettingPreview.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherServiceUnitTest.shouldReturnWeatherKafkaMessageWhenGettingLocation.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.producesAndConsumes.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.publishesOrderEvent.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.shouldReturnTrue.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingKafkaEvent.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.WeatherStorerApplicationTests.shouldThrowMismatchedInputExceptionWhenKafkaMessageMissingProperty.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:com.example.weather_report.WeatherProducerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-producer:build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-producer:clean].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-producer:com.example.weather_report.WeatherProducerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-storer:build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-storer:clean].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [:weather-storer:com.example.weather_storer.WeatherStorerApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.weather-report [clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.WeatherDisplayerAndAll.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherDisplayerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherProducerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.WeatherStorerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/yim/projects/weather-report&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.stylelint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.stylelint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.build.executor&quot;: &quot;Run&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;/home/yim/projects/weather-report/weather-producer/build/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;coverage&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/weather-displayer/src/main/resources" />
@@ -208,13 +245,13 @@
       <recent name="com.example.weather_displayer.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist">
+  <component name="RunManager" selected="Spring Boot.WeatherStorerApplication">
     <configuration name="All" type="CompoundRunConfigurationType">
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
       <method v="2" />
     </configuration>
-    <configuration name="WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="Tests in 'com.example.weather_producer.unitTest'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -227,7 +264,7 @@
           <list>
             <option value=":weather-producer:test" />
             <option value="--tests" />
-            <option value="&quot;com.example.weather_report.WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation&quot;" />
+            <option value="&quot;com.example.weather_producer.unitTest.*&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -241,7 +278,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherApiServiceUnitTest.shouldReturnTimeZoneWhenGettingTimeZone" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -254,7 +291,7 @@
           <list>
             <option value=":weather-producer:test" />
             <option value="--tests" />
-            <option value="&quot;com.example.weather_report.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist&quot;" />
+            <option value="&quot;com.example.weather_producer.unitTest.WeatherApiServiceUnitTest.shouldReturnTimeZoneWhenGettingTimeZone&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -268,7 +305,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherControllerUnitTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -281,7 +318,7 @@
           <list>
             <option value=":weather-producer:test" />
             <option value="--tests" />
-            <option value="&quot;com.example.weather_report.WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist&quot;" />
+            <option value="&quot;com.example.weather_producer.WeatherControllerUnitTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -295,7 +332,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherControllerUnitTest.shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -306,9 +343,9 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value=":weather-storer:test" />
+            <option value=":weather-producer:test" />
             <option value="--tests" />
-            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage&quot;" />
+            <option value="&quot;com.example.weather_producer.WeatherControllerUnitTest.shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -322,7 +359,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherServiceUnitTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -333,9 +370,9 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value=":weather-storer:test" />
+            <option value=":weather-producer:test" />
             <option value="--tests" />
-            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq&quot;" />
+            <option value="&quot;com.example.weather_producer.WeatherServiceUnitTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -387,10 +424,10 @@
     <configuration name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
       <module name="weather-report.weather-producer.main" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.weather_report.WeatherProducerApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.weather_producer.WeatherProducerApplication" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.example.weather_report.*" />
+          <option name="PATTERN" value="com.example.weather_producer.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -420,11 +457,11 @@
     </configuration>
     <list>
       <item itemvalue="Compound.All" />
-      <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation" />
-      <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist" />
-      <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist" />
-      <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage" />
-      <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq" />
+      <item itemvalue="Gradle.Tests in 'com.example.weather_producer.unitTest'" />
+      <item itemvalue="Gradle.WeatherApiServiceUnitTest.shouldReturnTimeZoneWhenGettingTimeZone" />
+      <item itemvalue="Gradle.WeatherControllerUnitTest" />
+      <item itemvalue="Gradle.WeatherControllerUnitTest.shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast" />
+      <item itemvalue="Gradle.WeatherServiceUnitTest" />
       <item itemvalue="Spring Boot.WeatherStorerApplication" />
       <item itemvalue="Spring Boot.WeatherProducerApplication" />
       <item itemvalue="Spring Boot.WeatherDisplayerApplication" />
@@ -432,11 +469,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldSendToDlqWhenLocationNotExist" />
-        <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldThrowExceptionWhenLocationNotExist" />
-        <item itemvalue="Gradle.WeatherProducerApplicationTests.shouldSendBackWeatherDataAfterGettingNewLocation" />
-        <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSendBrokenMessageToDlq" />
-        <item itemvalue="Gradle.WeatherStorerApplicationTests.shouldSaveWeatherDataAfterConsumingNormalKafkaMessage" />
+        <item itemvalue="Gradle.WeatherApiServiceUnitTest.shouldReturnTimeZoneWhenGettingTimeZone" />
+        <item itemvalue="Gradle.Tests in 'com.example.weather_producer.unitTest'" />
+        <item itemvalue="Gradle.WeatherControllerUnitTest" />
+        <item itemvalue="Gradle.WeatherControllerUnitTest.shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast" />
+        <item itemvalue="Gradle.WeatherServiceUnitTest" />
       </list>
     </recent_temporary>
   </component>
@@ -495,6 +532,11 @@
           <url>file://$PROJECT_DIR$/weather-displayer/src/main/frontend/style.css/src/Main.java</url>
           <line>10</line>
           <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/weather-producer/build/src/Main.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="9" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

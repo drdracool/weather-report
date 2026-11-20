@@ -1,10 +1,10 @@
-package com.example.weather_report.service;
+package com.example.weather_producer.service;
 
 import com.example.core.model.dtos.*;
-import com.example.weather_report.model.TargetLocationObject;
-import com.example.weather_report.model.forcastApiModels.*;
-import com.example.weather_report.model.realtimeApiModels.RealTimeValue;
-import com.example.weather_report.model.realtimeApiModels.RealtimeWeatherApiModel;
+import com.example.weather_producer.model.TargetLocationObject;
+import com.example.weather_producer.model.forcastApiModels.*;
+import com.example.weather_producer.model.realtimeApiModels.RealTimeValue;
+import com.example.weather_producer.model.realtimeApiModels.RealtimeWeatherApiModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,10 @@ import java.util.*;
 @Service
 public class WeatherService {
     @Autowired
-    private WeatherApiService weatherApiService;
+    private WeatherApiClient weatherApiClient;
+    
+    @Autowired
+    private GeoApiClient geoApiClient;
 
     @Autowired
     private KafkaTemplate<String, WeatherKafkaMessage> kafkaTemplate;
@@ -38,9 +41,9 @@ public class WeatherService {
     }
 
     public PreviewWeatherData getWeatherPreview(String location) {
-        WeatherAPIModel forecastData = weatherApiService.getDailyAndHourlyWeather(location);
-        String zoneId = weatherApiService.getTimeZone(forecastData.getLocation().getLat(), forecastData.getLocation().getLon());
-        RealtimeWeatherApiModel realTimeData = weatherApiService.getRealtimeWeather(location);
+        WeatherAPIModel forecastData = weatherApiClient.getDailyAndHourlyWeather(location);
+        String zoneId = getTimeZone(forecastData.getLocation().getLat(), forecastData.getLocation().getLon());
+        RealtimeWeatherApiModel realTimeData = weatherApiClient.getRealtimeWeather(location);
         return convertWeatherDataToPreview(location, zoneId, forecastData, realTimeData);
     }
 
@@ -108,13 +111,13 @@ public class WeatherService {
     }
 
     public WeatherKafkaMessage buildWeatherKafkaMessage(TargetLocationObject location) {
-        WeatherAPIModel data = weatherApiService.getDailyAndHourlyWeather(location.getLocation());
+        WeatherAPIModel data = weatherApiClient.getDailyAndHourlyWeather(location.getLocation());
         String name = data.getLocation().getName();
         List<DailyWeatherDTO> daily = new ArrayList<>();
         List<HourlyWeatherDTO> hourly = new ArrayList<>();
 
         if (location.getZoneId().isEmpty()) {
-            location.setZoneId(weatherApiService.getTimeZone(data.getLocation().getLat(), data.getLocation().getLon()));
+            location.setZoneId(getTimeZone(data.getLocation().getLat(), data.getLocation().getLon()));
         }
 
         for (var dailyData : data.getTimelines().getDaily()) {
@@ -124,6 +127,10 @@ public class WeatherService {
             hourly.add(convertApiModelToHourlyDTO(location, name, hourlyData.getTime(), hourlyData.getValues()));
         }
         return new WeatherKafkaMessage(location.getLocation(), daily, hourly);
+    }
+
+    private String getTimeZone(double lat, double lon) {
+        return geoApiClient.getTimeZone(lat, lon).getTimezones().getFirst().getName();
     }
 
     private ZonedDateTime convertUTCTimeToLocalTime(String time, String zoneId) {
@@ -205,6 +212,6 @@ public class WeatherService {
     }
 
     public WeatherAPIModel getDailyAndHourlyWeather(String location) {
-        return weatherApiService.getDailyAndHourlyWeather(location);
+        return weatherApiClient.getDailyAndHourlyWeather(location);
     }
 }

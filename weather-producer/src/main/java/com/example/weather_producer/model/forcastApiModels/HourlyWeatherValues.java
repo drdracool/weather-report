@@ -1,4 +1,4 @@
-package com.example.weather_report.model.forcastApiModels;
+package com.example.weather_producer.model.forcastApiModels;
 
 public class HourlyWeatherValues {
     private double temperature;
@@ -9,6 +9,17 @@ public class HourlyWeatherValues {
     private double windGust;
     private int uvIndex;
     private int weatherCode;
+
+    public HourlyWeatherValues(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
+        this.temperature = temperature;
+        this.temperatureApparent = temperatureApparent;
+        this.precipitationProbability = precipitationProbability;
+        this.windSpeed = windSpeed;
+        this.rainIntensity = rainIntensity;
+        this.windGust = windGust;
+        this.uvIndex = uvIndex;
+        this.weatherCode = weatherCode;
+    }
 
     public double getTemperature() {
         return temperature;

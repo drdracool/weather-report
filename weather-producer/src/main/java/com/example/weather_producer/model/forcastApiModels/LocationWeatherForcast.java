@@ -1,10 +1,15 @@
-package com.example.weather_report.model.forcastApiModels;
+package com.example.weather_producer.model.forcastApiModels;
 
 import java.util.List;
 
 public class LocationWeatherForcast {
     List<DailyWeatherObject> daily;
     List<HourlyWeatherObject> hourly;
+
+    public LocationWeatherForcast(List<DailyWeatherObject> daily, List<HourlyWeatherObject> hourly) {
+        this.daily = daily;
+        this.hourly = hourly;
+    }
 
     public List<DailyWeatherObject> getDaily() {
         return daily;

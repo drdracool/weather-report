@@ -1,4 +1,4 @@
-package com.example.weather_report;
+package com.example.weather_producer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

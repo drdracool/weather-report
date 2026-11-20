@@ -1,16 +1,13 @@
-package com.example.weather_report;
+package com.example.weather_producer;
 
 import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.core.model.dtos.WeatherKafkaMessage;
-import com.example.weather_report.model.forcastApiModels.WeatherAPIModel;
-import com.example.weather_report.service.WeatherApiService;
-import com.example.weather_report.service.WeatherService;
+import com.example.weather_producer.model.forcastApiModels.WeatherAPIModel;
+import com.example.weather_producer.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Optional;
 
 @RestController
 public class WeatherController {

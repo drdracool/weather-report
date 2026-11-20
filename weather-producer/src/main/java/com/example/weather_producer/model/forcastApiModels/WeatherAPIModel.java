@@ -1,6 +1,6 @@
-package com.example.weather_report.model.forcastApiModels;
+package com.example.weather_producer.model.forcastApiModels;
 
-import com.example.weather_report.model.Location;
+import com.example.weather_producer.model.Location;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -24,5 +24,10 @@ public class WeatherAPIModel {
 
     private LocationWeatherForcast timelines;
     private Location location;
+
+    public WeatherAPIModel(LocationWeatherForcast timelines, Location location) {
+        this.timelines = timelines;
+        this.location = location;
+    }
 }
 

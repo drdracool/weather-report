@@ -5,6 +5,13 @@ plugins {
 	jacoco
 }
 
+tasks.test {
+	finalizedBy(tasks.jacocoTestReport) // report is always generated after tests run
+}
+tasks.jacocoTestReport {
+	dependsOn(tasks.test) // tests are required to run before generating the report
+}
+
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-kafka")
 	testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")

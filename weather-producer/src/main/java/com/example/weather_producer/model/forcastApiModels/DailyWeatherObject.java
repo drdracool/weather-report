@@ -1,4 +1,4 @@
-package com.example.weather_report.model.forcastApiModels;
+package com.example.weather_producer.model.forcastApiModels;
 
 public class DailyWeatherObject {
     public String getTime() {
@@ -19,4 +19,9 @@ public class DailyWeatherObject {
 
     private String time;
     private DailyWeatherValues values;
+
+    public DailyWeatherObject(String time, DailyWeatherValues values) {
+        this.time = time;
+        this.values = values;
+    }
 }

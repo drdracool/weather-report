@@ -1,4 +1,4 @@
-package com.example.weather_report.config;
+package com.example.weather_producer.config;
 
 import com.example.core.model.dtos.WeatherKafkaMessage;
 import org.apache.kafka.clients.producer.ProducerConfig;

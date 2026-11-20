@@ -1,8 +1,13 @@
-package com.example.weather_report.model.realtimeApiModels;
+package com.example.weather_producer.model.realtimeApiModels;
 
 public class RealTimeData {
     String time;
     RealTimeValue values;
+
+    public RealTimeData(String time, RealTimeValue values) {
+        this.time = time;
+        this.values = values;
+    }
 
     public String getTime() {
         return time;

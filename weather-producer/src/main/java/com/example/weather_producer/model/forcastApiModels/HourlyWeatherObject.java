@@ -1,6 +1,4 @@
-package com.example.weather_report.model.forcastApiModels;
-
-import java.time.LocalDateTime;
+package com.example.weather_producer.model.forcastApiModels;
 
 public class HourlyWeatherObject {
     public String getTime() {
@@ -21,4 +19,9 @@ public class HourlyWeatherObject {
 
     private String time;
     private HourlyWeatherValues values;
+
+    public HourlyWeatherObject(String time, HourlyWeatherValues values) {
+        this.time = time;
+        this.values = values;
+    }
 }

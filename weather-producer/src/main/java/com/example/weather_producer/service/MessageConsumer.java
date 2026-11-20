@@ -1,4 +1,4 @@
-package com.example.weather_report.service;
+package com.example.weather_producer.service;
 
 import com.example.core.model.LocationList;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,8 +8,6 @@ import org.springframework.kafka.retrytopic.DltStrategy;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
-
-import java.util.List;
 
 @Service
 public class MessageConsumer {

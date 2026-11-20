@@ -1,4 +1,4 @@
-package com.example.weather_report.model;
+package com.example.weather_producer.model;
 
 public class TargetLocationObject {
     String location;

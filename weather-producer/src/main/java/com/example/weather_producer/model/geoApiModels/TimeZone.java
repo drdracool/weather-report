@@ -1,7 +1,11 @@
-package com.example.weather_report.model.geoApiModels;
+package com.example.weather_producer.model.geoApiModels;
 
 public class TimeZone {
     String name;
+
+    public TimeZone(String name) {
+        this.name = name;
+    }
 
     public String getName() {
         return name;

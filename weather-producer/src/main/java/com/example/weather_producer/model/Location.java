@@ -1,4 +1,4 @@
-package com.example.weather_report.model;
+package com.example.weather_producer.model;
 
 
 public class Location {
@@ -29,4 +29,10 @@ public class Location {
     private float lat;
     private float lon;
     private String name;
+
+    public Location(float lat, float lon, String name) {
+        this.lat = lat;
+        this.name = name;
+        this.lon = lon;
+    }
 }

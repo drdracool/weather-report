@@ -1,4 +1,4 @@
-package com.example.weather_report.config;
+package com.example.weather_producer.config;
 
 import com.example.core.model.LocationList;
 import org.apache.kafka.clients.consumer.ConsumerConfig;

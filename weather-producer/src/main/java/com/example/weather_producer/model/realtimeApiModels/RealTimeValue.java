@@ -1,4 +1,4 @@
-package com.example.weather_report.model.realtimeApiModels;
+package com.example.weather_producer.model.realtimeApiModels;
 
 public class RealTimeValue {
     private double temperature;
@@ -10,6 +10,18 @@ public class RealTimeValue {
     private double visibility;
     private double pressureSeaLevel;
     private int weatherCode;
+
+    public RealTimeValue(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, int humidity, int uvIndex, double visibility, double pressureSeaLevel, int weatherCode) {
+        this.temperature = temperature;
+        this.temperatureApparent = temperatureApparent;
+        this.precipitationProbability = precipitationProbability;
+        this.windSpeed = windSpeed;
+        this.humidity = humidity;
+        this.uvIndex = uvIndex;
+        this.visibility = visibility;
+        this.pressureSeaLevel = pressureSeaLevel;
+        this.weatherCode = weatherCode;
+    }
 
     public double getTemperature() {
         return temperature;
