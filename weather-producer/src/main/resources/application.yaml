@@ -13,12 +13,15 @@ spring:
 tomorrow:
   api:
     key: ${TOMORROW_API_KEY}
+  base:
+    api:
+      url: "https://api.tomorrow.io/v4/weather/"
   forecast:
     api:
-      url: "https://api.tomorrow.io/v4/weather/forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"
+      url: "forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"
   realtime:
     api:
-      url: "https://api.tomorrow.io/v4/weather/realtime?location={location}&apikey={apikey}"
+      url: "realtime?location={location}&apikey={apikey}"
 
 geoapify:
   api:
