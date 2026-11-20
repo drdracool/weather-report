@@ -8,6 +8,7 @@ import com.example.weather_producer.model.realtimeApiModels.RealtimeWeatherApiMo
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -25,7 +26,10 @@ public class WeatherService {
     private GeoApiClient geoApiClient;
 
     @Autowired
-    private KafkaTemplate<String, WeatherKafkaMessage> kafkaTemplate;
+    private KafkaTemplate<String, String> kafkaTemplate;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private List<TargetLocationObject> targetLocationList = new ArrayList<>();
 
@@ -96,14 +100,15 @@ public class WeatherService {
                 value.getTemperatureMax(),
                 value.getTemperatureMin(),
                 value.getPrecipitationProbabilityMax(),
-                value.getUvIndexMax(),
+                value.getUvIndexMax() == null? 0 : value.getUvIndexMax(),
                 sunrise.getHour() + ":" + sunrise.getMinute(),
                 sunset.getHour() + ":" + sunset.getMinute(),
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
     public void sendWeatherMessage(TargetLocationObject location) {
-        kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), buildWeatherKafkaMessage(location));
+        WeatherKafkaMessage weatherKafkaMessage = buildWeatherKafkaMessage(location);
+        kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), objectMapper.writeValueAsString(weatherKafkaMessage));
     }
 
     public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
@@ -155,7 +160,7 @@ public class WeatherService {
                 data.getWindSpeed(),
                 data.getRainIntensity(),
                 data.getWindGust(),
-                data.getUvIndex(),
+                data.getUvIndex() == null? 0 : data.getUvIndex(),
                 data.getWeatherCode(),
                 getWeatherCodeDescription(data.getWeatherCode()));
     }
@@ -171,7 +176,7 @@ public class WeatherService {
                 data.getWindGustMax(),
                 data.getPrecipitationProbabilityMax(),
                 data.getRainIntensityMax(),
-                data.getUvIndexMax(),
+                data.getUvIndexMax() == null? 0 : data.getUvIndexMax(),
                 data.getWeatherCodeMax(),
                 getWeatherCodeDescription(data.getWeatherCodeMax()));
     }

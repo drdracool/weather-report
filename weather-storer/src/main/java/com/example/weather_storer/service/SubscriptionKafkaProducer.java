@@ -4,15 +4,20 @@ import com.example.core.model.LocationList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
 
 @Service
 public class SubscriptionKafkaProducer {
     @Autowired
-    private KafkaTemplate<String, LocationList> kafkaTemplate;
+    private KafkaTemplate<String, String> kafkaTemplate;
 
-    public void sendMessage(LocationList message) {
-        kafkaTemplate.send("weather-subscription-event", UUID.randomUUID().toString(), message);
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    public void sendMessage(LocationList locationList) {
+        System.out.println("objectMapper.writeValueAsString(locationList): " + objectMapper.writeValueAsString(locationList));
+        kafkaTemplate.send("weather-subscription-event", UUID.randomUUID().toString(), objectMapper.writeValueAsString(locationList));
     }
 }

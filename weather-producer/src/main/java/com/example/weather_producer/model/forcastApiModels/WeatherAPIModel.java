@@ -5,6 +5,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class WeatherAPIModel {
+    private LocationWeatherForcast timelines;
+    private Location location;
+
+    public WeatherAPIModel(LocationWeatherForcast timelines, Location location) {
+        this.timelines = timelines;
+        this.location = location;
+    }
 
     public Location getLocation() {
         return location;
@@ -22,12 +29,5 @@ public class WeatherAPIModel {
         this.timelines = timelines;
     }
 
-    private LocationWeatherForcast timelines;
-    private Location location;
-
-    public WeatherAPIModel(LocationWeatherForcast timelines, Location location) {
-        this.timelines = timelines;
-        this.location = location;
-    }
 }
 

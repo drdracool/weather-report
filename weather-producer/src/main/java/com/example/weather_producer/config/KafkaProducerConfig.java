@@ -18,16 +18,16 @@ public class KafkaProducerConfig {
     private String brokerServer;
 
     @Bean
-    public ProducerFactory<String, WeatherKafkaMessage> weatherProducerFactory() {
+    public ProducerFactory<String, String> weatherProducerFactory() {
         Map<String, Object> configs = new HashMap<>();
         configs.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, brokerServer);
         configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-        configs.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JacksonJsonSerializer.class);
+        configs.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         return new DefaultKafkaProducerFactory<>(configs);
     }
 
     @Bean
-    public KafkaTemplate<String, WeatherKafkaMessage> dailyResponseKafkaTemplate() {
+    public KafkaTemplate<String, String> dailyResponseKafkaTemplate() {
         return new KafkaTemplate<>(weatherProducerFactory());
     }
 }

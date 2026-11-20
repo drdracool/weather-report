@@ -45,9 +45,9 @@ public class WeatherService {
 
     @PostConstruct
     private void initialize() {
-        targetLocationList.add("tokyo");
-        targetLocationList.add("vienna");
-        targetLocationList.add("shanghai");
+        targetLocationList.add("new york");
+//        targetLocationList.add("vienna");
+//        targetLocationList.add("shanghai");
         LocationList list = new LocationList(targetLocationList);
         System.out.println("sending target location list: " + targetLocationList);
         subscriptionKafkaProducer.sendMessage(list);

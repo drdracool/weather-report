@@ -1,6 +1,15 @@
 package com.example.weather_producer.model.forcastApiModels;
 
 public class HourlyWeatherObject {
+    private String time;
+    private HourlyWeatherValues values;
+
+
+    public HourlyWeatherObject(String time, HourlyWeatherValues values) {
+        this.time = time;
+        this.values = values;
+    }
+
     public String getTime() {
         return time;
     }
@@ -17,11 +26,4 @@ public class HourlyWeatherObject {
         this.values = values;
     }
 
-    private String time;
-    private HourlyWeatherValues values;
-
-    public HourlyWeatherObject(String time, HourlyWeatherValues values) {
-        this.time = time;
-        this.values = values;
-    }
 }

@@ -1,6 +1,4 @@
 spring:
-  jackson:
-    deserialization.UNWRAP_SINGLE_VALUE_ARRAYS: true
   config:
     import: optional:file:.env.properties
   application:
@@ -15,13 +13,13 @@ tomorrow:
     key: ${TOMORROW_API_KEY}
   base:
     api:
-      url: "https://api.tomorrow.io/v4/weather/"
+      url: "https://api.tomorrow.io/v4/weather"
   forecast:
     api:
-      url: "forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"
+      url: "/forecast?location={location}&timesteps=1d&timesteps=1h&apikey={apikey}"
   realtime:
     api:
-      url: "realtime?location={location}&apikey={apikey}"
+      url: "/realtime?location={location}&apikey={apikey}"
 
 geoapify:
   api:

@@ -7,10 +7,10 @@ public class HourlyWeatherValues {
     private double windSpeed;
     private double rainIntensity;
     private double windGust;
-    private int uvIndex;
+    private Integer uvIndex;
     private int weatherCode;
 
-    public HourlyWeatherValues(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode) {
+    public HourlyWeatherValues(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, Integer uvIndex, int weatherCode) {
         this.temperature = temperature;
         this.temperatureApparent = temperatureApparent;
         this.precipitationProbability = precipitationProbability;
@@ -37,11 +37,11 @@ public class HourlyWeatherValues {
         this.weatherCode = weatherCode;
     }
 
-    public int getUvIndex() {
+    public Integer getUvIndex() {
         return uvIndex;
     }
 
-    public void setUvIndex(int uvIndex) {
+    public void setUvIndex(Integer uvIndex) {
         this.uvIndex = uvIndex;
     }
 
