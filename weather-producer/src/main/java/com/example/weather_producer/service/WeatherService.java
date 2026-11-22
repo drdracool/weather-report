@@ -7,6 +7,7 @@ import com.example.weather_producer.model.realtimeApiModels.RealTimeValue;
 import com.example.weather_producer.model.realtimeApiModels.RealtimeWeatherApiModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
@@ -39,7 +40,6 @@ public class WeatherService {
             if (targetLocationList.stream().noneMatch(targetLocationObject -> targetLocationObject.getLocation().equals(location))) {
                 TargetLocationObject locationObject = new TargetLocationObject(location);
                 targetLocationList.add(locationObject);
-                sendWeatherMessage(locationObject);
             }
         }
     }
@@ -106,9 +106,13 @@ public class WeatherService {
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
-    public void sendWeatherMessage(TargetLocationObject location) {
-        WeatherKafkaMessage weatherKafkaMessage = buildWeatherKafkaMessage(location);
-        kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), objectMapper.writeValueAsString(weatherKafkaMessage));
+    @Scheduled(fixedRate = 10000)
+    public void sendWeatherMessage() {
+        if (targetLocationList.isEmpty()) return;
+        for (var location : targetLocationList) {
+            WeatherKafkaMessage weatherKafkaMessage = buildWeatherKafkaMessage(location);
+            kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), objectMapper.writeValueAsString(weatherKafkaMessage));
+        }
     }
 
     public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
