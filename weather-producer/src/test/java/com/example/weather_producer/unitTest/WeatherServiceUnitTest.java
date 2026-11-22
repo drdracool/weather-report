@@ -5,10 +5,13 @@ import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_producer.model.Location;
 import com.example.weather_producer.model.TargetLocationObject;
 import com.example.weather_producer.model.forcastApiModels.*;
+import com.example.weather_producer.model.geoApiModels.GeoApiResponse;
+import com.example.weather_producer.model.geoApiModels.TimeZone;
 import com.example.weather_producer.model.realtimeApiModels.RealTimeData;
 import com.example.weather_producer.model.realtimeApiModels.RealTimeValue;
 import com.example.weather_producer.model.realtimeApiModels.RealtimeWeatherApiModel;
-import com.example.weather_producer.service.WeatherApiService;
+import com.example.weather_producer.service.GeoApiClient;
+import com.example.weather_producer.service.WeatherApiClient;
 import com.example.weather_producer.service.WeatherService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,18 +31,22 @@ public class WeatherServiceUnitTest {
     DailyWeatherObject dailyWeatherObject = new DailyWeatherObject("2026-11-16T16:07:00Z", new DailyWeatherValues("2026-11-16T16:07:00Z", "2026-11-16T16:07:00Z",1,2,3,4,5,6,7,8,1000));
     HourlyWeatherObject hourlyWeatherObject = new HourlyWeatherObject("2026-11-16T16:07:00Z", new HourlyWeatherValues(1,2,3,4,5,6,7,1000));
     LocationWeatherForcast locationWeatherForcast = new LocationWeatherForcast(List.of(dailyWeatherObject), List.of(hourlyWeatherObject));
+    GeoApiResponse geoApiResponse = new GeoApiResponse(List.of(new TimeZone("Europe/Vienna")));
 
     @Mock
-    private WeatherApiService weatherApiService;
+    private WeatherApiClient weatherApiClient;
+
+    @Mock
+    private GeoApiClient geoApiClient;
 
     @InjectMocks
     private WeatherService weatherService;
 
     @Test
     void shouldReturnPreviewWhenGettingPreview() {
-        when(weatherApiService.getDailyAndHourlyWeather(LOCATION)).thenReturn(new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
-        when(weatherApiService.getTimeZone(0, 0)).thenReturn("Europe/Vienna");
-        when(weatherApiService.getRealtimeWeather(LOCATION)).thenReturn(new RealtimeWeatherApiModel(realTimeData, new Location(0, 0, LOCATION)));
+        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION)).thenReturn(new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
+        when(geoApiClient.getTimeZone(0, 0)).thenReturn(geoApiResponse);
+        when(weatherApiClient.getRealtimeWeather(LOCATION)).thenReturn(new RealtimeWeatherApiModel(realTimeData, new Location(0, 0, LOCATION)));
 
         PreviewWeatherData data = weatherService.getWeatherPreview(LOCATION);
 
@@ -50,8 +57,8 @@ public class WeatherServiceUnitTest {
 
     @Test
     void shouldReturnWeatherKafkaMessageWhenGettingLocation() {
-        when(weatherApiService.getDailyAndHourlyWeather(LOCATION)).thenReturn(new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
-        when(weatherApiService.getTimeZone(0, 0)).thenReturn("Europe/Vienna");
+        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION)).thenReturn(new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
+        when(geoApiClient.getTimeZone(0, 0)).thenReturn(geoApiResponse);
 
         WeatherKafkaMessage weatherKafkaMessage = weatherService.buildWeatherKafkaMessage(new TargetLocationObject(LOCATION));
 
