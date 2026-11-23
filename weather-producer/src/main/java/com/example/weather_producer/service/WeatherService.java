@@ -34,6 +34,10 @@ public class WeatherService {
 
     private List<TargetLocationObject> targetLocationList = new ArrayList<>();
 
+    public List<TargetLocationObject> getTargetLocationList() {
+        return targetLocationList;
+    }
+
     public void handleNewLocationList(List<String> newLocationList) {
         System.out.println("received new locations: " + newLocationList);
         for (String location : newLocationList) {
