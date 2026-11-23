@@ -2,13 +2,11 @@ package com.example.weather_producer;
 
 import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_producer.model.Location;
-import com.example.weather_producer.model.TargetLocationObject;
 import com.example.weather_producer.model.forcastApiModels.*;
 import com.example.weather_producer.model.geoApiModels.GeoApiResponse;
 import com.example.weather_producer.model.geoApiModels.TimeZone;
 import com.example.weather_producer.model.realtimeApiModels.RealTimeData;
 import com.example.weather_producer.model.realtimeApiModels.RealTimeValue;
-import com.example.weather_producer.model.realtimeApiModels.RealtimeWeatherApiModel;
 import com.example.weather_producer.service.GeoApiClient;
 import com.example.weather_producer.service.WeatherApiClient;
 import com.example.weather_producer.service.WeatherService;
@@ -19,7 +17,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,21 +24,16 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
-import scala.Product;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -145,24 +137,13 @@ public class WeatherProducerApplicationIntegrationTests {
     }
 
     @Test
-    void shouldSendToDlqWhenLocationNotExist() {
+    void shouldRemoveLocationIfLocationNotExist() {
+        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION)).thenThrow(new IllegalArgumentException("error"));
 
-        stubFor(get("/weather").willReturn(aResponse().withStatus(400)));
-        stubFor(get("/timezone").willReturn(okJson(NORMAL_TIMEZONE_API_RESPONSE)));
+        weatherService.handleNewLocationList(List.of(LOCATION));
+        assertThat(weatherService.getTargetLocationList().size()).isEqualTo(1);
 
-        kafkaTemplate.send("weather-subscription-event", String.valueOf(UUID.randomUUID()), NORMAL_KAFKA_MESSAGE.toString());
-
-        Map<String, Object> props = KafkaTestUtils.consumerProps(
-                kafka.getBootstrapServers(), "dlt-test-" + UUID.randomUUID());
-
-        try (var consumer = new KafkaConsumer<>(props, new StringDeserializer(), new StringDeserializer())) {
-            consumer.subscribe(List.of("weather-subscription-event-dlt"));
-
-            ConsumerRecord<String, String> record = KafkaTestUtils.getSingleRecord(
-                    consumer, "weather-subscription-event-dlt", Duration.ofSeconds(10));
-
-            assertThat(record.equals(NORMAL_KAFKA_MESSAGE));
-        }
+        weatherService.sendWeatherMessage();
+        assertThat(weatherService.getTargetLocationList().size()).isEqualTo(0);
     }
-
 }

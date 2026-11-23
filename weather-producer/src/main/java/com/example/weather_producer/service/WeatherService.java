@@ -113,10 +113,16 @@ public class WeatherService {
     @Scheduled(fixedRate = 100000)
     public void sendWeatherMessage() {
         if (targetLocationList.isEmpty()) return;
-        for (var location : targetLocationList) {
-            WeatherKafkaMessage weatherKafkaMessage = buildWeatherKafkaMessage(location);
-            kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), objectMapper.writeValueAsString(weatherKafkaMessage));
+        Iterator<TargetLocationObject> iterator = targetLocationList.iterator();
+        while (iterator.hasNext()) {
+            try {
+                WeatherKafkaMessage weatherKafkaMessage = buildWeatherKafkaMessage(iterator.next());
+                kafkaTemplate.send("location-weather", String.valueOf(UUID.randomUUID()), objectMapper.writeValueAsString(weatherKafkaMessage));
+            } catch (IllegalArgumentException e) {
+                iterator.remove();
+            }
         }
+
     }
 
     public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
