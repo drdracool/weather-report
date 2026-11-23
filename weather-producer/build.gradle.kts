@@ -43,6 +43,7 @@ dependencies {
 	implementation("org.wiremock.integrations:wiremock-spring-boot:4.0.9")
 	testImplementation("org.mockito:mockito-core:5.+")
 	mockitoAgent("org.mockito:mockito-core") { isTransitive = false }
+	testImplementation("org.junit.jupiter:junit-jupiter-params:6.0.3")
 }
 
 tasks.withType<Test> {
