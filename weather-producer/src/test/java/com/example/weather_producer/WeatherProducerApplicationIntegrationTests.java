@@ -46,15 +46,12 @@ import static org.mockito.Mockito.when;
         "tomorrow.api.key=test",
         "geoapify.api.key=test",
         "geoapify.timezone.api.url=.",
-//        "kafka.bootstrap-servers=localhost:32825"
 })
 @ExtendWith(MockitoExtension.class)
 public class WeatherProducerApplicationIntegrationTests {
     String LOCATION = "vienna";
     String NORMAL_KAFKA_MESSAGE = "{\"locations\":[\"vienna\"]}";
-    String NORMAL_TIMEZONE_API_RESPONSE = "{\"timezones\":[{\"name\":\"Europe/Vienna\"}]}";
 
-    RealTimeData realTimeData = new RealTimeData("2026-11-16T16:07:00Z", new RealTimeValue(1,2,3,4,5,6,7,8,9));
     DailyWeatherObject dailyWeatherObject = new DailyWeatherObject("2026-11-16T16:07:00Z", new DailyWeatherValues("2026-11-16T16:07:00Z", "2026-11-16T16:07:00Z",1,2,3,4,5,6,7,8,1000));
     HourlyWeatherObject hourlyWeatherObject = new HourlyWeatherObject("2026-11-16T16:07:00Z", new HourlyWeatherValues(1,2,3,4,5,6,7,1000));
     LocationWeatherForcast locationWeatherForcast = new LocationWeatherForcast(List.of(dailyWeatherObject), List.of(hourlyWeatherObject));
@@ -68,19 +65,6 @@ public class WeatherProducerApplicationIntegrationTests {
     static void configureProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
     }
-//
-//    @TestConfiguration
-//    static class TestProducerConfig {
-//        @Bean("weatherTestKafkaTemplate")
-//        KafkaTemplate<String, String> weatherTestKafkaTemplate(
-//                @Value("${spring.kafka.bootstrap-servers}") String bootstrapServers) {
-//            Map<String, Object> props = new HashMap<>();
-//            props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-//            props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-//            props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-//            return new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(props));
-//        }
-//    }
 
     @Autowired
     private KafkaTemplate<String, String> kafkaTemplate;
@@ -93,9 +77,6 @@ public class WeatherProducerApplicationIntegrationTests {
 
     @Mock
     private GeoApiClient geoApiClient;
-
-
-    private WeatherService weatherServiceMock;
 
     @Autowired
     @InjectMocks

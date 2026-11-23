@@ -54,20 +54,6 @@ class WeatherStorerApplicationTests {
 		registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
 	}
 
-	@TestConfiguration
-	static class TestProducerConfig {
-
-		@Bean("defaultRetryTopicKafkaTemplate")
-		KafkaTemplate<String, String> weatherTestKafkaTemplate(
-				@Value("${spring.kafka.bootstrap-servers}") String bootstrapServers) {
-			Map<String, Object> props = new HashMap<>();
-			props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-			props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-			props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-			return new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(props));
-		}
-	}
-
 	@Autowired
 	private KafkaTemplate<String, String> kafkaTemplate;
 
