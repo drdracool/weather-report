@@ -110,7 +110,7 @@ public class WeatherService {
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
-    @Scheduled(fixedRate = 10000)
+    @Scheduled(fixedRate = 100000)
     public void sendWeatherMessage() {
         if (targetLocationList.isEmpty()) return;
         for (var location : targetLocationList) {
