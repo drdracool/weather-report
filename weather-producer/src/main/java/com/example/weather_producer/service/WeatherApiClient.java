@@ -25,6 +25,8 @@ public class WeatherApiClient {
 
     public WeatherApiClient() {
         this.restClient = RestClient.builder()
+
+
                 .defaultHeader("accept-encoding", "deflate, gzip, br")
                 .requestFactory(new HttpComponentsClientHttpRequestFactory())
                 .build();
