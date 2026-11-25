@@ -6,7 +6,8 @@ public class LocationWeatherForcast {
     List<DailyWeatherObject> daily;
     List<HourlyWeatherObject> hourly;
 
-    public LocationWeatherForcast(List<DailyWeatherObject> daily, List<HourlyWeatherObject> hourly) {
+    public LocationWeatherForcast(
+            List<DailyWeatherObject> daily, List<HourlyWeatherObject> hourly) {
         this.daily = daily;
         this.hourly = hourly;
     }

@@ -13,7 +13,18 @@ public class DailyWeatherValues {
     private Integer uvIndexMax;
     private int weatherCodeMax;
 
-    public DailyWeatherValues(String sunriseTime, String sunsetTime, double temperatureMax, double temperatureMin, double temperatureApparentAvg, double windSpeedMax, double windGustMax, double precipitationProbabilityMax, double rainIntensityMax, Integer uvIndexMax, int weatherCodeMax) {
+    public DailyWeatherValues(
+            String sunriseTime,
+            String sunsetTime,
+            double temperatureMax,
+            double temperatureMin,
+            double temperatureApparentAvg,
+            double windSpeedMax,
+            double windGustMax,
+            double precipitationProbabilityMax,
+            double rainIntensityMax,
+            Integer uvIndexMax,
+            int weatherCodeMax) {
         this.sunriseTime = sunriseTime;
         this.sunsetTime = sunsetTime;
         this.temperatureMax = temperatureMax;

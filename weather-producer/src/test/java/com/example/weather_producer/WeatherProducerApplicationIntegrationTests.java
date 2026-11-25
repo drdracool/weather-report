@@ -1,15 +1,22 @@
 package com.example.weather_producer;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.awaitility.Awaitility.await;
+import static org.mockito.Mockito.when;
+
 import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_producer.model.Location;
 import com.example.weather_producer.model.forcastApiModels.*;
 import com.example.weather_producer.model.geoApiModels.GeoApiResponse;
 import com.example.weather_producer.model.geoApiModels.TimeZone;
-import com.example.weather_producer.model.realtimeApiModels.RealTimeData;
-import com.example.weather_producer.model.realtimeApiModels.RealTimeValue;
 import com.example.weather_producer.service.GeoApiClient;
 import com.example.weather_producer.service.WeatherApiClient;
 import com.example.weather_producer.service.WeatherService;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -29,97 +36,108 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 import tools.jackson.databind.ObjectMapper;
 
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-
-import static java.util.concurrent.TimeUnit.SECONDS;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.awaitility.Awaitility.await;
-import static org.mockito.Mockito.when;
-
 @Testcontainers
-@SpringBootTest(properties = {
-        "tomorrow.base.api.url=.",
-        "tomorrow.forecast.api.url=/weather",
-        "tomorrow.api.key=test",
-        "geoapify.api.key=test",
-        "geoapify.timezone.api.url=.",
-})
+@SpringBootTest(
+        properties = {
+            "tomorrow.base.api.url=.",
+            "tomorrow.forecast.api.url=/weather",
+            "tomorrow.api.key=test",
+            "geoapify.api.key=test",
+            "geoapify.timezone.api.url=.",
+        })
 @ExtendWith(MockitoExtension.class)
 public class WeatherProducerApplicationIntegrationTests {
     String LOCATION = "vienna";
     String NORMAL_KAFKA_MESSAGE = "{\"locations\":[\"vienna\"]}";
 
-    DailyWeatherObject dailyWeatherObject = new DailyWeatherObject("2026-11-16T16:07:00Z", new DailyWeatherValues("2026-11-16T16:07:00Z", "2026-11-16T16:07:00Z",1,2,3,4,5,6,7,8,1000));
-    HourlyWeatherObject hourlyWeatherObject = new HourlyWeatherObject("2026-11-16T16:07:00Z", new HourlyWeatherValues(1,2,3,4,5,6,7,1000));
-    LocationWeatherForcast locationWeatherForcast = new LocationWeatherForcast(List.of(dailyWeatherObject), List.of(hourlyWeatherObject));
+    DailyWeatherObject dailyWeatherObject =
+            new DailyWeatherObject(
+                    "2026-11-16T16:07:00Z",
+                    new DailyWeatherValues(
+                            "2026-11-16T16:07:00Z",
+                            "2026-11-16T16:07:00Z",
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            1000));
+    HourlyWeatherObject hourlyWeatherObject =
+            new HourlyWeatherObject(
+                    "2026-11-16T16:07:00Z", new HourlyWeatherValues(1, 2, 3, 4, 5, 6, 7, 1000));
+    LocationWeatherForcast locationWeatherForcast =
+            new LocationWeatherForcast(List.of(dailyWeatherObject), List.of(hourlyWeatherObject));
     GeoApiResponse geoApiResponse = new GeoApiResponse(List.of(new TimeZone("Europe/Vienna")));
 
-
-    @Container
-    static KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.8.0");
+    @Container static KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.8.0");
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
     }
 
-    @Autowired
-    private KafkaTemplate<String, String> kafkaTemplate;
+    @Autowired private KafkaTemplate<String, String> kafkaTemplate;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    @Autowired private ObjectMapper objectMapper;
 
-    @Mock
-    private WeatherApiClient weatherApiClient;
+    @Mock private WeatherApiClient weatherApiClient;
 
-    @Mock
-    private GeoApiClient geoApiClient;
+    @Mock private GeoApiClient geoApiClient;
 
-    @Autowired
-    @InjectMocks
-    private WeatherService weatherService;
+    @Autowired @InjectMocks private WeatherService weatherService;
 
     @Test
     void shouldUpdateTargetLocationListAfterGettingNewLocation() {
-        kafkaTemplate.send("weather-subscription-event", String.valueOf(UUID.randomUUID()), NORMAL_KAFKA_MESSAGE);
+        kafkaTemplate.send(
+                "weather-subscription-event",
+                String.valueOf(UUID.randomUUID()),
+                NORMAL_KAFKA_MESSAGE);
 
-        await()
-                .pollInterval(Duration.ofSeconds(3))
+        await().pollInterval(Duration.ofSeconds(3))
                 .atMost(10, SECONDS)
                 .untilAsserted(() -> {
                     assertThat(weatherService.getTargetLocationList().size()).isEqualTo(1);
-                    assertThat(weatherService.getTargetLocationList().getFirst().getLocation()).isEqualTo(LOCATION);
+                    assertThat(weatherService.getTargetLocationList().getFirst().getLocation())
+                            .isEqualTo(LOCATION);
                 });
     }
 
     @Test
     void shouldSendToKafkaTopicWhenScheduledTaskIsTriggered() {
-        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION)).thenReturn(new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
+        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION))
+                .thenReturn(
+                        new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
         when(geoApiClient.getTimeZone(0, 0)).thenReturn(geoApiResponse);
-//        when(weatherApiClient.getRealtimeWeather(LOCATION)).thenReturn(new RealtimeWeatherApiModel(realTimeData, new Location(0, 0, LOCATION)));
+        //        when(weatherApiClient.getRealtimeWeather(LOCATION)).thenReturn(new
+        // RealtimeWeatherApiModel(realTimeData, new Location(0, 0, LOCATION)));
 
         weatherService.handleNewLocationList(List.of(LOCATION));
         weatherService.sendWeatherMessage();
 
-        Map<String, Object> props = KafkaTestUtils.consumerProps(
-        kafka.getBootstrapServers(), "test-" + UUID.randomUUID());
+        Map<String, Object> props =
+                KafkaTestUtils.consumerProps(
+                        kafka.getBootstrapServers(), "test-" + UUID.randomUUID());
 
-        try (var consumer = new KafkaConsumer<>(props, new StringDeserializer(), new StringDeserializer())) {
+        try (var consumer =
+                new KafkaConsumer<>(props, new StringDeserializer(), new StringDeserializer())) {
             consumer.subscribe(List.of("location-weather"));
 
-            ConsumerRecord<String, String> record = KafkaTestUtils.getSingleRecord(
-                    consumer, "location-weather", Duration.ofSeconds(10));
-            WeatherKafkaMessage weatherKafkaMessage = objectMapper.readValue(record.value(), WeatherKafkaMessage.class);
+            ConsumerRecord<String, String> record =
+                    KafkaTestUtils.getSingleRecord(
+                            consumer, "location-weather", Duration.ofSeconds(10));
+            WeatherKafkaMessage weatherKafkaMessage =
+                    objectMapper.readValue(record.value(), WeatherKafkaMessage.class);
             assertThat(weatherKafkaMessage.location().equals(LOCATION));
         }
     }
 
     @Test
     void shouldRemoveLocationIfLocationNotExist() {
-        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION)).thenThrow(new IllegalArgumentException("error"));
+        when(weatherApiClient.getDailyAndHourlyWeather(LOCATION))
+                .thenThrow(new IllegalArgumentException("error"));
 
         weatherService.handleNewLocationList(List.of(LOCATION));
         assertThat(weatherService.getTargetLocationList().size()).isEqualTo(1);

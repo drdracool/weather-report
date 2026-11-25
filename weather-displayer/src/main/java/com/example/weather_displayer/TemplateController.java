@@ -1,42 +1,37 @@
 package com.example.weather_displayer;
 
-
 import com.example.core.model.dtos.PreviewWeatherData;
-import com.example.weather_displayer.model.Activity;
 import com.example.weather_displayer.model.LocationForm;
 import com.example.weather_displayer.model.calculateHelper.CurrentSelection;
 import com.example.weather_displayer.service.WeatherCalculationService;
 import com.example.weather_displayer.service.WeatherDisplayService;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-
 @Controller
 @RequestMapping("/")
 public class TemplateController {
-    @Autowired
-    WeatherDisplayService weatherDisplayService;
+    @Autowired WeatherDisplayService weatherDisplayService;
 
-    @Autowired
-    WeatherCalculationService weatherCalculationService;
+    @Autowired WeatherCalculationService weatherCalculationService;
 
     private static final String REDIRECT_HEADER = "X-Redirect";
     private static final String NOT_FOUND = "NOT_FOUND";
 
     @GetMapping("/")
-    public String index(@RequestParam(required = false) String location,
-                        @RequestParam(required = false) String activity,
-                        @RequestParam(required = false) Integer currentDay,
-                        @RequestParam(required = false) Integer currentHour,
-                        Model model) {
+    public String index(
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) String activity,
+            @RequestParam(required = false) Integer currentDay,
+            @RequestParam(required = false) Integer currentHour,
+            Model model) {
         System.out.println("index called");
         weatherCalculationService.setSelection(location, activity, currentDay, currentHour);
         populateModel(model);
@@ -63,7 +58,8 @@ public class TemplateController {
     }
 
     @PostMapping("/locations")
-    public ResponseEntity<Void> addLocation(@RequestParam String name, @RequestParam String zoneId, Model model) {
+    public ResponseEntity<Void> addLocation(
+            @RequestParam String name, @RequestParam String zoneId, Model model) {
         System.out.println("zoneId in template controller: " + zoneId);
         String location = normalize(name);
         weatherCalculationService.addNewLocation(location, zoneId);
@@ -78,7 +74,8 @@ public class TemplateController {
         String next = nextLocationAfterDelete(before, name);
         System.out.println("next: " + next);
 
-        boolean wasSelected = name.equals(weatherCalculationService.getCurrentSelection().getLocation());
+        boolean wasSelected =
+                name.equals(weatherCalculationService.getCurrentSelection().getLocation());
         System.out.println("wasSelected: " + wasSelected);
 
         weatherCalculationService.deleteLocation(name);
@@ -86,13 +83,13 @@ public class TemplateController {
         if (!wasSelected) {
             return ResponseEntity.ok().build();
         }
-        return redirectTo(next == null ? "/" : url(weatherCalculationService.getCurrentSelection(), next));
+        return redirectTo(
+                next == null ? "/" : url(weatherCalculationService.getCurrentSelection(), next));
     }
 
     private ResponseEntity<Void> redirectTo(String url) {
         return ResponseEntity.ok().header(REDIRECT_HEADER, url).build();
     }
-
 
     private String nextLocationAfterDelete(List<String> before, String deleted) {
         int index = before.indexOf(deleted);
@@ -106,19 +103,30 @@ public class TemplateController {
     private void populateModel(Model model) {
         model.addAttribute("allCities", weatherDisplayService.getAllCities());
         model.addAttribute("currentSelection", weatherCalculationService.getCurrentSelection());
-        model.addAttribute("currentSelectionDetailedInfo", weatherDisplayService.getCurrentSelectionDetailedInfo());
+        model.addAttribute(
+                "currentSelectionDetailedInfo",
+                weatherDisplayService.getCurrentSelectionDetailedInfo());
 
         model.addAttribute("locationForm", new LocationForm());
 
-        model.addAttribute("currentLocationAndActivityFiveDayScores", weatherDisplayService.getCurrentLocationAndActivityFiveDayScores());
-        model.addAttribute("currentLocationAndDayActivityScores", weatherDisplayService.getCurrentLocationAndDayActivityScores());
-        model.addAttribute("currentDayAndActivityLocationScores", weatherDisplayService.getCurrentDayAndActivityLocationScores());
+        model.addAttribute(
+                "currentLocationAndActivityFiveDayScores",
+                weatherDisplayService.getCurrentLocationAndActivityFiveDayScores());
+        model.addAttribute(
+                "currentLocationAndDayActivityScores",
+                weatherDisplayService.getCurrentLocationAndDayActivityScores());
+        model.addAttribute(
+                "currentDayAndActivityLocationScores",
+                weatherDisplayService.getCurrentDayAndActivityLocationScores());
 
         model.addAttribute("currentHourScores", weatherDisplayService.getCurrentHourScores());
         model.addAttribute("currentHourScore", weatherDisplayService.getCurrentHourScore());
 
-        model.addAttribute("activityRatingCriteriaInfo", weatherDisplayService.getWeatherSubScoreInfoMap());
-        model.addAttribute("hourlyScoreCalculationEquation", weatherDisplayService.getHourlyScoreCalculationEquation());
+        model.addAttribute(
+                "activityRatingCriteriaInfo", weatherDisplayService.getWeatherSubScoreInfoMap());
+        model.addAttribute(
+                "hourlyScoreCalculationEquation",
+                weatherDisplayService.getHourlyScoreCalculationEquation());
     }
 
     private String url(CurrentSelection currentSelection, String location) {
@@ -127,7 +135,8 @@ public class TemplateController {
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentSelection.getCurrentDay())
                 .queryParam("currentHour", currentSelection.getCurrentHour())
-                .build().toUriString();
+                .build()
+                .toUriString();
     }
 
     private static String normalize(String name) {

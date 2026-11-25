@@ -24,39 +24,36 @@ public class WeatherApiClient {
     private String realtimeApiUrl;
 
     public WeatherApiClient() {
-        this.restClient = RestClient.builder()
-
-
-                .defaultHeader("accept-encoding", "deflate, gzip, br")
-                .requestFactory(new HttpComponentsClientHttpRequestFactory())
-                .build();
+        this.restClient =
+                RestClient.builder()
+                        .defaultHeader("accept-encoding", "deflate, gzip, br")
+                        .requestFactory(new HttpComponentsClientHttpRequestFactory())
+                        .build();
     }
 
     public WeatherAPIModel getDailyAndHourlyWeather(String location) {
-        return restClient.get()
+        return restClient
+                .get()
                 .uri(baseApiUrl + forecastApiUrl, location, apiKey)
                 .retrieve()
                 .onStatus(
                         status -> status.value() == 400,
                         (request, response) -> {
                             throw new IllegalArgumentException(response.getStatusText());
-                        }
-                )
+                        })
                 .body(WeatherAPIModel.class);
     }
 
     public RealtimeWeatherApiModel getRealtimeWeather(String location) {
-        return restClient.get()
+        return restClient
+                .get()
                 .uri(baseApiUrl + realtimeApiUrl, location, apiKey)
                 .retrieve()
                 .onStatus(
                         status -> status.value() == 400,
                         (request, response) -> {
                             throw new IllegalArgumentException(response.getStatusText());
-                        }
-                )
+                        })
                 .body(RealtimeWeatherApiModel.class);
     }
-
-
 }

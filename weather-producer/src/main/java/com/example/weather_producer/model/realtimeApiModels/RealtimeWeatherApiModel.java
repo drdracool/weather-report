@@ -27,16 +27,3 @@ public class RealtimeWeatherApiModel {
         this.location = location;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

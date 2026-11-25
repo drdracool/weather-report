@@ -7,7 +7,8 @@ public class LocationAllDaysScores {
     String name;
     List<DailyActivitiesScore> dailyActivitiesScores;
 
-    public LocationAllDaysScores(String location, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
+    public LocationAllDaysScores(
+            String location, String name, List<DailyActivitiesScore> dailyActivitiesScores) {
         this.location = location;
         this.name = name;
         this.dailyActivitiesScores = dailyActivitiesScores;
@@ -37,4 +38,3 @@ public class LocationAllDaysScores {
         this.dailyActivitiesScores = dailyActivitiesScores;
     }
 }
-

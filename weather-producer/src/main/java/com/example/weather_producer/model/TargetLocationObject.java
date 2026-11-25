@@ -2,7 +2,7 @@ package com.example.weather_producer.model;
 
 public class TargetLocationObject {
     String location;
-    String zoneId="";
+    String zoneId = "";
 
     public TargetLocationObject(String location) {
         this.location = location;

@@ -1,6 +1,6 @@
 package com.example.weather_storer.exception;
 
-public class BrokenWeatherDataFromKafkaException extends RuntimeException{
+public class BrokenWeatherDataFromKafkaException extends RuntimeException {
     private String message;
 
     public BrokenWeatherDataFromKafkaException() {}

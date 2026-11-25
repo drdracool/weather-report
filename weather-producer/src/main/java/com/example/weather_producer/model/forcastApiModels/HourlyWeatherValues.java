@@ -10,7 +10,15 @@ public class HourlyWeatherValues {
     private Integer uvIndex;
     private int weatherCode;
 
-    public HourlyWeatherValues(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, Integer uvIndex, int weatherCode) {
+    public HourlyWeatherValues(
+            double temperature,
+            double temperatureApparent,
+            double precipitationProbability,
+            double windSpeed,
+            double rainIntensity,
+            double windGust,
+            Integer uvIndex,
+            int weatherCode) {
         this.temperature = temperature;
         this.temperatureApparent = temperatureApparent;
         this.precipitationProbability = precipitationProbability;

@@ -28,6 +28,4 @@ public class WeatherAPIModel {
     public void setTimelines(LocationWeatherForcast timelines) {
         this.timelines = timelines;
     }
-
 }
-

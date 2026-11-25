@@ -8,8 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class WeatherProducerApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(WeatherProducerApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(WeatherProducerApplication.class, args);
+    }
 }

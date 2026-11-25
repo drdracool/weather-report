@@ -1,11 +1,7 @@
 package com.example.weather_storer.entity;
 
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
-
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
-import java.util.Date;
 
 @Entity
 @Table(name = "hourly_weather")
@@ -13,6 +9,7 @@ public class HourlyWeatherEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String location;
     private String name;
     private LocalDate date;
@@ -27,7 +24,20 @@ public class HourlyWeatherEntity {
     private int weatherCode;
     private String weatherCodeDescription;
 
-    public HourlyWeatherEntity(String location, String name, LocalDate date, int hour, double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, double rainIntensity, double windGust, int uvIndex, int weatherCode, String weatherCodeDescription) {
+    public HourlyWeatherEntity(
+            String location,
+            String name,
+            LocalDate date,
+            int hour,
+            double temperature,
+            double temperatureApparent,
+            double precipitationProbability,
+            double windSpeed,
+            double rainIntensity,
+            double windGust,
+            int uvIndex,
+            int weatherCode,
+            String weatherCodeDescription) {
         this.location = location;
         this.name = name;
         this.date = date;
@@ -43,8 +53,7 @@ public class HourlyWeatherEntity {
         this.weatherCodeDescription = weatherCodeDescription;
     }
 
-    public HourlyWeatherEntity() {
-    }
+    public HourlyWeatherEntity() {}
 
     public Long getId() {
         return id;

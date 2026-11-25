@@ -21,7 +21,8 @@ public class GeoApiClient {
     }
 
     public GeoApiResponse getTimeZone(double lat, double lon) {
-        return restClient.get()
+        return restClient
+                .get()
                 .uri(geoApiUrl, lat, lon, geoApiKey)
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
@@ -29,8 +30,7 @@ public class GeoApiClient {
                         status -> status.value() != 200,
                         (request, response) -> {
                             throw new IllegalArgumentException(response.getStatusText());
-                        }
-                )
+                        })
                 .body(GeoApiResponse.class);
     }
 }

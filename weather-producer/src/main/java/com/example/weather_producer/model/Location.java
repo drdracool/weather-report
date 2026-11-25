@@ -1,6 +1,5 @@
 package com.example.weather_producer.model;
 
-
 public class Location {
     public float getLat() {
         return lat;

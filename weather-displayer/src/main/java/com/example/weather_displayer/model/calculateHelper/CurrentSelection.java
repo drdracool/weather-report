@@ -9,10 +9,10 @@ public class CurrentSelection {
     Integer currentDay;
     Integer currentHour;
 
-    public CurrentSelection() {
-    }
+    public CurrentSelection() {}
 
-    public CurrentSelection(String location, Activity activity, Integer currentDay, Integer currentHour) {
+    public CurrentSelection(
+            String location, Activity activity, Integer currentDay, Integer currentHour) {
         this.location = location;
         this.activity = activity;
         this.currentDay = currentDay;
@@ -25,7 +25,8 @@ public class CurrentSelection {
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentDay + 1)
                 .queryParam("currentHour", currentSelection.getCurrentHour())
-                .build().toUriString();
+                .build()
+                .toUriString();
     }
 
     public String minus1DayUrl(CurrentSelection currentSelection) {
@@ -34,7 +35,8 @@ public class CurrentSelection {
                 .queryParam("activity", currentSelection.getActivity())
                 .queryParam("currentDay", currentDay - 1)
                 .queryParam("currentHour", currentSelection.getCurrentHour())
-                .build().toUriString();
+                .build()
+                .toUriString();
     }
 
     public String getLocation() {

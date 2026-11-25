@@ -1,7 +1,6 @@
 package com.example.weather_producer.model.geoApiModels;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -20,4 +19,3 @@ public class GeoApiResponse {
         this.timezones = timezones;
     }
 }
-

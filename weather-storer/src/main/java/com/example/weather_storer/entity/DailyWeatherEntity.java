@@ -1,9 +1,7 @@
 package com.example.weather_storer.entity;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
 
 @Entity
 @Table(name = "daily_weather")
@@ -11,6 +9,7 @@ public class DailyWeatherEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String location;
     private String name;
     private LocalDate time;
@@ -25,10 +24,22 @@ public class DailyWeatherEntity {
     private int weatherCodeMax;
     private String weatherCodeDescription;
 
-    public DailyWeatherEntity() {
-    }
+    public DailyWeatherEntity() {}
 
-    public DailyWeatherEntity(String location, String name, LocalDate time, double temperatureMax, double temperatureMin, double temperatureApparentAvg, double windSpeedMax, double windGustMax, double precipitationProbabilityMax, double rainIntensityMax, int uvIndexMax, int weatherCodeMax, String weatherCodeDescription) {
+    public DailyWeatherEntity(
+            String location,
+            String name,
+            LocalDate time,
+            double temperatureMax,
+            double temperatureMin,
+            double temperatureApparentAvg,
+            double windSpeedMax,
+            double windGustMax,
+            double precipitationProbabilityMax,
+            double rainIntensityMax,
+            int uvIndexMax,
+            int weatherCodeMax,
+            String weatherCodeDescription) {
         this.location = location;
         this.name = name;
         this.time = time;

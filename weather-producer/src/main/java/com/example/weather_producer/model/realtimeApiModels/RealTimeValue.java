@@ -11,7 +11,16 @@ public class RealTimeValue {
     private double pressureSeaLevel;
     private int weatherCode;
 
-    public RealTimeValue(double temperature, double temperatureApparent, double precipitationProbability, double windSpeed, int humidity, int uvIndex, double visibility, double pressureSeaLevel, int weatherCode) {
+    public RealTimeValue(
+            double temperature,
+            double temperatureApparent,
+            double precipitationProbability,
+            double windSpeed,
+            int humidity,
+            int uvIndex,
+            double visibility,
+            double pressureSeaLevel,
+            int weatherCode) {
         this.temperature = temperature;
         this.temperatureApparent = temperatureApparent;
         this.precipitationProbability = precipitationProbability;

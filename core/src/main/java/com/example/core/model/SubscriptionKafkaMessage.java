@@ -1,3 +1,3 @@
 package com.example.core.model;
 
-public record SubscriptionKafkaMessage(String subscriptionRequest, String location) { }
+public record SubscriptionKafkaMessage(String subscriptionRequest, String location) {}

@@ -9,5 +9,4 @@ public record RealtimePreview(
         int uvIndex,
         double visibility,
         double pressureSeaLevel,
-        String weatherCodeDescription
-) {}
+        String weatherCodeDescription) {}

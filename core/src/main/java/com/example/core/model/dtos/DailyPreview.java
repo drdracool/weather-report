@@ -8,5 +8,4 @@ public record DailyPreview(
         int uvIndexMax,
         String sunriseTime,
         String sunsetTime,
-        String weatherCodeDescription
-) {}
+        String weatherCodeDescription) {}

@@ -4,7 +4,6 @@ public class HourlyWeatherObject {
     private String time;
     private HourlyWeatherValues values;
 
-
     public HourlyWeatherObject(String time, HourlyWeatherValues values) {
         this.time = time;
         this.values = values;
@@ -25,5 +24,4 @@ public class HourlyWeatherObject {
     public void setValues(HourlyWeatherValues values) {
         this.values = values;
     }
-
 }

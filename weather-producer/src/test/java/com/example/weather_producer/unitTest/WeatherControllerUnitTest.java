@@ -1,5 +1,8 @@
 package com.example.weather_producer.unitTest;
 
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
 import com.example.weather_producer.WeatherController;
 import com.example.weather_producer.service.WeatherService;
 import org.junit.jupiter.api.Test;
@@ -8,18 +11,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-
 @ExtendWith(MockitoExtension.class)
 public class WeatherControllerUnitTest {
     String LOCATION = "vienna";
 
-    @Mock
-    private WeatherService weatherService;
+    @Mock private WeatherService weatherService;
 
-    @InjectMocks
-    private WeatherController weatherController;
+    @InjectMocks private WeatherController weatherController;
 
     @Test
     void shouldReturnWeatherAPIModelWhenCallingGetWeatherForcast() {

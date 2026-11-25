@@ -10,10 +10,9 @@ public class JacksonConfig {
 
     @Bean
     JsonMapperBuilderCustomizer strictDeserialization() {
-        return builder -> builder.enable(
-                DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES,
-                DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES
-        );
+        return builder ->
+                builder.enable(
+                        DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES,
+                        DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES);
     }
-
 }

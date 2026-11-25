@@ -3,7 +3,6 @@ package com.example.weather_displayer.model;
 public class LocationForm {
     private String name;
 
-
     public String getName() {
         return name;
     }
@@ -12,4 +11,3 @@ public class LocationForm {
         this.name = name;
     }
 }
-

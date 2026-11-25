@@ -11,8 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class WeatherController {
-    @Autowired
-    private WeatherService weatherService;
+    @Autowired private WeatherService weatherService;
 
     @GetMapping("/getWeatherForecast")
     public WeatherAPIModel getWeatherForecast(@RequestHeader("location") String location) {
@@ -25,7 +24,8 @@ public class WeatherController {
     }
 
     @GetMapping("/getInitialWeatherData")
-    public WeatherKafkaMessage getInitialWeatherData(@RequestHeader("location") String location, @RequestHeader("zoneId") String zoneId) {
+    public WeatherKafkaMessage getInitialWeatherData(
+            @RequestHeader("location") String location, @RequestHeader("zoneId") String zoneId) {
         System.out.println("controller zoneId: " + zoneId);
         return weatherService.getInitialWeatherData(location, zoneId);
     }
