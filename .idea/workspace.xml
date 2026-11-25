@@ -4,58 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="changing of entire build kotlin structure">
+    <list default="true" id="49e2592d-5778-4d7d-8f68-7c0d23b31be8" name="Changes" comment="Apply spotless">
+      <change afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/RestClientConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/buildSrc/src/main/kotlin/java-common-conventions.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/src/main/kotlin/java-common-conventions.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/CoreApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/CoreApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/LocationList.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/LocationList.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/SubscriptionKafkaMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/SubscriptionKafkaMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyPreview.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyPreview.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyWeatherDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/DailyWeatherDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/HourlyPreview.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/HourlyPreview.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/HourlyWeatherDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/HourlyWeatherDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/PreviewWeatherData.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/PreviewWeatherData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/RealtimePreview.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/RealtimePreview.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/WeatherKafkaMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/main/java/com/example/core/model/dtos/WeatherKafkaMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/test/java/com/example/core/CoreApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/core/src/test/java/com/example/core/CoreApplicationTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/TemplateController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherDisplayerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/WeatherDisplayerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/Activity.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/Activity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/LocationForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/LocationForm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityScoreObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/ActivityScoreObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CalculationBasis.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CalculationBasis.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentHourScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentHourScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentSelection.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/CurrentSelection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/DailyActivitiesScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/DailyActivitiesScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/LocationAllDaysScores.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/LocationAllDaysScores.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/RatingSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/RatingSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherField.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/calculateHelper/WeatherField.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentDayAndActivityLocationScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentDayAndActivityLocationScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentLocationAndActivityDailyScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentLocationAndActivityDailyScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentLocationAndDayActivityScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentLocationAndDayActivityScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentSelectionDetailedInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/CurrentSelectionDetailedInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/WeatherSubScoreInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/WeatherSubScoreInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/WeatherSubScoreValue.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/model/displayHelper/WeatherSubScoreValue.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherCalculationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/main/java/com/example/weather_displayer/service/WeatherDisplayService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-displayer/src/test/java/com/example/weather_displayer/WeatherDisplayerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-displayer/src/test/java/com/example/weather_displayer/WeatherDisplayerApplicationTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherApiClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherApiClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/WeatherStorerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/JacksonConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/JacksonConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaConsumerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/config/KafkaProducerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/controller/WeatherController.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/controller/WeatherController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/entity/DailyWeatherEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/entity/DailyWeatherEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/entity/HourlyWeatherEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/entity/HourlyWeatherEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/exception/BrokenWeatherDataFromKafkaException.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/exception/BrokenWeatherDataFromKafkaException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/repository/DailyWeatherRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/repository/DailyWeatherRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/repository/HourlyWeatherRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/repository/HourlyWeatherRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/SubscriptionKafkaProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/SubscriptionKafkaProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherMessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherMessageConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-producer/src/main/java/com/example/weather_producer/service/WeatherService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/main/java/com/example/weather_storer/service/WeatherService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/weather-storer/src/test/java/com/example/weather_storer/WeatherStorerApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,61 +86,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0281994421630487" />
-      <entry key="MS500" value="2.032716099417178" />
-      <entry key="S2" value="4.672302786477495" />
-      <entry key="S5" value="7.299916860415965" />
-      <entry key="S10" value="8.854017857530053" />
-      <entry key="S30" value="10.204986565364424" />
-      <entry key="S60" value="10.597670494943003" />
-      <entry key="M2" value="10.902383609112979" />
-      <entry key="M5" value="11.666133908487396" />
-      <entry key="M10" value="12.44256968433636" />
-      <entry key="M15" value="12.844718463104604" />
-      <entry key="M30" value="13.353678299667475" />
-      <entry key="H1" value="13.65743911411421" />
-      <entry key="H2" value="13.83666767701487" />
-      <entry key="H4" value="14.91967850252843" />
-      <entry key="D1" value="72.34567932966279" />
-      <entry key="W1" value="823.6123049927409" />
+      <entry key="MS100" value="9.547223314074328E-13" />
+      <entry key="MS500" value="0.00451152906804095" />
+      <entry key="S2" value="0.5056085501978116" />
+      <entry key="S5" value="1.4510962023068714" />
+      <entry key="S10" value="2.081676145855222" />
+      <entry key="S30" value="2.6546931124385726" />
+      <entry key="S60" value="2.839085734846005" />
+      <entry key="M2" value="3.189300651542321" />
+      <entry key="M5" value="4.857680024554004" />
+      <entry key="M10" value="8.19187342542531" />
+      <entry key="M15" value="11.34262172273059" />
+      <entry key="M30" value="17.632085441926655" />
+      <entry key="H1" value="23.030985428056987" />
+      <entry key="H2" value="26.633721306556794" />
+      <entry key="H4" value="29.611681770901118" />
+      <entry key="D1" value="87.95254708671237" />
+      <entry key="W1" value="838.5419454984965" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.059038E-316" />
-      <entry key="S60" value="1.749010550735965E-158" />
-      <entry key="M2" value="1.322501625986133E-79" />
-      <entry key="M5" value="2.809043637499403E-32" />
-      <entry key="M10" value="1.6760201781301452E-16" />
-      <entry key="M15" value="3.039854721495258E-11" />
-      <entry key="M30" value="5.513488046720639E-6" />
-      <entry key="H1" value="0.0023508710534209925" />
-      <entry key="H2" value="0.05924748225852615" />
-      <entry key="H4" value="0.9973404903348664" />
-      <entry key="D1" value="44.323790005519015" />
-      <entry key="W1" value="472.4335826024429" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.000000000000186" />
+      <entry key="S30" value="1.000159169511311" />
+      <entry key="S60" value="1.0327634485146338" />
+      <entry key="M2" value="1.4992690398352333" />
+      <entry key="M5" value="3.7569211071261526" />
+      <entry key="M10" value="6.221937656210621" />
+      <entry key="M15" value="7.591544893249159" />
+      <entry key="M30" value="9.44113315494281" />
+      <entry key="H1" value="10.614703601345484" />
+      <entry key="H2" value="11.324941588942368" />
+      <entry key="H4" value="12.528855147450658" />
+      <entry key="D1" value="55.49460183973902" />
+      <entry key="W1" value="483.2487215262479" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7414247019407507" />
-      <entry key="MS500" value="1.9340909744014563" />
-      <entry key="S2" value="4.588129381477436" />
-      <entry key="S5" value="7.222098859330693" />
-      <entry key="S10" value="8.799678548217292" />
-      <entry key="S30" value="10.182084239054088" />
-      <entry key="S60" value="10.585418881056121" />
-      <entry key="M2" value="10.895458088482572" />
-      <entry key="M5" value="11.662214814109094" />
-      <entry key="M10" value="12.440082175581992" />
-      <entry key="M15" value="12.842889217075589" />
-      <entry key="M30" value="13.352665031480443" />
-      <entry key="H1" value="13.659249233225612" />
-      <entry key="H2" value="13.895622076829264" />
-      <entry key="H4" value="15.916735869068438" />
-      <entry key="D1" value="116.6681970890714" />
-      <entry key="W1" value="1296.0439670311025" />
+      <entry key="MS100" value="1.7071253861570767E-6" />
+      <entry key="MS500" value="0.07413977156203498" />
+      <entry key="S2" value="0.9953453363893777" />
+      <entry key="S5" value="2.187012597898111" />
+      <entry key="S10" value="2.9347673158633203" />
+      <entry key="S30" value="3.6018421867085384" />
+      <entry key="S60" value="3.843540409939105" />
+      <entry key="M2" value="4.663769791789123" />
+      <entry key="M5" value="8.582599562617306" />
+      <entry key="M10" value="14.385899956097001" />
+      <entry key="M15" value="18.911197997046948" />
+      <entry key="M30" value="27.058756964796064" />
+      <entry key="H1" value="33.637489663982564" />
+      <entry key="H2" value="37.95427110558883" />
+      <entry key="H4" value="42.13814350225629" />
+      <entry key="D1" value="143.44553344983552" />
+      <entry key="W1" value="1321.7886988447224" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -293,13 +246,13 @@
       <recent name="com.example.weather_displayer.model" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.weather-report [spotlessApply]">
+  <component name="RunManager" selected="Spring Boot.WeatherProducerApplication">
     <configuration name="All" type="CompoundRunConfigurationType">
       <toRun name="WeatherProducerApplication" type="SpringBootApplicationConfigurationType" />
       <toRun name="WeatherStorerApplication" type="SpringBootApplicationConfigurationType" />
       <method v="2" />
     </configuration>
-    <configuration name="weather-report [:buildSrc:build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="WeatherStorerApplicationTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -310,16 +263,18 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value=":buildSrc:build" />
+            <option value=":weather-storer:test" />
+            <option value="--tests" />
+            <option value="&quot;com.example.weather_storer.WeatherStorerApplicationTests&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
       <GradleProfilingDisabled>false</GradleProfilingDisabled>
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
@@ -495,10 +450,10 @@
     </configuration>
     <list>
       <item itemvalue="Compound.All" />
+      <item itemvalue="Gradle.WeatherStorerApplicationTests" />
       <item itemvalue="Gradle.weather-report [spotlessCheck]" />
       <item itemvalue="Gradle.weather-report [spotlessApply]" />
       <item itemvalue="Gradle.weather-report [spotlessJavaApply]" />
-      <item itemvalue="Gradle.weather-report [:buildSrc:build]" />
       <item itemvalue="Gradle.weather-report [clean]" />
       <item itemvalue="Spring Boot.WeatherStorerApplication" />
       <item itemvalue="Spring Boot.WeatherProducerApplication" />
@@ -507,11 +462,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.WeatherStorerApplicationTests" />
         <item itemvalue="Gradle.weather-report [spotlessApply]" />
         <item itemvalue="Gradle.weather-report [spotlessCheck]" />
         <item itemvalue="Gradle.weather-report [spotlessJavaApply]" />
         <item itemvalue="Gradle.weather-report [clean]" />
-        <item itemvalue="Gradle.weather-report [:buildSrc:build]" />
       </list>
     </recent_temporary>
   </component>
@@ -557,7 +512,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="temp" />
     <MESSAGE value="changing of entire build kotlin structure" />
-    <option name="LAST_COMMIT_MESSAGE" value="changing of entire build kotlin structure" />
+    <MESSAGE value="Apply spotless" />
+    <option name="LAST_COMMIT_MESSAGE" value="Apply spotless" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

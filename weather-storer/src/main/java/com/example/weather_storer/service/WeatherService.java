@@ -21,7 +21,7 @@ import org.springframework.http.*;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -32,6 +32,9 @@ public class WeatherService {
     @Autowired private HourlyWeatherRepository hourlyWeatherRepository;
 
     @Autowired private SubscriptionKafkaProducer subscriptionKafkaProducer;
+
+    @Autowired
+    private RestClient restClient;
 
     private final List<String> targetLocationList = new ArrayList<>();
 
@@ -86,17 +89,17 @@ public class WeatherService {
     }
 
     public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
-        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
         headers.set("location", location);
         headers.set("zoneId", zoneId);
         try {
             ResponseEntity<WeatherKafkaMessage> response =
-                    restTemplate.exchange(
-                            "http://localhost:8080/getInitialWeatherData",
-                            HttpMethod.GET,
-                            new HttpEntity<>(headers),
-                            new ParameterizedTypeReference<>() {});
+                    restClient.get()
+                            .uri("http://localhost:8080/getInitialWeatherData")
+                            .header("location", location)
+                            .header("zoneId", zoneId)
+                            .retrieve()
+                            .toEntity(WeatherKafkaMessage.class);
             return response.getBody();
         } catch (HttpStatusCodeException e) {
             System.out.println(e);
@@ -105,16 +108,15 @@ public class WeatherService {
     }
 
     public PreviewWeatherData getWeatherPreview(String location) {
-        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
         HttpHeaders headers = new HttpHeaders();
         headers.set("location", location);
         try {
             ResponseEntity<PreviewWeatherData> response =
-                    restTemplate.exchange(
-                            "http://localhost:8080/getWeatherPreview",
-                            HttpMethod.GET,
-                            new HttpEntity<>(headers),
-                            new ParameterizedTypeReference<>() {});
+                    restClient.get()
+                            .uri("http://localhost:8080/getWeatherPreview")
+                            .header("location", location)
+                            .retrieve()
+                            .toEntity(PreviewWeatherData.class);
             return response.getBody();
         } catch (HttpStatusCodeException e) {
             System.out.println(e);

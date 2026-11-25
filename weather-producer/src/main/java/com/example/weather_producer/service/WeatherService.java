@@ -123,7 +123,7 @@ public class WeatherService {
                 getWeatherCodeDescription(value.getWeatherCodeMax()));
     }
 
-    @Scheduled(fixedRate = 100000)
+    @Scheduled(fixedRate = 10000)
     public void sendWeatherMessage() {
         if (targetLocationList.isEmpty()) return;
         Iterator<TargetLocationObject> iterator = targetLocationList.iterator();
