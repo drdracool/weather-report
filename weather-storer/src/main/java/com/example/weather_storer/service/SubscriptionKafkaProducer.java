@@ -14,9 +14,6 @@ public class SubscriptionKafkaProducer {
     @Autowired private ObjectMapper objectMapper;
 
     public void sendMessage(LocationList locationList) {
-        System.out.println(
-                "objectMapper.writeValueAsString(locationList): "
-                        + objectMapper.writeValueAsString(locationList));
         kafkaTemplate.send(
                 "weather-subscription-event",
                 UUID.randomUUID().toString(),

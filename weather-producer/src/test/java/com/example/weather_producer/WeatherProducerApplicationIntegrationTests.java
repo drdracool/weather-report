@@ -111,8 +111,6 @@ public class WeatherProducerApplicationIntegrationTests {
                 .thenReturn(
                         new WeatherAPIModel(locationWeatherForcast, new Location(0, 0, "vienna")));
         when(geoApiClient.getTimeZone(0, 0)).thenReturn(geoApiResponse);
-        //        when(weatherApiClient.getRealtimeWeather(LOCATION)).thenReturn(new
-        // RealtimeWeatherApiModel(realTimeData, new Location(0, 0, LOCATION)));
 
         weatherService.handleNewLocationList(List.of(LOCATION));
         weatherService.sendWeatherMessage();

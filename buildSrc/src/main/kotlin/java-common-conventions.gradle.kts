@@ -13,8 +13,15 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation ("org.apache.httpcomponents.client5:httpclient5")
+    implementation("org.springframework.boot:spring-boot-starter-kafka")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
+    testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+    testImplementation("org.testcontainers:testcontainers-kafka")
+    testImplementation("org.mockito:mockito-core:5.+")
+    //testImplementation("org.junit.jupiter:junit-jupiter-params:6.0.3")
+    //mockitoAgent("org.mockito:mockito-core") { isTransitive = false }
 }
 
 
