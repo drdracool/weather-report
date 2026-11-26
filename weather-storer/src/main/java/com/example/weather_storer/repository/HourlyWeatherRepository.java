@@ -9,4 +9,6 @@ public interface HourlyWeatherRepository extends JpaRepository<HourlyWeatherEnti
     void deleteByLocation(String location);
 
     List<HourlyWeatherEntity> findByLocationAndDate(String location, LocalDate date);
+
+    boolean existsByLocation(String location);
 }

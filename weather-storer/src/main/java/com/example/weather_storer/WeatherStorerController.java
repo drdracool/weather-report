@@ -3,6 +3,7 @@ package com.example.weather_storer;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
 import com.example.core.model.dtos.PreviewWeatherData;
+import com.example.weather_storer.service.ProducerApiClient;
 import com.example.weather_storer.service.WeatherService;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class WeatherStorerController {
 
     @Autowired private WeatherService weatherService;
+
+    @Autowired private ProducerApiClient producerApiClient;
 
     @GetMapping("/locations")
     public List<String> getCities() {
@@ -37,7 +40,7 @@ public class WeatherStorerController {
 
     @GetMapping("/getWeatherPreview")
     public PreviewWeatherData getWeatherPreview(@RequestHeader("location") String location) {
-        return weatherService.getWeatherPreview(location);
+        return producerApiClient.getWeatherPreview(location);
     }
 
     @GetMapping("/addNewLocation")

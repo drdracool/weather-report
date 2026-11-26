@@ -5,7 +5,6 @@ import static org.springframework.http.HttpStatus.*;
 import com.example.core.model.*;
 import com.example.core.model.dtos.DailyWeatherDTO;
 import com.example.core.model.dtos.HourlyWeatherDTO;
-import com.example.core.model.dtos.PreviewWeatherData;
 import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_storer.entity.DailyWeatherEntity;
 import com.example.weather_storer.entity.HourlyWeatherEntity;
@@ -16,12 +15,8 @@ import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpStatusCodeException;
-import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -33,12 +28,9 @@ public class WeatherService {
 
     @Autowired private SubscriptionKafkaProducer subscriptionKafkaProducer;
 
-    @Autowired
-    private RestClient restClient;
+    @Autowired private ProducerApiClient producerApiClient;
 
     private final List<String> targetLocationList = new ArrayList<>();
-
-    //    private List<String> targetLocationList = List.of("vienna", "shanghai", "tokyo");
 
     @PostConstruct
     private void initialize() {
@@ -69,7 +61,8 @@ public class WeatherService {
 
         subscriptionKafkaProducer.sendMessage(new LocationList(List.of(location)));
 
-        WeatherKafkaMessage weatherKafkaMessage = getInitialWeatherData(location, zoneId);
+        WeatherKafkaMessage weatherKafkaMessage =
+                producerApiClient.getInitialWeatherData(location, zoneId);
         upsertWeather(weatherKafkaMessage);
 
         targetLocationList.add(location);
@@ -77,50 +70,18 @@ public class WeatherService {
     }
 
     public void upsertWeather(WeatherKafkaMessage message) {
-        dailyWeatherRepository.deleteByLocation(message.location());
+        if (dailyWeatherRepository.existsByLocation(message.location())) {
+            dailyWeatherRepository.deleteByLocation(message.location());
+        }
         for (var dailyWeather : message.daily()) {
             saveDailyWeatherData(dailyWeather);
         }
 
-        hourlyWeatherRepository.deleteByLocation(message.location());
+        if (hourlyWeatherRepository.existsByLocation(message.location())) {
+            hourlyWeatherRepository.deleteByLocation(message.location());
+        }
         for (var hourlyWeather : message.hourly()) {
             saveHourlyWeatherData(hourlyWeather);
-        }
-    }
-
-    public WeatherKafkaMessage getInitialWeatherData(String location, String zoneId) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("location", location);
-        headers.set("zoneId", zoneId);
-        try {
-            ResponseEntity<WeatherKafkaMessage> response =
-                    restClient.get()
-                            .uri("http://localhost:8080/getInitialWeatherData")
-                            .header("location", location)
-                            .header("zoneId", zoneId)
-                            .retrieve()
-                            .toEntity(WeatherKafkaMessage.class);
-            return response.getBody();
-        } catch (HttpStatusCodeException e) {
-            System.out.println(e);
-            throw new ResponseStatusException(INTERNAL_SERVER_ERROR, "Failed to get initial data");
-        }
-    }
-
-    public PreviewWeatherData getWeatherPreview(String location) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("location", location);
-        try {
-            ResponseEntity<PreviewWeatherData> response =
-                    restClient.get()
-                            .uri("http://localhost:8080/getWeatherPreview")
-                            .header("location", location)
-                            .retrieve()
-                            .toEntity(PreviewWeatherData.class);
-            return response.getBody();
-        } catch (HttpStatusCodeException e) {
-            System.out.println(e);
-            throw new ResponseStatusException(NOT_FOUND, "Location not found");
         }
     }
 
