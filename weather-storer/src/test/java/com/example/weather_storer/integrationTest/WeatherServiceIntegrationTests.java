@@ -18,28 +18,13 @@ import com.example.weather_storer.service.WeatherService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.kafka.KafkaContainer;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @SpringBootTest
-@Testcontainers
-@ExtendWith(MockitoExtension.class)
-@DirtiesContext
-public class WeatherServiceIntegrationTests {
+public class WeatherServiceIntegrationTests extends BaseIntegrationTest {
     String newLocation = "tokyo";
     String newZoneId = "Asia/Tokyo";
 
@@ -77,35 +62,6 @@ public class WeatherServiceIntegrationTests {
             new WeatherKafkaMessage(
                     newLocation, List.of(dailyWeatherDTO), List.of(hourlyWeatherDTO));
 
-    @Container
-    static PostgreSQLContainer postgres =
-            new PostgreSQLContainer("postgres:18")
-                    .withDatabaseName("integration-tests-db")
-                    .withUsername("sa")
-                    .withPassword("sa");
-
-    @Container static KafkaContainer kafka = new KafkaContainer("apache/kafka-native:3.8.0");
-
-    @BeforeAll
-    static void startContainers() {
-        postgres.start();
-        kafka.start();
-    }
-
-    @AfterAll
-    static void stopContainers() {
-        postgres.stop();
-        kafka.stop();
-    }
-
-    @DynamicPropertySource
-    static void configureProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", postgres::getJdbcUrl);
-        registry.add("spring.datasource.username", postgres::getUsername);
-        registry.add("spring.datasource.password", postgres::getPassword);
-        registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
-    }
-
     @MockitoBean private SubscriptionKafkaProducer subscriptionKafkaProducer;
 
     @Autowired private DailyWeatherRepository dailyWeatherRepository;
@@ -114,7 +70,7 @@ public class WeatherServiceIntegrationTests {
 
     @MockitoBean private ProducerApiClient producerApiClient;
 
-    @Autowired @InjectMocks private WeatherService weatherService;
+    @Autowired private WeatherService weatherService;
 
     @Test
     void shouldSendMessageAndRequestWeatherWhenAddingNewLocation() {
