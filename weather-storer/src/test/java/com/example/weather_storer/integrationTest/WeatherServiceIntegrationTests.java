@@ -1,8 +1,9 @@
 package com.example.weather_storer.integrationTest;
 
-import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
+import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.example.core.model.LocationList;
@@ -12,13 +13,11 @@ import com.example.core.model.dtos.WeatherKafkaMessage;
 import com.example.weather_storer.repository.DailyWeatherRepository;
 import com.example.weather_storer.repository.HourlyWeatherRepository;
 import com.example.weather_storer.service.ProducerApiClient;
+import com.example.weather_storer.service.SubscriptionKafkaProducer;
 import com.example.weather_storer.service.WeatherService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.apache.kafka.clients.consumer.KafkaConsumer;
-import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -27,7 +26,7 @@ import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -35,11 +34,11 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
-import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @Testcontainers
 @ExtendWith(MockitoExtension.class)
+@DirtiesContext
 public class WeatherServiceIntegrationTests {
     String newLocation = "tokyo";
     String newZoneId = "Asia/Tokyo";
@@ -107,11 +106,11 @@ public class WeatherServiceIntegrationTests {
         registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
     }
 
+    @MockitoBean private SubscriptionKafkaProducer subscriptionKafkaProducer;
+
     @Autowired private DailyWeatherRepository dailyWeatherRepository;
 
     @Autowired private HourlyWeatherRepository hourlyWeatherRepository;
-
-    @Autowired private ObjectMapper objectMapper;
 
     @MockitoBean private ProducerApiClient producerApiClient;
 
@@ -119,39 +118,22 @@ public class WeatherServiceIntegrationTests {
 
     @Test
     void shouldSendMessageAndRequestWeatherWhenAddingNewLocation() {
-        when(producerApiClient.getInitialWeatherData(anyString(), anyString()))
+        when(producerApiClient.getInitialWeatherData(newLocation, newZoneId))
                 .thenReturn(weatherKafkaMessage);
         assertEquals(1, weatherService.getTargetLocationList().size());
 
         List<DailyWeatherDTO> dailyWeatherDTOS =
                 weatherService.addNewLocation(newLocation, newZoneId);
 
-        Map<String, Object> props =
-                KafkaTestUtils.consumerProps(
-                        kafka.getBootstrapServers(), "test-" + UUID.randomUUID());
+        verify(subscriptionKafkaProducer).sendMessage(new LocationList(List.of(newLocation)));
 
-        var consumer =
-                new KafkaConsumer<>(props, new StringDeserializer(), new StringDeserializer());
-        consumer.subscribe(List.of("weather-subscription-event"));
-
-        Iterator<ConsumerRecord<String, String>> records =
-                KafkaTestUtils.getRecords(consumer, Duration.ofSeconds(10), 2)
-                        .records("weather-subscription-event")
-                        .iterator();
-
-        if (records.hasNext()) {
-            records.next();
-        } else {
-            assertThat(
-                    records.next()
-                            .value()
-                            .equals(
-                                    objectMapper.writeValueAsString(
-                                            new LocationList(List.of(newLocation)))));
-            assertEquals(1, dailyWeatherRepository.count());
-            assertEquals(1, hourlyWeatherRepository.count());
-            assertEquals(1, weatherService.getTargetLocationList().size());
-            assertEquals(newLocation, dailyWeatherDTOS.getFirst().location());
-        }
+        await().pollInterval(Duration.ofSeconds(3))
+                .atMost(10, SECONDS)
+                .untilAsserted(() -> {
+                    assertEquals(1, dailyWeatherRepository.count());
+                    assertEquals(1, hourlyWeatherRepository.count());
+                    assertEquals(2, weatherService.getTargetLocationList().size());
+                    assertEquals(newLocation, dailyWeatherDTOS.getFirst().location());
+                });
     }
 }

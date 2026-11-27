@@ -11,8 +11,6 @@ import java.util.UUID;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -60,13 +58,13 @@ public class WeatherStorerApplicationIntegrationTests {
 
     @Autowired private DailyWeatherRepository dailyWeatherRepository;
 
-    @BeforeAll
+    // @BeforeAll
     static void startContainers() {
         postgres.start();
         kafka.start();
     }
 
-    @AfterAll
+    // @AfterAll
     static void stopContainers() {
         postgres.stop();
         kafka.stop();
